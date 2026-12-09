@@ -163,13 +163,12 @@ info:
 3. Spec **Preview**(또는 동등한 미리보기)에서 `PATHS`와 `SCHEMAS`가 정상 렌더링되는지 확인합니다.
 4. 린트가 깨끗하면 **Generate → Requests**를 실행할 준비가 된 것입니다. 요청 생성·스크립트는 Module 04에서 이어 갑니다.
 5. 좌측 하단 Sync 메뉴에서 변경 사항을 `feature/api-spec-design` 브랜치에 커밋·푸시합니다. 커밋 메시지는 아래를 사용합니다.
+      - Message : Add Module 03 Accounts API OpenAPI spec
+      - `Commit and push`
 
-```text
-Add Module 03 Accounts API OpenAPI spec
-```
-   - 
+![Module 03 Spec Preview & branch](/img/module-03/module-03-3-1.png)
 
-![Module 03 Spec Preview & branch](/img/module-03/module-03-3.png)
+![Module 03 Commit and push](/img/module-03/module-03-3-2.png)
 
 ## 완성본 (Completed OAS)
 
