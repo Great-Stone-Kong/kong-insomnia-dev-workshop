@@ -40,7 +40,7 @@ docker compose up -d
 
 ### 1. Spec에서 요청 생성
 
-1. Module 03의 accounts API Collection을 엽니다.
+1. Module 03에서 완성한 `accounts-service` API Collection을 엽니다.
 2. **Spec** 탭으로 이동합니다.
 3. **Generate** → **Requests**를 선택합니다.
 4. 사이드바에 Spec의 operation별 HTTP 요청이 추가되었는지 확인합니다 (list, create, get, credit, debit 등).
@@ -67,7 +67,7 @@ Insomnia **13.5**부터 Collection에 Folder와 동일하게 **Auth**, **Headers
 3. **Auth**는 이 랩에서 인증이 없으므로 **None**을 유지합니다.
 4. **Docs**에 짧은 설명을 넣습니다. 예: `Kong Bank Accounts API - workshop collection`.
 
-요청을 열어 Headers를 보면 컬렉션에서 상속된 `Content-Type`이 보입니다. 요청에서 같은 키를 덮어쓰면 요청 값이 우선합니다.
+이후 API 요청에 대한 결과를 열어 Headers를 보면 컬렉션에서 상속된 `Content-Type`이 보입니다. 요청에서 같은 키를 덮어쓰면 요청 값이 우선합니다.
 
 ![컬렉션 수준 Headers / Docs](/img/module-04/module-04-2.png)
 
@@ -78,18 +78,32 @@ Insomnia **13.5**부터 Collection에 Folder와 동일하게 **Auth**, **Headers
 
 | 이름 | 값 | 설명 |
 |------|-----|------|
-| `base_url` | `http://localhost:8081` | accounts-service 베이스 URL |
+| `base_url` | {{ _.scheme }}://{{ _.host }}{{ _.base_path }} | accounts-service 베이스 URL |
 | `accountId` | (비움) | create 응답에서 스크립트가 채움 |
 
-3. 생성된 요청 URL이 `http://localhost:8081/...` 하드코딩이 아니라면 `{{ _.base_url }}/accounts` 형태로 맞춥니다. Spec의 `servers.url`에서 이미 `base_url`이 채워진 경우 그 값을 `http://localhost:8081`로 맞춥니다.
+3. 환경 선택기에서 `OpenAPI env localhost:8081` 환경도 아래와 같이 구성합니다.
+
+| 이름      | 값             | 설명                       |
+| --------- | -------------- | -------------------------- |
+| scheme    | http           | scheme 설정                |
+| host      | localhost:8081 | host 설정                  |
+| base_path | (비움)         | 기본 경로가 있는 경우 설정 |
 
 경로 파라미터 `{account_id}`가 있는 요청은 값을 `{{ _.accountId }}`로 설정합니다.
 
+![OpenAPI env localhost:8081 변수](/img/module-04/module-04-3-1.png)
+
+![상위의 Base Environment 변수](/img/module-04/module-04-3-2.png)
+
+![환경변수 적용된 값 확인 및 컬렉션 수준 값 하위 적용](/img/module-04/module-04-3-3.png)
+
+
+
 ### 5. Create 요청 after-response 스크립트
 
-Create Account (`POST /accounts`) 요청을 엽니다.
+Create a new Account (`POST /accounts`) 요청을 선택합니다.
 
-1. Body에 JSON을 둡니다.
+1. Body에 JSON을 다음처럼 작성합니다.
 
 ```json
 {
@@ -104,30 +118,22 @@ Create Account (`POST /accounts`) 요청을 엽니다.
 const jsonBody = insomnia.response.json();
 
 insomnia.test("create returns 201", () => {
-  insomnia.expect(insomnia.response.status).to.eql(201);
+  insomnia.expect(insomnia.response.code).to.eql(201);
 });
 
-if (insomnia.response.status === 201 && jsonBody && jsonBody.account_id) {
+if (insomnia.response.code === 201 && jsonBody && jsonBody.account_id) {
   insomnia.environment.set("accountId", jsonBody.account_id);
-  console.log("captured accountId:", jsonBody.account_id);
+  console.log("captured accountId:", insomnia.environment.get("accountId"));
 }
 ```
 
 요청 수준 Scripts는 컬렉션 → 폴더 → 요청 순으로 실행됩니다. 공통 로직이 필요하면 컬렉션 After-response에 두고, ID 캡처처럼 특정 요청만의 로직은 요청 Scripts에 둡니다.
 
-![Create after-response 스크립트](/img/module-04/module-04-3.png)
+![Body JSON 작성](/img/module-04/module-04-4-1.png)
 
-### 6. Pre-request 예시 (선택)
+![Create after-response 스크립트](/img/module-04/module-04-4-2.png)
 
-Debit/Credit 전에 금액이 양수인지 로그로 확인하는 pre-request 예입니다. Balance 폴더 또는 debit 요청의 **Scripts** → **Pre-request**:
 
-```javascript
-const amount = 100;
-console.log("workshop debit/credit amount:", amount);
-insomnia.environment.set("lastAmount", String(amount));
-```
-
-본문 `amount`는 Body 탭에서 직접 넣어도 됩니다. Pre-request는 변수 준비·요청 변조용으로 쓰면 됩니다.
 
 ### 7. Happy path 수동 실행
 

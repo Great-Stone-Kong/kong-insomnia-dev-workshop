@@ -104,10 +104,10 @@ Open the Create Account request (`POST /accounts`).
 const jsonBody = insomnia.response.json();
 
 insomnia.test("create returns 201", () => {
-  insomnia.expect(insomnia.response.status).to.eql(201);
+  insomnia.expect(insomnia.response.code).to.eql(201);
 });
 
-if (insomnia.response.status === 201 && jsonBody && jsonBody.account_id) {
+if (insomnia.response.code === 201 && jsonBody && jsonBody.account_id) {
   insomnia.environment.set("accountId", jsonBody.account_id);
   console.log("captured accountId:", jsonBody.account_id);
 }
