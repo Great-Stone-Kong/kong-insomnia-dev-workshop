@@ -1,0 +1,53 @@
+# Workshop Spectral ruleset for accounts-service (Insomnia 13.x / Inso CLI)
+# Insomnia UI may store an uploaded copy as `.spectral.yaml` at the project root.
+extends: spectral:oas
+rules:
+  operation-operationId:
+    description: Every operation must declare operationId.
+    given: $.paths[*][get,post,put,patch,delete]
+    severity: error
+    then:
+      field: operationId
+      function: truthy
+
+  operation-4xx-response:
+    description: Every operation must document at least one 4xx response.
+    given: $.paths[*][get,post,put,patch,delete].responses
+    severity: warn
+    then:
+      function: schema
+      functionOptions:
+        schema:
+          type: object
+          anyOf:
+            - required: ["400"]
+            - required: ["401"]
+            - required: ["403"]
+            - required: ["404"]
+            - required: ["409"]
+            - required: ["422"]
+
+  path-no-verbs:
+    description: Prefer resource nouns in paths (avoid get/create/update/delete/fetch verbs).
+    given: $.paths[*]~
+    severity: warn
+    then:
+      function: pattern
+      functionOptions:
+        notMatch: "/(get|create|update|delete|fetch)(-|[A-Z/]|$)"
+
+  info-contact:
+    description: info.contact must be present for API ownership.
+    given: $.info
+    severity: warn
+    then:
+      field: contact
+      function: truthy
+
+  info-contact-email:
+    description: info.contact.email must be set.
+    given: $.info.contact
+    severity: warn
+    then:
+      field: email
+      function: truthy

@@ -1,0 +1,216 @@
+openapi: 3.0.3
+info:
+  title: Accounts API
+  description: Bank account lifecycle API used by the Kong Insomnia workshop (modules 01-07).
+  version: 1.0.0
+  # Intentional gap for Module 06 lint demo: add contact to clear `info-contact`.
+  # contact:
+  #   name: Accounts API team
+  #   email: accounts-api@example.com
+servers:
+  - url: http://localhost:8081
+    description: Local Docker Compose (labs/accounts-service)
+tags:
+  - name: accounts
+    description: Create, list, fetch, credit, and debit accounts
+paths:
+  /accounts:
+    get:
+      tags: [accounts]
+      operationId: listAccounts
+      summary: List all accounts
+      description: Returns every account with type and balance.
+      responses:
+        "200":
+          description: Account list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Account"
+        "500":
+          description: Internal error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    post:
+      tags: [accounts]
+      operationId: createAccount
+      summary: Create a new account
+      description: Creates an account with an initial balance. Account ID is generated server-side.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateAccountRequest"
+      responses:
+        "201":
+          description: Account created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Account"
+        "400":
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "500":
+          description: Internal error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /accounts/{account_id}:
+    get:
+      tags: [accounts]
+      operationId: getAccountById
+      summary: Retrieve a single account
+      description: Returns details for the specified account including current balance.
+      parameters:
+        - $ref: "#/components/parameters/AccountId"
+      responses:
+        "200":
+          description: Account found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Account"
+        "404":
+          description: Account not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "500":
+          description: Internal error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /accounts/{account_id}/debit:
+    post:
+      tags: [accounts]
+      operationId: debitAccount
+      summary: Debit an account
+      description: Decreases the account balance by the specified amount.
+      parameters:
+        - $ref: "#/components/parameters/AccountId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateBalanceRequest"
+      responses:
+        "200":
+          description: Debit applied
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Account"
+        "400":
+          description: Insufficient funds or invalid amount
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "404":
+          description: Account not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "500":
+          description: Internal error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /accounts/{account_id}/credit:
+    post:
+      tags: [accounts]
+      # Intentional gap for Module 06: restore operationId `creditAccount` to clear the error.
+      # operationId: creditAccount
+      summary: Credit an account
+      description: Increases the account balance by the specified amount.
+      parameters:
+        - $ref: "#/components/parameters/AccountId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateBalanceRequest"
+      responses:
+        "200":
+          description: Credit applied
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Account"
+        # Intentional gap for Module 06: add a 4xx response (e.g. 400/404) to clear the warning.
+        "500":
+          description: Internal error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+components:
+  parameters:
+    AccountId:
+      name: account_id
+      in: path
+      required: true
+      description: Account UUID
+      schema:
+        type: string
+        format: uuid
+  schemas:
+    AccountType:
+      type: string
+      enum: [checking, savings]
+    Account:
+      type: object
+      required: [account_id, type, balance]
+      properties:
+        account_id:
+          type: string
+          format: uuid
+        type:
+          $ref: "#/components/schemas/AccountType"
+        balance:
+          type: number
+          format: double
+    CreateAccountRequest:
+      type: object
+      required: [type, initial_balance]
+      properties:
+        type:
+          $ref: "#/components/schemas/AccountType"
+        initial_balance:
+          type: number
+          format: double
+          minimum: 0
+    UpdateBalanceRequest:
+      type: object
+      required: [amount]
+      properties:
+        amount:
+          type: number
+          format: double
+    ErrorCode:
+      type: string
+      enum: [INTERNAL_ERROR, NOT_FOUND, INSUFFICIENT_FUNDS, INVALID_INPUT]
+    ErrorResponse:
+      type: object
+      required: [error_code, message]
+      properties:
+        error_code:
+          $ref: "#/components/schemas/ErrorCode"
+        message:
+          type: string

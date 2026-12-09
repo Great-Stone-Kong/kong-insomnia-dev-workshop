@@ -1,0 +1,57 @@
+# Sample CI for Kong Insomnia / Inso CLI 13.5 against accounts-service.
+# Lint the OpenAPI file in api/; optionally run collection/tests when a Git-synced
+# `.insomnia` directory (or an export YAML) is present in the repo.
+name: Inso CI
+
+on:
+  push:
+    paths:
+      - "api/**"
+      - ".insomnia/**"
+      - ".github/workflows/inso-ci.yml"
+  pull_request:
+    paths:
+      - "api/**"
+      - ".insomnia/**"
+      - ".github/workflows/inso-ci.yml"
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: .
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Inso CLI 13.5
+        uses: kong/setup-inso@v2
+        with:
+          inso-version: 13.5.0
+
+      - name: Lint OpenAPI with workshop Spectral ruleset
+        run: |
+          inso lint spec ./api/openapi.yaml \
+            --ruleset ./api/.spectral.yml \
+            --ci
+
+      # Uncomment after Module 02 Git sync commits `.insomnia` (or point -w at an export YAML).
+      # Collection / suite names must match your Insomnia project.
+      # - name: Run collection tests
+      #   run: |
+      #     inso run collection "Accounts API" \
+      #       --env "Base Environment" \
+      #       --ci
+      #
+      # Legacy unit-test suites (Preferences > Show legacy unit tests):
+      # - name: Run legacy test suites
+      #   run: |
+      #     inso run test "Accounts API" \
+      #       --env "Base Environment" \
+      #       --ci
+      #
+      # If Inso must read an encrypted local Insomnia DB (not Git sync / export), set a repo secret
+      # and pass it as an env var (preferred over --encryption-key on the CLI):
+      #   env:
+      #     INSOMNIA_ENCRYPTION_KEY: ${{ secrets.INSOMNIA_ENCRYPTION_KEY }}
