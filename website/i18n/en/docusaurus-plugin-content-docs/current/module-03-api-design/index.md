@@ -158,7 +158,11 @@ info:
 2. Confirm there are no errors or warnings in the Lint panel.
 3. Open Spec **Preview** (or equivalent) and confirm `PATHS` and `SCHEMAS` render properly.
 4. When lint is clean, the collection is ready for **Generate → Requests**. Creating and scripting those requests continues in Module 04.
-5. Commit and push your changes to `feature/api-spec-design` from the Sync menu in the bottom-left corner.
+5. Commit and push your changes to `feature/api-spec-design` from the Sync menu in the bottom-left corner. Use the following commit message:
+
+```text
+Add Module 03 Accounts API OpenAPI spec
+```
 
 ![Module 03 Spec Preview](/img/module-03/module-03-3.png)
 

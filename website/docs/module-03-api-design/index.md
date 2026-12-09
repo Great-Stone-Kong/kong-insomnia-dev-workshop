@@ -55,7 +55,7 @@ Academy 코드: `KDLL-233`
 
 > **Insomnia 13.5.0 변경 사항**: 이전 버전의 **Design Document(Document)** 생성 메뉴는 통합되어 없어졌습니다. 현재 버전에서는 **Collection**을 만든 뒤 상단 **Spec** 탭에서 OpenAPI 명세를 직접 작성합니다.
 
-1. Git Sync 프로젝트 안에서 **+ New** → **Request Collection**을 선택해 `accounts-service` 컬렉션을 만듭니다. (이미 생성되어 있다면 해당 컬렉션을 엽니다.)
+1. 프로젝트 이름 우측의 점 세개 메뉴 안에서 **+ CREATE** → **API Collection**을 선택해 `accounts-service` 컬렉션을 만듭니다. (이미 생성되어 있다면 해당 컬렉션을 엽니다.)
 2. 상단 탭에서 **Spec**을 선택합니다. 가운데 패널이 OpenAPI 편집기입니다.
 3. 편집기에 아래 OpenAPI 3.1.0 기본 골격을 붙여 넣습니다. (`contact`는 5단계 Lint 실습에서 추가합니다.)
 4. 왼쪽 사이드바에 `INFO`, `SERVERS`, `PATHS`, `SCHEMAS` 항목이 표시되는지 확인합니다.
@@ -77,9 +77,13 @@ components:
   schemas: {}
 ```
 
-![Module 03 Spec 편집기](/img/module-03/module-03-1.png)
+![Module 03 API Collection 추가](/img/module-03/module-03-1-1.png)
 
-### 3. `components.schemas` 추가 (최소 예시)
+![Module 03 API Collection 설정 값](/img/module-03/module-03-1-2.png)
+
+![Module 03 Spec 편집기](/img/module-03/module-03-1-3.png)
+
+### 3. `components.schemas` 추가
 
 먼저 `AccountType`과 `Account` 두 스키마만 넣어 왼쪽 사이드바 `SCHEMAS`에 반영되는 방식을 확인합니다. `components:` 블록을 아래 내용으로 교체합니다.
 
@@ -137,7 +141,7 @@ paths:
 ### 5. Lint 패널 확인 및 보완
 
 1. Spec 편집기 **아래** Lint 패널을 확인합니다.
-2. `info-contact` 경고(`Info object must have "contact" object.`)가 표시되면 `info:` 블록에 아래처럼 `contact`를 추가해 경고를 해소합니다.
+2. `info-contact` 경고(`Info-contact: Info object must have "contact" object.`)가 표시되면 `info:` 블록에 아래처럼 `contact`를 추가해 경고를 해소합니다.
 
 ```yaml
 info:
@@ -158,9 +162,14 @@ info:
 2. Lint 패널에 error/warning이 없는지 확인합니다.
 3. Spec **Preview**(또는 동등한 미리보기)에서 `PATHS`와 `SCHEMAS`가 정상 렌더링되는지 확인합니다.
 4. 린트가 깨끗하면 **Generate → Requests**를 실행할 준비가 된 것입니다. 요청 생성·스크립트는 Module 04에서 이어 갑니다.
-5. 좌측 하단 Sync 메뉴에서 변경 사항을 `feature/api-spec-design` 브랜치에 커밋·푸시합니다.
+5. 좌측 하단 Sync 메뉴에서 변경 사항을 `feature/api-spec-design` 브랜치에 커밋·푸시합니다. 커밋 메시지는 아래를 사용합니다.
 
-![Module 03 Spec Preview](/img/module-03/module-03-3.png)
+```text
+Add Module 03 Accounts API OpenAPI spec
+```
+   - 
+
+![Module 03 Spec Preview & branch](/img/module-03/module-03-3.png)
 
 ## 완성본 (Completed OAS)
 
