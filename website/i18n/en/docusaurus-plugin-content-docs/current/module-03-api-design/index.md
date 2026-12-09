@@ -65,6 +65,9 @@ info:
   title: Accounts API
   description: Kong Bank account information and balances (workshop lab).
   version: 1.0.0
+  contact:
+    name: Accounts API Team
+    email: accounts-api@example.com
 servers:
   - url: http://localhost:8081
     description: Local accounts-service

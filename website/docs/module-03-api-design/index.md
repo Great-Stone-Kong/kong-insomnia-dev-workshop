@@ -55,7 +55,9 @@ Academy 코드: `KDLL-233`
 
 > **Insomnia 13.5.0 변경 사항**: 이전 버전의 **Design Document(Document)** 생성 메뉴는 통합되어 없어졌습니다. 현재 버전에서는 **Collection**을 만든 뒤 상단 **Spec** 탭에서 OpenAPI 명세를 직접 작성합니다.
 
-1. Git Sync 프로젝트 안에서 **+ New** → **Request Collection**을 선택해 `accounts-service` 컬렉션을 만듭니다. (이미 생성되어 있다면 해당 컬렉션을 엽니다.)
+1. 프로젝트 이름 우측 메뉴의 점 세개 메뉴를 클릭하고,  **+ CREATE** → **API Collection**을 선택해 `accounts-service` 컬렉션을 만듭니다. (이미 생성되어 있다면 해당 컬렉션을 엽니다.)
+   - Name: `accounts-service`
+   - Forder : `labs/accounts-service/api`
 2. 상단 탭에서 **Spec**을 선택합니다. 가운데 패널이 OpenAPI 편집기입니다.
 3. 편집기에 아래 OpenAPI 3.1.0 기본 골격을 붙여 넣습니다. 왼쪽 사이드바에 `INFO`, `SERVERS`, `PATHS`, `SCHEMAS` 항목이 표시되는지 확인합니다.
 
@@ -65,6 +67,9 @@ info:
   title: Accounts API
   description: Kong Bank account information and balances (workshop lab).
   version: 1.0.0
+  contact:
+    name: Accounts API Team
+    email: accounts-api@example.com
 servers:
   - url: http://localhost:8081
     description: Local accounts-service
@@ -77,7 +82,11 @@ components:
   schemas: {}
 ```
 
-![Module 03 Spec 편집기](/img/module-03/module-03-1.png)
+![Module 03 API Collection 추가](/img/module-03/module-03-1-1.png)
+
+![Module 03 API Collection 설정](/img/module-03/module-03-1-2.png)
+
+![Module 03 Spec 구성](/img/module-03/module-03-1-3.png)
 
 ### 3. `components` (parameters · schemas) 추가
 
