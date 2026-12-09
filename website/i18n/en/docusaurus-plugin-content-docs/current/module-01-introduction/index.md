@@ -6,100 +6,201 @@ Academy code: `KDLL-231`
 
 ## Purpose
 
-Learn what Kong Insomnia 13.5.0 is, how the UI is organized, and where design, test, automation, mock, and secrets fit in this workshop.
+Learn Insomnia features and benefits, the Desktop App versus Inso CLI, IDE layout, Environments, and security basics so later modules for design, debug, test, and CI make sense.
 
 ## Prerequisites
 
 - Insomnia **13.5.0** installed
-- Ability to clone this workshop repository locally (used from the next module)
+- Ability to clone this workshop repository locally (from Module 02)
 
 ## Lab
 
 None (product overview)
 
-## What Insomnia Is
+## Module Overview
 
-Kong Insomnia is a **collaborative API IDE** for designing, calling, testing, and sharing APIs. It is more than an HTTP client: OpenAPI specs, environments, tests, Git sync, mocks, and secrets/Vault stay in one workspace.
+This module gives a high-level overview of Insomnia’s functionality and benefits.
 
-This workshop targets Insomnia **13.5.0**. Prefer the **API Collection → Spec** tab for OpenAPI work instead of the older separate Design Document workspace type.
+Topics covered:
 
-## 13.5 Highlights (Workshop-Relevant)
+- Insomnia Features & Benefits
+- Two Tools: Desktop App + Inso CLI
+- Enterprise Features Overview
+- Insomnia Layout: IDE Structure
+- Insomnia Environments
+- Security Considerations
 
-| Feature | Why it matters here |
+![Module Overview](/img/module-01/module-01-overview.png)
+
+## What Is Insomnia
+
+Kong Insomnia is a **collaborative integrated development environment (IDE)** for modern API workflows.
+
+- Enables fast, iterative production of well-defined and consumable APIs
+- Design, debug, test, and document your API from a single interface
+- Supports both solo and team-based API development
+
+This workshop targets Insomnia **13.5.0**. Author OpenAPI in the **Spec** tab of an **API Collection**.
+
+![What is Insomnia](/img/module-01/module-01-1.png)
+
+## Three Vital Stages of API Development
+
+| Stage | What you do |
 |---|---|
-| API Collection + Spec | One OpenAPI spec per collection. Module 03 authors the Accounts API in Spec. |
-| Collection-level Auth / Headers / Scripts / Docs | Shared settings at collection scope without wrapping everything in a folder (Module 04). |
-| OpenAPI 3.1 / 3.2 | Write and lint modern OpenAPI in the Spec editor (Modules 03, 06). |
-| Lint → CLI hint | Spec linting surfaces the matching `inso lint spec` command (Modules 06–07). |
-| Local encryption | Sensitive local DB fields are encrypted; Inso may need `INSOMNIA_ENCRYPTION_KEY` / `--encryption-key`. |
-| Confidential env vars | Masked environment values (13.4+). |
-| Git Sync | Version project assets as YAML under `.insomnia` (Modules 02, 07). |
-| Mocks | Response Mock tab or self-hosted mockbin (Module 08). |
-| Secrets / Vault | Separate credentials from collections (Module 09). |
+| **Design** | Build API specs with linting and instant feedback |
+| **Debug** | Send requests and inspect responses across REST, SOAP, gRPC, GraphQL, and MCP |
+| **Test** | Write test scripts, view results in the editor, and automate with **Inso CLI** in CI/CD |
 
-## Mental Model: Workspace · Project · Collection
+![3 Vital Stages](/img/module-01/module-01-3.png)
 
-1. **Organization / Workspace** - Your Insomnia org (or Personal) space; projects appear in the left sidebar.
-2. **Project** - Chooses storage (Local Vault, Git Sync, Cloud, and so on). This workshop uses **Git Sync** against the lab repo.
-3. **API Collection** - The working unit inside a project: Spec, generated requests, Environments, Tests, and collection-level Auth/Headers/Scripts/Docs.
+## Two Tools: Desktop App + Inso CLI
 
-Requests live under the collection (or folders). Environments hold values such as `base_url`.
+| Tool | Role |
+|---|---|
+| **Desktop App** | GUI for designing and debugging APIs |
+| **Inso CLI** | Command line for lint, test, and collection runs in CI/CD and APIOps pipelines |
 
-## UI Locations: Spec · Collection · Tests · Environments
+Install from your organization’s software center or the [official downloads](https://insomnia.rest/). This workshop recommends Desktop **13.5.0** with matching Inso **13.5.0**.
+
+Benefits of signing in:
+
+- Manage multiple projects and enable **Git Sync**
+- Collaborate via Git or Cloud Sync
+- Enterprise users get **SSO (OIDC/SAML)**
+
+![Desktop App and Inso CLI](/img/module-01/module-01-two-tools.png)
+
+## Enterprise Features Overview
+
+Enterprise capabilities explored in later modules:
+
+| Feature | Description |
+|---|---|
+| **Organisations** | Group related projects and teams |
+| **RBAC** | Role-based access control |
+| **Mocking** | Cloud and self-hosted (unlimited requests on enterprise) |
+| **Secrets Management** | HashiCorp Vault, AWS Secrets Manager, Azure Key Vault, GCP Secret Manager |
+| **Data Residency** | Keep assets local, in Git, or in the cloud |
+| **SSO & Access Control** | SAML/OIDC, SCIM, invite and domain restrictions |
+
+![Enterprise Features](/img/module-01/module-01-enterprise.png)
+
+## IDE Layout
 
 Open an API Collection and switch among:
 
 | Area | Role |
 |---|---|
 | **Spec** | OpenAPI YAML/JSON, lint, preview, Generate → Requests |
-| **Collection** (request tree) | Folders and requests, Auth/Headers/Scripts/Docs, send and response |
-| **Tests** | Suites at collection, folder, or request scope |
+| **Collection** | Folders and requests, Auth / Headers / Scripts / Docs, send and response |
+| **Tests** | Test suites |
 | **Environments** | Base / Sub environments, `base_url`, confidential variables |
 
-From the welcome/home screen, use **Create** for an API Collection or **Import** for an existing spec or export.
+In 13.5, collection-level Auth, Headers, Scripts, and Docs are inherited by child requests (Module 04).
 
-![Module 01 welcome or home](/img/module-01/module-01-1.png)
+Mental model:
 
-![Module 01 Create API Collection](/img/module-01/module-01-2.png)
+1. **Organization / Workspace** - Org or Personal space
+2. **Project** - Local / Git Sync / Cloud storage (this workshop uses Git Sync)
+3. **API Collection** - Spec, requests, Environments, Tests
 
-![Module 01 Spec / Collection / Tests tabs](/img/module-01/module-01-3.png)
+## Environments
+
+Define variables once at the environment level and reference them dynamically. Avoid hard-coding URLs, tokens, or API keys into individual requests.
+
+| Type | Description |
+|---|---|
+| **Global Environment** | Shared configuration across collections in a project |
+| **Base Environment** | Default shared configuration for one collection |
+| **Sub-Environments** | Stage-specific configs (local-dev, staging, production) - Shared or Private |
+
+Shared environments sync via Git or Cloud Sync. **Private** environments stay local and are not synced.
+
+![Insomnia Environments](/img/module-01/module-01-environments.png)
+
+### How Environments Are Used
+
+- Define API base URLs (for example `{{ _.base_url }}` or `{{ base_url }}`)
+- Set authentication tokens and credentials dynamically
+- Parameterise region, version numbers, and user roles
+
+Example:
+
+```json
+{
+  "base_url": "http://localhost:8081",
+  "api_key": "super-secret-key"
+}
+```
+
+Insomnia can auto-generate environments from OpenAPI `servers` blocks. Rename generated environments to match your project.
+
+![How Environments Are Used](/img/module-01/module-01-env-usage.png)
+
+## Security Considerations
+
+- Put sensitive values in **Private Environments** or external vaults
+- Use private environments or secret types so secrets are not committed by accident
+- Enterprise vault integrations are covered in Module 09 (Secrets)
+
+Using environments enables:
+
+- Fast switching between API stages
+- Secure management of credentials and configuration
+- Cleaner, reusable requests and better team collaboration
+
+![Security Considerations](/img/module-01/module-01-security.png)
 
 ## Workshop Map
 
 | Module | Lab | Focus |
 |---|---|---|
-| 01 Introduction | None | Insomnia 13.5 product tour |
+| 01 Introduction | None | Features, tools, environments, security |
 | 02 Project and Git | `labs/accounts-service` | Start service, Git Sync, `base_url` |
-| 03 API design | accounts | Author OpenAPI in Spec |
+| 03 API design | accounts | OpenAPI in Spec |
 | 04 Collections and scripting | accounts | Collection Auth/Headers/Scripts |
-| 05 Testing | accounts | Tests tab |
-| 06 Spectral linting | accounts | Custom lint rules |
-| 07 Inso and CI/CD | accounts | `.insomnia` + Inso CLI |
+| 05 Testing | accounts | Tests |
+| 06 Spectral linting | accounts | Custom lint |
+| 07 Inso and CI/CD | accounts | Inso CLI |
 | 08 Mocking | `labs/transactions-service` | Mock / mockbin |
 | 09 Secrets and collaboration | transactions | Vault · secrets |
 
-**Modules 1–7** use the Accounts API (`localhost:8081`). **Modules 8–9** use the Transactions stack (`8082` and related services).
+**Modules 1–7** use the Accounts API (`localhost:8081`). **Modules 8–9** use the Transactions stack.
 
 ## Steps
 
 ### 1. Confirm version
 
 1. Launch Insomnia.
-2. macOS: **Insomnia → About Insomnia**. Windows/Linux: **Help → About** (or app version in Preferences).
-3. Confirm **13.5.0**. Other versions may differ in labels; align to 13.5.0 for this workshop.
+2. macOS: **Insomnia → About Insomnia**. Windows/Linux: **Help → About**.
+3. Confirm **13.5.0**.
 
-### 2. Orient on home and Create
+### 2. Sign in
 
-1. On welcome/home, find recent projects plus **Create** / **Import**.
-2. Open **Create → API Collection** briefly if you want; you will create the real project and collection in Module 02.
+1. Sign in with email or SSO.
+2. Create an account if needed. Scratch Pad alone will diverge from the Git Sync labs.
 
-### 3. Locate tabs (optional)
+### 3. Home and Create
 
-If you already have a collection open, confirm **Spec**, the request tree (Collection), **Tests**, and **Environments**. Otherwise revisit after Module 02.
+1. On home, find **Create** / **Import**.
+2. Open **Create → API Collection** briefly; create the real project in Module 02.
+
+## Summary and What Is Next
+
+- Insomnia is a complete API IDE for Design, Debug, and Test
+- Two tools: Desktop App and Inso CLI for automation
+- Environments enable flexible, secure, collaborative workflows
+- Enterprise features (Git Sync, RBAC, mocking, secrets) appear in later modules
+
+![Summary](/img/module-01/module-01-summary.png)
+
+**Next:** [Module 02 Project Setup and Git Integration](/docs/module-02-project-setup-git/)
 
 ## Verification
 
-- [ ] Insomnia version is **13.5.0**.
-- [ ] You can explain Workspace → Project → API Collection.
-- [ ] You know where Spec, Collection, Tests, and Environments live.
-- [ ] You know modules 1–7 are accounts and 8–9 are transactions.
+- [ ] Insomnia version is **13.5.0**
+- [ ] You can separate Desktop App vs Inso CLI roles
+- [ ] You can explain Design · Debug · Test
+- [ ] You understand Global / Base / Sub and Shared / Private environments
+- [ ] You keep secrets in Private environments or a vault

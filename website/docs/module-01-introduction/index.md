@@ -6,100 +6,201 @@ Academy 코드: `KDLL-231`
 
 ## 목적
 
-Kong Insomnia 13.5.0의 역할과 UI 구조를 파악하고, 이 워크숍에서 다루는 설계·테스트·자동화·모킹·시크릿 흐름의 위치를 확인합니다.
+Kong Insomnia의 기능·이점과 Desktop App / Inso CLI 역할, IDE 레이아웃, Environments, 보안 기본을 파악합니다. 이후 모듈의 설계·디버그·테스트·CI 흐름의 위치를 확인합니다.
 
 ## 사전 조건
 
 - Insomnia **13.5.0** 설치
-- 워크숍 저장소를 로컬에 클론할 수 있는 환경 (다음 모듈에서 사용)
+- 워크숍 저장소를 로컬에 클론할 수 있는 환경 (Module 02부터 사용)
 
 ## 랩
 
 없음 (제품 개요)
 
-## Insomnia 개요
+## 모듈 개요
 
-Kong Insomnia는 API를 설계·호출·테스트·협업하는 **협업형 API IDE**입니다. 요청을 보내는 HTTP 클라이언트에 그치지 않고, OpenAPI 명세(Spec), 환경 변수, 테스트, Git 동기화, Mock, 시크릿/Vault 연동까지 한 워크스페이스에서 이어 갑니다.
+이 모듈은 Insomnia 기능과 이점을 높은 수준에서 정리합니다.
 
-이 워크숍은 Insomnia **13.5.0**을 기준으로 합니다. 이전 버전에서 쓰이던 별도 Design Document 워크스페이스 대신, **API Collection** 안의 **Spec** 탭에서 OpenAPI를 작성합니다.
+다루는 주제:
 
-## 13.5 하이라이트 (워크숍 관련)
+- Insomnia Features & Benefits
+- Two Tools: Desktop App + Inso CLI
+- Enterprise Features Overview
+- Insomnia Layout: IDE Structure
+- Insomnia Environments
+- Security Considerations
 
-| 기능 | 이 워크숍에서의 의미 |
+![Module Overview](/img/module-01/module-01-overview.png)
+
+## Insomnia란
+
+Kong Insomnia는 현대 API 워크플로를 위한 **협업형 IDE**입니다.
+
+- 잘 정의되고 소비 가능한 API를 빠르게 반복 생산합니다.
+- **Design · Debug · Test · Document**를 단일 인터페이스에서 수행합니다.
+- 개인 개발과 팀 협업을 모두 지원합니다.
+
+이 워크숍은 Insomnia **13.5.0**을 기준으로 합니다. OpenAPI는 **API Collection**의 **Spec** 탭에서 작성합니다.
+
+![What is Insomnia](/img/module-01/module-01-1.png)
+
+## API 개발의 세 단계
+
+| 단계 | 내용 |
 |---|---|
-| API Collection + Spec | 컬렉션 하나당 OpenAPI 명세 1개. Module 03에서 Spec 탭에 Accounts API를 작성합니다. |
-| Collection-level Auth / Headers / Scripts / Docs | 폴더 없이도 컬렉션 상단에서 공통 Auth·Headers·Scripts·Docs를 두고 하위 요청이 상속합니다 (Module 04). |
-| OpenAPI 3.1 / 3.2 | Spec 편집기에서 최신 OpenAPI를 작성·린트합니다 (Module 03, 06). |
-| Lint → CLI 힌트 | Spec 탭에서 린트하면 동일한 `inso lint spec` CLI 명령을 UI에서 확인할 수 있습니다 (Module 06–07). |
-| Local encryption | 로컬 DB의 민감 필드가 암호화됩니다. Inso CLI로 비밀값을 읽을 때 `INSOMNIA_ENCRYPTION_KEY` / `--encryption-key`가 필요할 수 있습니다. |
-| Confidential env vars | 환경 변수에 기밀(마스킹) 값을 둘 수 있습니다 (13.4+). |
-| Git Sync | 프로젝트를 Git 저장소와 연결하고 `.insomnia` YAML로 자산을 버전 관리합니다 (Module 02, 07). |
-| Mocks | 응답의 Mock 탭 또는 self-hosted mockbin으로 목 서버를 만듭니다 (Module 08). |
-| Secrets / Vault | 시크릿과 Vault 연동으로 자격 증명을 분리합니다 (Module 09). |
+| **Design** | API Spec을 작성하고 린트·즉시 피드백을 받습니다. |
+| **Debug** | 요청을 보내고 응답을 검사합니다. REST, SOAP, gRPC, GraphQL, MCP를 지원합니다. |
+| **Test** | 테스트 스크립트를 작성하고 에디터에서 결과를 확인하며, **Inso CLI**로 CI/CD에서 자동화합니다. |
 
-## 멘탈 모델: Workspace · Project · Collection
+![3 Vital Stages](/img/module-01/module-01-3.png)
 
-1. **Organization / Workspace** - Insomnia에 로그인한 조직(또는 Personal) 공간입니다. 왼쪽 사이드바에서 프로젝트를 모아 둡니다.
-2. **Project** - 저장 방식(Local Vault, Git Sync, Cloud 등)을 고르는 단위입니다. 이 워크숍은 **Git Sync**로 실습 저장소와 맞춥니다.
-3. **API Collection** - 프로젝트 안의 작업 단위입니다. Spec(OpenAPI), 생성된 요청, Environments, Tests, Collection-level Auth/Headers/Scripts/Docs를 한곳에 둡니다.
+## 두 가지 도구: Desktop App + Inso CLI
 
-요청(Request)은 컬렉션(또는 폴더) 아래에 두고, 환경 변수는 Environments에서 `base_url` 같은 값을 바꿉니다.
+| 도구 | 역할 |
+|---|---|
+| **Desktop App** | GUI로 API를 설계·디버그합니다. |
+| **Inso CLI** | CI/CD·APIOps 파이프라인에서 린트·테스트·컬렉션 실행을 자동화합니다. |
 
-## UI 위치: Spec · Collection · Tests · Environments
+설치는 조직 소프트웨어 센터 또는 [공식 다운로드](https://insomnia.rest/) / Inso 설치 안내를 따릅니다. 이 워크숍은 Desktop **13.5.0**과 맞춘 Inso **13.5.0**을 권장합니다.
 
-API Collection을 열면 상단(또는 컬렉션 화면)에서 다음을 전환합니다.
+로그인 시 이점:
+
+- 여러 프로젝트를 관리하고 **Git Sync**를 사용할 수 있습니다.
+- Git 또는 Cloud Sync로 공유 프로젝트에서 협업합니다.
+- Enterprise에서는 **SSO (OIDC/SAML)** 로 접근합니다.
+
+![Desktop App and Inso CLI](/img/module-01/module-01-two-tools.png)
+
+## Enterprise 기능 개요
+
+이후 모듈에서 다루는 Enterprise 관련 항목입니다.
+
+| 기능 | 설명 |
+|---|---|
+| **Organisations** | 관련 프로젝트와 팀을 묶습니다. |
+| **RBAC** | 역할 기반 접근 제어 |
+| **Mocking** | Cloud 및 Self-hosted (요청 제한 완화) |
+| **Secrets Management** | HashiCorp Vault, AWS Secrets Manager, Azure Key Vault, GCP Secret Manager |
+| **Data Residency** | 자산을 local / Git / cloud 중 어디에 둘지 지정 |
+| **SSO & Access Control** | SAML/OIDC, SCIM, invite·도메인 제한 |
+
+![Enterprise Features](/img/module-01/module-01-enterprise.png)
+
+## IDE 레이아웃
+
+API Collection을 열면 상단에서 다음을 전환합니다.
 
 | 영역 | 역할 |
 |---|---|
 | **Spec** | OpenAPI YAML/JSON 편집, 린트, 미리보기, Generate → Requests |
-| **Collection** (요청 트리) | 폴더·요청 목록, Auth/Headers/Scripts/Docs, 전송·응답 |
-| **Tests** | 컬렉션/폴더/요청 단위 테스트 스위트 |
+| **Collection** | 폴더·요청, Auth / Headers / Scripts / Docs, 전송·응답 |
+| **Tests** | 테스트 스위트 |
 | **Environments** | Base / Sub 환경, `base_url`, confidential 변수 |
 
-홈/웰컴 화면에서는 Create로 API Collection을 만들고, Import로 기존 명세나 내보내기 파일을 가져올 수 있습니다.
+13.5에서는 컬렉션 수준 Auth · Headers · Scripts · Docs를 두고 하위 요청이 상속합니다 (Module 04).
 
-![Module 01 웰컴 또는 홈 화면](/img/module-01/module-01-1.png)
+멘탈 모델:
 
-![Module 01 Create API Collection](/img/module-01/module-01-2.png)
+1. **Organization / Workspace** - 조직 또는 Personal 공간
+2. **Project** - Local / Git Sync / Cloud 등 저장 방식 (이 워크숍은 Git Sync)
+3. **API Collection** - Spec · 요청 · Environments · Tests 단위
 
-![Module 01 Spec / Collection / Tests 탭](/img/module-01/module-01-3.png)
+## Environments
+
+환경은 변수를 **한 번 정의**하고 요청에서 동적으로 참조합니다. URL·토큰·API 키를 개별 요청에 하드코딩하지 않습니다.
+
+| 종류 | 설명 |
+|---|---|
+| **Global Environment** | 프로젝트 안 여러 컬렉션이 공유하는 공통 설정 |
+| **Base Environment** | 컬렉션의 기본 공유 설정 |
+| **Sub-Environments** | local-dev / staging / production 등 단계별 설정 (Shared 또는 Private) |
+
+Shared(Global·Base 및 Shared Sub)는 Git 또는 Cloud Sync로 팀과 동기화됩니다. **Private** 환경은 로컬에만 두고 Sync에 올리지 않습니다.
+
+![Insomnia Environments](/img/module-01/module-01-environments.png)
+
+### 환경 사용 방식
+
+- API base URL 정의 (예: `{{ _.base_url }}` 또는 `{{ base_url }}`)
+- 인증 토큰·자격 증명을 동적으로 설정
+- 리전, 버전, 역할 등 매개변수화
+
+예시:
+
+```json
+{
+  "base_url": "http://localhost:8081",
+  "api_key": "super-secret-key"
+}
+```
+
+Insomnia는 OpenAPI `servers` 블록에서 환경을 자동 생성할 수 있습니다. 생성된 환경 이름은 프로젝트에 맞게 바꿉니다.
+
+![How Environments Are Used](/img/module-01/module-01-env-usage.png)
+
+## 보안 고려사항
+
+- 민감 값은 **Private Environments** 또는 외부 Vault에 둡니다.
+- 시크릿 타입·Private 환경으로 Git에 비밀값이 커밋되지 않게 합니다.
+- Enterprise Vault 연동은 Module 09(Secrets)에서 다룹니다.
+
+환경이 주는 효과:
+
+- API 단계(local / staging / prod)를 빠르게 전환
+- 자격 증명·설정을 안전하게 관리
+- 요청을 재사용하기 쉽게 유지하고 팀 협업을 단순화
+
+![Security Considerations](/img/module-01/module-01-security.png)
 
 ## 워크숍 맵
 
 | 모듈 | 랩 | 초점 |
 |---|---|---|
-| 01 소개 | 없음 | Insomnia 13.5 제품 투어 |
+| 01 소개 | 없음 | 기능·도구·환경·보안 개요 |
 | 02 프로젝트·Git | `labs/accounts-service` | 서비스 기동, Git Sync, `base_url` |
-| 03 API 설계 | accounts | Spec 탭에서 OpenAPI 작성 |
-| 04 컬렉션·스크립트 | accounts | Collection Auth/Headers/Scripts |
-| 05 테스트 | accounts | Tests 탭 |
-| 06 Spectral 린트 | accounts | 커스텀 린트 |
-| 07 Inso · CI/CD | accounts | `.insomnia` + Inso CLI |
+| 03 API 설계 | `labs/accounts-service` | Spec 탭 OpenAPI |
+| 04 컬렉션·스크립트 | `labs/accounts-service` | Collection Auth/Headers/Scripts |
+| 05 테스트 | `labs/accounts-service` | Tests |
+| 06 Spectral 린트 | `labs/accounts-service` | 커스텀 린트 |
+| 07 Inso · CI/CD | `labs/accounts-service` | Inso CLI |
 | 08 모킹 | `labs/transactions-service` | Mock / mockbin |
-| 09 시크릿·협업 | transactions | Vault · secrets |
+| 09 시크릿·협업 | `labs/transactions-service` | Vault · secrets |
 
-**Modules 1–7**은 Accounts API(`localhost:8081`)를, **Modules 8–9**는 Transactions 스택(`8082` 등)을 사용합니다.
+**Modules 1–7**은 Accounts API(`localhost:8081`), **Modules 8–9**는 Transactions 스택을 사용합니다.
 
 ## 실습 단계
 
 ### 1. 버전 확인
 
 1. Insomnia를 실행합니다.
-2. macOS: 메뉴 **Insomnia → About Insomnia**. Windows/Linux: **Help → About** (또는 Preferences의 앱 버전).
-3. 버전이 **13.5.0**인지 확인합니다. 다르면 이 워크숍 UI 라벨과 다를 수 있으므로 13.5.0으로 맞춥니다.
+2. macOS: **Insomnia → About Insomnia**. Windows/Linux: **Help → About**.
+3. 버전이 **13.5.0**인지 확인합니다.
 
-### 2. 홈과 Create 확인
+### 2. 로그인
 
-1. 웰컴/홈에서 최근 프로젝트와 **Create** / **Import**를 찾습니다.
-2. **Create → API Collection** 경로를 열어 두었다가 닫아도 됩니다. 실제 프로젝트·컬렉션 생성은 Module 02에서 진행합니다.
+1. Email 또는 SSO로 로그인합니다.
+2. 계정이 없으면 생성합니다. Scratch Pad만 쓰면 Git Sync 실습과 달라질 수 있습니다.
 
-### 3. 탭 위치 확인 (선택)
+### 3. 홈·Create 확인
 
-이미 열어 둔 컬렉션이 있으면 **Spec**, 요청 트리(Collection), **Tests**, **Environments**가 보이는지 확인합니다. 없으면 Module 02에서 컬렉션을 만든 뒤 다시 확인합니다.
+1. 홈에서 **Create** / **Import**를 확인합니다.
+2. **Create → API Collection** 경로만 열어 보고, 실제 생성은 Module 02에서 진행합니다.
+
+## 요약과 다음 단계
+
+- Insomnia는 Design · Debug · Test를 아우르는 API IDE입니다.
+- Desktop App과 Inso CLI 두 도구로 GUI와 자동화를 나눕니다.
+- Environments로 유연하고 안전한 협업 워크플로를 구성합니다.
+- Enterprise 기능(Git Sync, RBAC, mocking, secrets 등)은 이후 모듈에서 실습합니다.
+
+![Summary](/img/module-01/module-01-summary.png)
+
+**다음:** [Module 02 프로젝트 설정과 Git 연동](/docs/module-02-project-setup-git/)
 
 ## 확인
 
-- [ ] Insomnia 버전이 **13.5.0**이다.
-- [ ] Workspace → Project → API Collection 관계를 설명할 수 있다.
-- [ ] Spec / Collection / Tests / Environments가 어디에 있는지 안다.
-- [ ] Modules 1–7은 accounts, 8–9는 transactions라는 맵을 안다.
+- [ ] Insomnia 버전이 **13.5.0**입니다.
+- [ ] Desktop App과 Inso CLI의 역할을 구분합니다.
+- [ ] Design · Debug · Test 세 단계를 설명할 수 있습니다.
+- [ ] Global / Base / Sub · Shared / Private 환경 차이를 이해합니다.
+- [ ] 민감 값은 Private 환경 또는 Vault에 둔다는 점을 확인합니다.
