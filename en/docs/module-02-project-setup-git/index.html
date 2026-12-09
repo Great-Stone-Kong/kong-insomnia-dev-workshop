@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en" dir="ltr" class="docs-wrapper plugin-docs plugin-id-default docs-version-current docs-doc-page docs-doc-id-module-02-project-setup-git/index" data-has-hydrated="false">
+<head>
+<meta charset="UTF-8">
+<meta name="generator" content="Docusaurus v3.10.2">
+<title data-rh="true">Project Setup and Git Integration | Kong Insomnia Developer Workshop</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="https://great-stone-kong.github.io/kong-insomnia-dev-workshop/en/img/kong-logomark.png"><meta data-rh="true" name="twitter:image" content="https://great-stone-kong.github.io/kong-insomnia-dev-workshop/en/img/kong-logomark.png"><meta data-rh="true" property="og:url" content="https://great-stone-kong.github.io/kong-insomnia-dev-workshop/en/docs/module-02-project-setup-git/"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" property="og:locale:alternate" content="ko"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Project Setup and Git Integration | Kong Insomnia Developer Workshop"><meta data-rh="true" name="description" content="Academy code: KDLL-232"><meta data-rh="true" property="og:description" content="Academy code: KDLL-232"><link data-rh="true" rel="icon" href="/kong-insomnia-dev-workshop/en/img/favicon.png"><link data-rh="true" rel="canonical" href="https://great-stone-kong.github.io/kong-insomnia-dev-workshop/en/docs/module-02-project-setup-git/"><link data-rh="true" rel="alternate" href="https://great-stone-kong.github.io/kong-insomnia-dev-workshop/docs/module-02-project-setup-git/" hreflang="ko"><link data-rh="true" rel="alternate" href="https://great-stone-kong.github.io/kong-insomnia-dev-workshop/en/docs/module-02-project-setup-git/" hreflang="en"><link data-rh="true" rel="alternate" href="https://great-stone-kong.github.io/kong-insomnia-dev-workshop/docs/module-02-project-setup-git/" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Project Setup and Git Integration","item":"https://great-stone-kong.github.io/kong-insomnia-dev-workshop/en/docs/module-02-project-setup-git/"}]}</script><link rel="stylesheet" href="/kong-insomnia-dev-workshop/en/assets/css/styles.ef68edb7.css">
+<script src="/kong-insomnia-dev-workshop/en/assets/js/runtime~main.30d8dcbd.js" defer="defer"></script>
+<script src="/kong-insomnia-dev-workshop/en/assets/js/main.b33b0ed0.js" defer="defer"></script>
+</head>
+<body>
+<svg style="display: none;"><defs>
+<symbol id="theme-svg-external-link" viewBox="0 0 24 24"><path fill="currentColor" d="M21 13v10h-21v-19h12v2h-10v15h17v-8h2zm3-12h-10.988l4.035 4-6.977 7.07 2.828 2.828 6.977-7.07 4.125 4.172v-11z"/></symbol>
+</defs></svg>
+<script>!function(){var t=function(){try{return new URLSearchParams(window.location.search).get("docusaurus-theme")}catch(t){}}()||function(){try{return window.localStorage.getItem("theme")}catch(t){}}();document.documentElement.setAttribute("data-theme",t||(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")),document.documentElement.setAttribute("data-theme-choice",t||"system")}(),function(){try{const c=new URLSearchParams(window.location.search).entries();for(var[t,e]of c)if(t.startsWith("docusaurus-data-")){var a=t.replace("docusaurus-data-","data-");document.documentElement.setAttribute(a,e)}}catch(t){}}()</script><div id="__docusaurus"><link rel="preload" as="image" href="/kong-insomnia-dev-workshop/en/img/kong-logomark.png"><div role="region" aria-label="Skip to main content"><a class="skipToContent_fXgn" href="#__docusaurus_skipToContent_fallback">Skip to main content</a></div><nav aria-label="Main" class="theme-layout-navbar navbar navbar--fixed-top"><div class="navbar__inner"><div class="theme-layout-navbar-left navbar__items"><button aria-label="Toggle navigation bar" aria-expanded="false" class="navbar__toggle clean-btn" type="button"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-miterlimit="10" stroke-width="2" d="M4 7h22M4 15h22M4 23h22"></path></svg></button><a class="navbar__brand" href="/kong-insomnia-dev-workshop/en/"><div class="navbar__logo"><img src="/kong-insomnia-dev-workshop/en/img/kong-logomark.png" alt="Kong" class="themedComponent_mlkZ themedComponent--light_NVdE"><img src="/kong-insomnia-dev-workshop/en/img/kong-logomark.png" alt="Kong" class="themedComponent_mlkZ themedComponent--dark_xIcU"></div><b class="navbar__title text--truncate">Kong Insomnia Developer Workshop</b></a><a aria-current="page" class="navbar__item navbar__link navbar__link--active" href="/kong-insomnia-dev-workshop/en/docs/intro/">Labs</a></div><div class="theme-layout-navbar-right navbar__items navbar__items--right"><div class="navbar__item dropdown dropdown--hoverable dropdown--right"><a href="#" aria-haspopup="true" aria-expanded="false" role="button" class="navbar__link"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" class="iconLanguage_nlXk"><path fill="currentColor" d="M12.87 15.07l-2.54-2.51.03-.03c1.74-1.94 2.98-4.17 3.71-6.53H17V4h-7V2H8v2H1v1.99h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7l1.62-4.33L19.12 17h-3.24z"></path></svg>English</a><ul class="dropdown__menu"><li><a href="/kong-insomnia-dev-workshop/docs/module-02-project-setup-git/" target="_self" rel="noopener noreferrer" class="dropdown__link" lang="ko">한국어</a></li><li><a href="/kong-insomnia-dev-workshop/en/docs/module-02-project-setup-git/" target="_self" rel="noopener noreferrer" class="dropdown__link dropdown__link--active" lang="en">English</a></li></ul></div><a href="https://github.com/Great-Stone-Kong/kong-insomnia-dev-workshop" target="_blank" rel="noopener noreferrer" class="navbar__item navbar__link">GitHub<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a><div class="toggle_vylO colorModeToggle_DEke"><button class="clean-btn toggleButton_gllP toggleButtonDisabled_aARS" type="button" disabled="" title="system mode" aria-label="Switch between dark and light mode (currently system mode)"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_g3eP lightToggleIcon_pyhR"><path fill="currentColor" d="M12,9c1.65,0,3,1.35,3,3s-1.35,3-3,3s-3-1.35-3-3S10.35,9,12,9 M12,7c-2.76,0-5,2.24-5,5s2.24,5,5,5s5-2.24,5-5 S14.76,7,12,7L12,7z M2,13l2,0c0.55,0,1-0.45,1-1s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S1.45,13,2,13z M20,13l2,0c0.55,0,1-0.45,1-1 s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S19.45,13,20,13z M11,2v2c0,0.55,0.45,1,1,1s1-0.45,1-1V2c0-0.55-0.45-1-1-1S11,1.45,11,2z M11,20v2c0,0.55,0.45,1,1,1s1-0.45,1-1v-2c0-0.55-0.45-1-1-1C11.45,19,11,19.45,11,20z M5.99,4.58c-0.39-0.39-1.03-0.39-1.41,0 c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0s0.39-1.03,0-1.41L5.99,4.58z M18.36,16.95 c-0.39-0.39-1.03-0.39-1.41,0c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0c0.39-0.39,0.39-1.03,0-1.41 L18.36,16.95z M19.42,5.99c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06c-0.39,0.39-0.39,1.03,0,1.41 s1.03,0.39,1.41,0L19.42,5.99z M7.05,18.36c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06 c-0.39,0.39-0.39,1.03,0,1.41s1.03,0.39,1.41,0L7.05,18.36z"></path></svg><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_g3eP darkToggleIcon_wfgR"><path fill="currentColor" d="M9.37,5.51C9.19,6.15,9.1,6.82,9.1,7.5c0,4.08,3.32,7.4,7.4,7.4c0.68,0,1.35-0.09,1.99-0.27C17.45,17.19,14.93,19,12,19 c-3.86,0-7-3.14-7-7C5,9.07,6.81,6.55,9.37,5.51z M12,3c-4.97,0-9,4.03-9,9s4.03,9,9,9s9-4.03,9-9c0-0.46-0.04-0.92-0.1-1.36 c-0.98,1.37-2.58,2.26-4.4,2.26c-2.98,0-5.4-2.42-5.4-5.4c0-1.81,0.89-3.42,2.26-4.4C12.92,3.04,12.46,3,12,3L12,3z"></path></svg><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_g3eP systemToggleIcon_QzmC"><path fill="currentColor" d="m12 21c4.971 0 9-4.029 9-9s-4.029-9-9-9-9 4.029-9 9 4.029 9 9 9zm4.95-13.95c1.313 1.313 2.05 3.093 2.05 4.95s-0.738 3.637-2.05 4.95c-1.313 1.313-3.093 2.05-4.95 2.05v-14c1.857 0 3.637 0.737 4.95 2.05z"></path></svg></button></div><div class="navbarSearchContainer_Bca1"></div></div></div><div role="presentation" class="navbar-sidebar__backdrop"></div></nav><div id="__docusaurus_skipToContent_fallback" class="theme-layout-main main-wrapper mainWrapper_z2l0"><div class="docsWrapper_hBAB"><button aria-label="Scroll back to top" class="clean-btn theme-back-to-top-button backToTopButton_sjWU" type="button"></button><div class="docRoot_UBD9"><aside class="theme-doc-sidebar-container docSidebarContainer_YfHR"><div class="sidebarViewport_aRkj"><div class="sidebar_njMd"><nav aria-label="Docs sidebar" class="menu thin-scrollbar menu_SIkG"><ul class="theme-doc-sidebar-menu menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/kong-insomnia-dev-workshop/en/docs/intro/"><span class="linkLabel_WmDU">Workshop overview</span></a></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret menu__link--active" role="button" aria-expanded="true" href="/kong-insomnia-dev-workshop/en/docs/module-01-introduction/"><span class="categoryLinkLabel_W154">Modules</span></a></div><ul class="menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/kong-insomnia-dev-workshop/en/docs/module-01-introduction/"><span class="linkLabel_WmDU">Introduction to Kong Insomnia</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link menu__link--active" aria-current="page" tabindex="0" href="/kong-insomnia-dev-workshop/en/docs/module-02-project-setup-git/"><span class="linkLabel_WmDU">Project Setup and Git Integration</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/kong-insomnia-dev-workshop/en/docs/module-03-api-design/"><span class="linkLabel_WmDU">Designing an API Specification</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/kong-insomnia-dev-workshop/en/docs/module-04-collections-scripting/"><span class="linkLabel_WmDU">Collections and Scripting</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/kong-insomnia-dev-workshop/en/docs/module-05-testing/"><span class="linkLabel_WmDU">Testing APIs</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/kong-insomnia-dev-workshop/en/docs/module-06-spectral-linting/"><span class="linkLabel_WmDU">Custom Linting with Spectral</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/kong-insomnia-dev-workshop/en/docs/module-07-inso-cicd/"><span class="linkLabel_WmDU">CI/CD Testing with Inso CLI</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/kong-insomnia-dev-workshop/en/docs/module-08-mocking/"><span class="linkLabel_WmDU">Mocking with Insomnia</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/kong-insomnia-dev-workshop/en/docs/module-09-secrets-collaboration/"><span class="linkLabel_WmDU">Secrets and Secure Collaboration</span></a></li></ul></li></ul></nav></div></div></aside><main class="docMainContainer_TBSr"><div class="container padding-top--md padding-bottom--lg"><div class="row"><div class="col docItemCol_VOVn"><div class="docItemContainer_Djhp"><article><nav class="theme-doc-breadcrumbs breadcrumbsContainer_Z_bl" aria-label="Breadcrumbs"><ul class="breadcrumbs"><li class="breadcrumbs__item"><a aria-label="Home page" class="breadcrumbs__link" href="/kong-insomnia-dev-workshop/en/"><svg viewBox="0 0 24 24" class="breadcrumbHomeIcon_YNFT"><path d="M10 19v-5h4v5c0 .55.45 1 1 1h3c.55 0 1-.45 1-1v-7h1.7c.46 0 .68-.57.33-.87L12.67 3.6c-.38-.34-.96-.34-1.34 0l-8.36 7.53c-.34.3-.13.87.33.87H5v7c0 .55.45 1 1 1h3c.55 0 1-.45 1-1z" fill="currentColor"></path></svg></a></li><li class="breadcrumbs__item"><span class="breadcrumbs__link">Modules</span></li><li class="breadcrumbs__item breadcrumbs__item--active"><span class="breadcrumbs__link">Project Setup and Git Integration</span></li></ul></nav><div class="tocCollapsible_ETCw theme-doc-toc-mobile tocMobile_ITEo"><button type="button" class="clean-btn tocCollapsibleButton_TO0P">On this page</button></div><div class="theme-doc-markdown markdown"><header><h1>Project Setup and Git Integration</h1></header><p>Academy code: <code>KDLL-232</code></p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="purpose">Purpose<a href="#purpose" class="hash-link" aria-label="Direct link to Purpose" title="Direct link to Purpose" translate="no">​</a></h2>
+<p>Set up a Git-backed project in Insomnia, connect it to GitHub, practice Git operations, and see how Insomnia stores project metadata.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="prerequisites">Prerequisites<a href="#prerequisites" class="hash-link" aria-label="Direct link to Prerequisites" title="Direct link to Prerequisites" translate="no">​</a></h2>
+<ul>
+<li class="">Module 01 complete (Insomnia <strong>13.5.0</strong>)</li>
+<li class="">Docker and Docker Compose</li>
+<li class="">A GitHub account</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="module-objectives">Module Objectives<a href="#module-objectives" class="hash-link" aria-label="Direct link to Module Objectives" title="Direct link to Module Objectives" translate="no">​</a></h2>
+<ol>
+<li class="">Clone and run <code>accounts-service</code> locally</li>
+<li class="">Open Insomnia and sign in</li>
+<li class="">Set up a Git-synced project in Insomnia</li>
+<li class="">Explore how metadata is stored</li>
+<li class="">Explore Git operations and branch management in the Insomnia app</li>
+</ol>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="lab">Lab<a href="#lab" class="hash-link" aria-label="Direct link to Lab" title="Direct link to Lab" translate="no">​</a></h2>
+<p>Path: <code>labs/accounts-service</code><br>
+Image: <code>kongcx/accounts-service:1.0.1</code> · host port <strong>8081</strong></p>
+<p>Template repository: <a href="https://github.com/Great-Stone-Kong/kong-insomnia-dev-workshop" target="_blank" rel="noopener noreferrer" class="">Great-Stone-Kong/kong-insomnia-dev-workshop</a></p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="steps">Steps<a href="#steps" class="hash-link" aria-label="Direct link to Steps" title="Direct link to Steps" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="1-create-your-repository-from-the-template">1. Create your repository from the template<a href="#1-create-your-repository-from-the-template" class="hash-link" aria-label="Direct link to 1. Create your repository from the template" title="Direct link to 1. Create your repository from the template" translate="no">​</a></h3>
+<p>Do not push to the shared upstream. Create your own repo from the template.</p>
+<ol>
+<li class="">Open <a href="https://github.com/Great-Stone-Kong/kong-insomnia-dev-workshop" target="_blank" rel="noopener noreferrer" class="">https://github.com/Great-Stone-Kong/kong-insomnia-dev-workshop</a></li>
+<li class="">Click <strong>Use this template</strong> → <strong>Create a new repository</strong></li>
+<li class="">Name it e.g. <code>kong-insomnia-dev-workshop-&lt;your-initials&gt;</code></li>
+<li class="">Clone your new repository locally</li>
+</ol>
+<div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token function" style="color:#d73a49">git</span><span class="token plain"> clone https://github.com/</span><span class="token operator" style="color:#393A34">&lt;</span><span class="token plain">you</span><span class="token operator" style="color:#393A34">&gt;</span><span class="token plain">/kong-insomnia-dev-workshop-</span><span class="token operator" style="color:#393A34">&lt;</span><span class="token plain">your-initials</span><span class="token operator" style="color:#393A34">&gt;</span><span class="token plain">.git</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain"></span><span class="token builtin class-name">cd</span><span class="token plain"> kong-insomnia-dev-workshop-</span><span class="token operator" style="color:#393A34">&lt;</span><span class="token plain">your-initials</span><span class="token operator" style="color:#393A34">&gt;</span><br></div></code></pre></div></div>
+<p>Operator note: the upstream repo must have <strong>Template repository</strong> enabled in Settings for <strong>Use this template</strong> to appear.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="2-start-accounts-service-with-docker-compose">2. Start accounts-service with Docker Compose<a href="#2-start-accounts-service-with-docker-compose" class="hash-link" aria-label="Direct link to 2. Start accounts-service with Docker Compose" title="Direct link to 2. Start accounts-service with Docker Compose" translate="no">​</a></h3>
+<p>The Compose file lives under <code>labs/accounts-service</code>. Change into that directory (not the repo root) before starting.</p>
+<div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token builtin class-name">cd</span><span class="token plain"> labs/accounts-service</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain"></span><span class="token function" style="color:#d73a49">docker</span><span class="token plain"> compose up </span><span class="token parameter variable" style="color:#36acaa">-d</span><br></div></code></pre></div></div>
+<p>Configuration summary:</p>
+<div class="language-yaml codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-yaml codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token key atrule" style="color:#00a4db">services</span><span class="token punctuation" style="color:#393A34">:</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">  </span><span class="token key atrule" style="color:#00a4db">accounts-service</span><span class="token punctuation" style="color:#393A34">:</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">    </span><span class="token key atrule" style="color:#00a4db">image</span><span class="token punctuation" style="color:#393A34">:</span><span class="token plain"> kongcx/accounts</span><span class="token punctuation" style="color:#393A34">-</span><span class="token plain">service</span><span class="token punctuation" style="color:#393A34">:</span><span class="token plain">1.0.1</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">    </span><span class="token key atrule" style="color:#00a4db">ports</span><span class="token punctuation" style="color:#393A34">:</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">      </span><span class="token punctuation" style="color:#393A34">-</span><span class="token plain"> </span><span class="token string" style="color:#e3116c">&quot;8081:8081&quot;</span><br></div></code></pre></div></div>
+<p>Verify:</p>
+<div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token function" style="color:#d73a49">docker</span><span class="token plain"> compose </span><span class="token function" style="color:#d73a49">ps</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain"></span><span class="token function" style="color:#d73a49">curl</span><span class="token plain"> </span><span class="token parameter variable" style="color:#36acaa">-sS</span><span class="token plain"> http://localhost:8081/health</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain"></span><span class="token function" style="color:#d73a49">curl</span><span class="token plain"> </span><span class="token parameter variable" style="color:#36acaa">-sS</span><span class="token plain"> http://localhost:8081/accounts</span><br></div></code></pre></div></div>
+<p><img decoding="async" loading="lazy" alt="docker compose up in labs/accounts-service" src="/kong-insomnia-dev-workshop/en/assets/images/module-02-1-76f829a6ace2cd79c565f570dfd49d0e.png" width="2408" height="510" class="img_ev3q"></p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="3-open-insomnia-and-sign-in">3. Open Insomnia and sign in<a href="#3-open-insomnia-and-sign-in" class="hash-link" aria-label="Direct link to 3. Open Insomnia and sign in" title="Direct link to 3. Open Insomnia and sign in" translate="no">​</a></h3>
+<ol>
+<li class="">Open Insomnia</li>
+<li class="">Sign in with <strong>Continue with Email</strong> (or Google / GitHub / SSO). Email creates an account if you do not have one</li>
+<li class="">After browser auth, Insomnia returns to the app</li>
+</ol>
+<p><img decoding="async" loading="lazy" alt="Insomnia sign-in" src="/kong-insomnia-dev-workshop/en/assets/images/module-02-2-1-4886227effad93c8125bf29c4165bdbc.png" width="2958" height="1888" class="img_ev3q"></p>
+<p><img decoding="async" loading="lazy" alt="Insomnia email confirmation" src="/kong-insomnia-dev-workshop/en/assets/images/module-02-2-2-ab0bc86cf46561d83d47ac4a1aebea26.png" width="2954" height="1888" class="img_ev3q"></p>
+<p><img decoding="async" loading="lazy" alt="Insomnia after sign-in" src="/kong-insomnia-dev-workshop/en/assets/images/module-02-2-3-b1f7a2b0caa0b992ef8f838f528981fc.png" width="2958" height="1888" class="img_ev3q"></p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="4-add-your-github-account-to-insomnia">4. Add your GitHub account to Insomnia<a href="#4-add-your-github-account-to-insomnia" class="hash-link" aria-label="Direct link to 4. Add your GitHub account to Insomnia" title="Direct link to 4. Add your GitHub account to Insomnia" translate="no">​</a></h3>
+<ol>
+<li class="">Open <strong>Preferences</strong> from the menu bar</li>
+<li class="">Open the <strong>Credentials</strong> tab</li>
+<li class="">Under Git Credentials, <strong>+ Add Credential</strong> → <strong>Github</strong></li>
+<li class="">Click <strong>Authenticate with Github App</strong> and authorize in the browser</li>
+<li class="">If the app does not refresh, paste the token from the browser into the dialog</li>
+</ol>
+<p>Confirm the GitHub App can access your workshop repository.</p>
+<p><img decoding="async" loading="lazy" alt="Add GitHub credential" src="/kong-insomnia-dev-workshop/en/assets/images/module-02-3-1-124adb369eca8c36480b3932513e69c0.png" width="2958" height="1888" class="img_ev3q"></p>
+<p><img decoding="async" loading="lazy" alt="Authorize GitHub App" src="/kong-insomnia-dev-workshop/en/assets/images/module-02-3-2-1c45de328d2c595f8534bddb81964053.png" width="2954" height="1888" class="img_ev3q"></p>
+<p><img decoding="async" loading="lazy" alt="Insomnia after GitHub App link" src="/kong-insomnia-dev-workshop/en/assets/images/module-02-3-3-c218b3e0058a2beddf2543804241f2b6.png" width="2958" height="1888" class="img_ev3q"></p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="5-add-a-git-backed-project">5. Add a Git-backed project<a href="#5-add-a-git-backed-project" class="hash-link" aria-label="Direct link to 5. Add a Git-backed project" title="Direct link to 5. Add a Git-backed project" translate="no">​</a></h3>
+<ol>
+<li class="">Click <strong>+ New Project</strong> under PROJECTS</li>
+<li class=""><strong>Project name</strong> e.g. <code>kong-insomnia-dev-workshop-&lt;your-initials&gt;</code></li>
+<li class="">Set <strong>Type</strong> to <strong>Git Sync</strong></li>
+<li class="">Under <strong>Authorized as</strong>, select the linked GitHub account</li>
+<li class="">Choose repository <code>kong-insomnia-dev-workshop-&lt;your-initials&gt;</code></li>
+<li class="">Click <strong>Scan for files</strong>. If none are found, click <strong>Create Blank Project</strong></li>
+<li class="">Confirm the <strong>Git sync</strong> icon next to the project</li>
+</ol>
+<p>Alternatively use <strong>Open local folder</strong> on the same clone. The default workshop path matches Academy: connect the <strong>GitHub remote</strong>.</p>
+<p><img decoding="async" loading="lazy" alt="Create Git Sync project" src="/kong-insomnia-dev-workshop/en/assets/images/module-02-4-1-bdf368ad2f7ae93bd9a12179f1285e1a.png" width="2870" height="2084" class="img_ev3q"></p>
+<p><img decoding="async" loading="lazy" alt="Confirm Git Sync project" src="/kong-insomnia-dev-workshop/en/assets/images/module-02-4-2-8a03042cbb541793b3f24348e2c6634c.png" width="2958" height="1328" class="img_ev3q"></p>
+<p><img decoding="async" loading="lazy" alt="Git Sync project indicator" src="/kong-insomnia-dev-workshop/en/assets/images/module-02-4-3-8a09c40bfbad3ec1237d8112872d3c53.png" width="2958" height="1328" class="img_ev3q"></p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="6-how-insomnia-stores-project-metadata">6. How Insomnia stores project metadata<a href="#6-how-insomnia-stores-project-metadata" class="hash-link" aria-label="Direct link to 6. How Insomnia stores project metadata" title="Direct link to 6. How Insomnia stores project metadata" translate="no">​</a></h3>
+<p>In Insomnia <strong>v11+</strong> (this workshop uses <strong>13.5.0</strong>):</p>
+<ul>
+<li class="">Metadata is <strong>embedded</strong> in OpenAPI / collection YAML files</li>
+<li class="">There is no separate root-only <strong><code>.insomnia</code></strong> directory model from older versions</li>
+<li class="">Sync and collaboration are simpler, and <strong>multiple OAS or collection files</strong> can live in one Git repo (this monorepo)</li>
+</ul>
+<p>After you create Specs and collections in later modules, those YAML files show up in Git.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="7-git-operations-in-insomnia">7. Git operations in Insomnia<a href="#7-git-operations-in-insomnia" class="hash-link" aria-label="Direct link to 7. Git operations in Insomnia" title="Direct link to 7. Git operations in Insomnia" translate="no">​</a></h3>
+<p>Open the Sync menu from the branch label (e.g. <code>main</code>) at the bottom left.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Action</th><th>Role</th></tr></thead><tbody><tr><td><strong>Open folder</strong></td><td>Open the local repo in the OS file manager</td></tr><tr><td><strong>Branches</strong></td><td>Create and switch branches</td></tr><tr><td><strong>Commit</strong></td><td>Commit locally</td></tr><tr><td><strong>Push</strong> / <strong>Pull</strong></td><td>Sync with remote</td></tr><tr><td><strong>History</strong></td><td>Commit history</td></tr><tr><td><strong>Fetch</strong></td><td>Refresh remote refs</td></tr><tr><td><strong>Merge</strong></td><td>Merge and resolve conflicts (where the UI supports it)</td></tr></tbody></table>
+<p>Recommended flow:</p>
+<ul>
+<li class="">Work on feature branches; use pull requests for review</li>
+<li class=""><strong>Commit</strong> → inspect diffs, stage, message → <strong>Push</strong></li>
+<li class=""><strong>Pull</strong> collaborator changes</li>
+<li class="">(Optional) Connect an LLM to suggest commit messages from changed files
+<ul>
+<li class="">Preferences &gt; AI settings</li>
+</ul>
+</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Git Sync menu" src="/kong-insomnia-dev-workshop/en/assets/images/module-02-5-7be1261cc8fb7a96dd5c1a5f7bb0ed04.png" width="2958" height="1328" class="img_ev3q"></p>
+<p>Additional operations:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Action</th><th>How</th><th>Note</th></tr></thead><tbody><tr><td>Disconnect</td><td>Preferences → Credentials → remove linked account</td><td></td></tr><tr><td>Rename Project</td><td>Right-click project or <code>...</code> → Settings</td><td><strong>Local only</strong>, not synced to Git</td></tr><tr><td>Delete Project</td><td>Right-click or <code>...</code> → Delete Project</td><td><strong>Does not</strong> delete the remote GitHub repo</td></tr><tr><td>Delete file</td><td>Right-click file or <code>...</code> → Delete</td><td><strong>Does</strong> delete remote file after commit/push</td></tr></tbody></table>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="8-prepare-a-feature-branch-for-module-03">8. Prepare a feature branch for Module 03<a href="#8-prepare-a-feature-branch-for-module-03" class="hash-link" aria-label="Direct link to 8. Prepare a feature branch for Module 03" title="Direct link to 8. Prepare a feature branch for Module 03" translate="no">​</a></h3>
+<p>Before designing the API spec:</p>
+<ol>
+<li class="">Sync menu → <strong>Branches</strong></li>
+<li class="">New branch name: <code>feature/api-spec-design</code></li>
+<li class=""><strong>Create</strong> — Insomnia switches to the new branch</li>
+</ol>
+<p>Feature branches keep changes isolated for review.</p>
+<p><img decoding="async" loading="lazy" alt="Git Branches menu" src="/kong-insomnia-dev-workshop/en/assets/images/module-02-6-1-8006216b3185c56062723ec6299674dc.png" width="2958" height="1328" class="img_ev3q"></p>
+<p><img decoding="async" loading="lazy" alt="Branch created and switched" src="/kong-insomnia-dev-workshop/en/assets/images/module-02-6-2-c39f54c820d2a11c758462e9244e2c20.png" width="2958" height="1328" class="img_ev3q"></p>
+<p><img decoding="async" loading="lazy" alt="Current branch" src="/kong-insomnia-dev-workshop/en/assets/images/module-02-6-3-3fa52187bb9de1a4e2db1ccd5df551ad.png" width="2870" height="1240" class="img_ev3q"></p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="summary-and-what-is-next">Summary and what is next<a href="#summary-and-what-is-next" class="hash-link" aria-label="Direct link to Summary and what is next" title="Direct link to Summary and what is next" translate="no">​</a></h2>
+<p>You have now:</p>
+<ul>
+<li class="">Created your repo from the template and run <code>accounts-service</code> from <code>labs/accounts-service</code></li>
+<li class="">Set up a Git-synced Insomnia project</li>
+<li class="">Learned how metadata is stored in Insomnia v11+</li>
+<li class="">Explored Git operations and branches in the app</li>
+</ul>
+<p><strong>Next:</strong> <a class="" href="/kong-insomnia-dev-workshop/en/docs/module-03-api-design/">Module 03 Designing an API Specification</a></p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="verification">Verification<a href="#verification" class="hash-link" aria-label="Direct link to Verification" title="Direct link to Verification" translate="no">​</a></h2>
+<ul class="contains-task-list containsTaskList_mC6p">
+<li class="task-list-item"><input type="checkbox" disabled=""> Created <code>kong-insomnia-dev-workshop-&lt;initials&gt;</code> from the template</li>
+<li class="task-list-item"><input type="checkbox" disabled=""> <code>cd labs/accounts-service &amp;&amp; docker compose up -d</code> then <code>/health</code> and <code>/accounts</code> succeed</li>
+<li class="task-list-item"><input type="checkbox" disabled=""> Signed in to Insomnia with GitHub credentials linked</li>
+<li class="task-list-item"><input type="checkbox" disabled=""> Git Sync project points at your GitHub repository</li>
+<li class="task-list-item"><input type="checkbox" disabled=""> Sync menu shows Commit / Push / Pull / Branches</li>
+<li class="task-list-item"><input type="checkbox" disabled=""> (Recommended) Created branch <code>feature/api-spec-design</code></li>
+</ul></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col noPrint_WFHX"><a href="https://github.com/Great-Stone-Kong/kong-insomnia-dev-workshop/tree/main/website/docs/module-02-project-setup-git/index.md" target="_blank" rel="noopener noreferrer" class="theme-edit-this-page"><svg fill="currentColor" height="20" width="20" viewBox="0 0 40 40" class="iconEdit_Z9Sw" aria-hidden="true"><g><path d="m34.5 11.7l-3 3.1-6.3-6.3 3.1-3q0.5-0.5 1.2-0.5t1.1 0.5l3.9 3.9q0.5 0.4 0.5 1.1t-0.5 1.2z m-29.5 17.1l18.4-18.5 6.3 6.3-18.4 18.4h-6.3v-6.2z"></path></g></svg>Edit this page</a></div><div class="col lastUpdated_JAkA"></div></div></footer></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Docs pages"><a class="pagination-nav__link pagination-nav__link--prev" href="/kong-insomnia-dev-workshop/en/docs/module-01-introduction/"><div class="pagination-nav__sublabel">Previous</div><div class="pagination-nav__label">Introduction to Kong Insomnia</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/kong-insomnia-dev-workshop/en/docs/module-03-api-design/"><div class="pagination-nav__sublabel">Next</div><div class="pagination-nav__label">Designing an API Specification</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_bqdL thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#purpose" class="table-of-contents__link toc-highlight">Purpose</a></li><li><a href="#prerequisites" class="table-of-contents__link toc-highlight">Prerequisites</a></li><li><a href="#module-objectives" class="table-of-contents__link toc-highlight">Module Objectives</a></li><li><a href="#lab" class="table-of-contents__link toc-highlight">Lab</a></li><li><a href="#steps" class="table-of-contents__link toc-highlight">Steps</a><ul><li><a href="#1-create-your-repository-from-the-template" class="table-of-contents__link toc-highlight">1. Create your repository from the template</a></li><li><a href="#2-start-accounts-service-with-docker-compose" class="table-of-contents__link toc-highlight">2. Start accounts-service with Docker Compose</a></li><li><a href="#3-open-insomnia-and-sign-in" class="table-of-contents__link toc-highlight">3. Open Insomnia and sign in</a></li><li><a href="#4-add-your-github-account-to-insomnia" class="table-of-contents__link toc-highlight">4. Add your GitHub account to Insomnia</a></li><li><a href="#5-add-a-git-backed-project" class="table-of-contents__link toc-highlight">5. Add a Git-backed project</a></li><li><a href="#6-how-insomnia-stores-project-metadata" class="table-of-contents__link toc-highlight">6. How Insomnia stores project metadata</a></li><li><a href="#7-git-operations-in-insomnia" class="table-of-contents__link toc-highlight">7. Git operations in Insomnia</a></li><li><a href="#8-prepare-a-feature-branch-for-module-03" class="table-of-contents__link toc-highlight">8. Prepare a feature branch for Module 03</a></li></ul></li><li><a href="#summary-and-what-is-next" class="table-of-contents__link toc-highlight">Summary and what is next</a></li><li><a href="#verification" class="table-of-contents__link toc-highlight">Verification</a></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Docs</div><ul class="footer__items clean-list"><li class="footer__item"><a class="footer__link-item" href="/kong-insomnia-dev-workshop/en/docs/intro/">Intro</a></li><li class="footer__item"><a class="footer__link-item" href="/kong-insomnia-dev-workshop/en/docs/module-01-introduction/">Module 01</a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">More</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://github.com/Great-Stone-Kong/kong-insomnia-dev-workshop" target="_blank" rel="noopener noreferrer" class="footer__link-item">GitHub<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://github.com/Great-Stone-Kong/kong-insomnia-dev-workshop/tree/main/labs" target="_blank" rel="noopener noreferrer" class="footer__link-item">Labs<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div></div><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2026 Great-Stone-Kong. Built with Docusaurus.</div></div></div></footer></div>
+</body>
+</html>

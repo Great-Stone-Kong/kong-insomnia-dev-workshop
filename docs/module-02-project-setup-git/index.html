@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="ko" dir="ltr" class="docs-wrapper plugin-docs plugin-id-default docs-version-current docs-doc-page docs-doc-id-module-02-project-setup-git/index" data-has-hydrated="false">
+<head>
+<meta charset="UTF-8">
+<meta name="generator" content="Docusaurus v3.10.2">
+<title data-rh="true">프로젝트 설정과 Git 연동 | Kong Insomnia Developer Workshop</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="https://great-stone-kong.github.io/kong-insomnia-dev-workshop/img/kong-logomark.png"><meta data-rh="true" name="twitter:image" content="https://great-stone-kong.github.io/kong-insomnia-dev-workshop/img/kong-logomark.png"><meta data-rh="true" property="og:url" content="https://great-stone-kong.github.io/kong-insomnia-dev-workshop/docs/module-02-project-setup-git/"><meta data-rh="true" property="og:locale" content="ko"><meta data-rh="true" property="og:locale:alternate" content="en"><meta data-rh="true" name="docusaurus_locale" content="ko"><meta data-rh="true" name="docsearch:language" content="ko"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="프로젝트 설정과 Git 연동 | Kong Insomnia Developer Workshop"><meta data-rh="true" name="description" content="Academy 코드: KDLL-232"><meta data-rh="true" property="og:description" content="Academy 코드: KDLL-232"><link data-rh="true" rel="icon" href="/kong-insomnia-dev-workshop/img/favicon.png"><link data-rh="true" rel="canonical" href="https://great-stone-kong.github.io/kong-insomnia-dev-workshop/docs/module-02-project-setup-git/"><link data-rh="true" rel="alternate" href="https://great-stone-kong.github.io/kong-insomnia-dev-workshop/docs/module-02-project-setup-git/" hreflang="ko"><link data-rh="true" rel="alternate" href="https://great-stone-kong.github.io/kong-insomnia-dev-workshop/en/docs/module-02-project-setup-git/" hreflang="en"><link data-rh="true" rel="alternate" href="https://great-stone-kong.github.io/kong-insomnia-dev-workshop/docs/module-02-project-setup-git/" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"프로젝트 설정과 Git 연동","item":"https://great-stone-kong.github.io/kong-insomnia-dev-workshop/docs/module-02-project-setup-git/"}]}</script><link rel="stylesheet" href="/kong-insomnia-dev-workshop/assets/css/styles.ef68edb7.css">
+<script src="/kong-insomnia-dev-workshop/assets/js/runtime~main.7b9d0523.js" defer="defer"></script>
+<script src="/kong-insomnia-dev-workshop/assets/js/main.4b4779ac.js" defer="defer"></script>
+</head>
+<body>
+<svg style="display: none;"><defs>
+<symbol id="theme-svg-external-link" viewBox="0 0 24 24"><path fill="currentColor" d="M21 13v10h-21v-19h12v2h-10v15h17v-8h2zm3-12h-10.988l4.035 4-6.977 7.07 2.828 2.828 6.977-7.07 4.125 4.172v-11z"/></symbol>
+</defs></svg>
+<script>!function(){var t=function(){try{return new URLSearchParams(window.location.search).get("docusaurus-theme")}catch(t){}}()||function(){try{return window.localStorage.getItem("theme")}catch(t){}}();document.documentElement.setAttribute("data-theme",t||(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")),document.documentElement.setAttribute("data-theme-choice",t||"system")}(),function(){try{const c=new URLSearchParams(window.location.search).entries();for(var[t,e]of c)if(t.startsWith("docusaurus-data-")){var a=t.replace("docusaurus-data-","data-");document.documentElement.setAttribute(a,e)}}catch(t){}}()</script><div id="__docusaurus"><link rel="preload" as="image" href="/kong-insomnia-dev-workshop/img/kong-logomark.png"><div role="region" aria-label="본문으로 건너뛰기"><a class="skipToContent_fXgn" href="#__docusaurus_skipToContent_fallback">본문으로 건너뛰기</a></div><nav aria-label="메인" class="theme-layout-navbar navbar navbar--fixed-top"><div class="navbar__inner"><div class="theme-layout-navbar-left navbar__items"><button aria-label="사이드바 펼치거나 접기" aria-expanded="false" class="navbar__toggle clean-btn" type="button"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-miterlimit="10" stroke-width="2" d="M4 7h22M4 15h22M4 23h22"></path></svg></button><a class="navbar__brand" href="/kong-insomnia-dev-workshop/"><div class="navbar__logo"><img src="/kong-insomnia-dev-workshop/img/kong-logomark.png" alt="Kong" class="themedComponent_mlkZ themedComponent--light_NVdE"><img src="/kong-insomnia-dev-workshop/img/kong-logomark.png" alt="Kong" class="themedComponent_mlkZ themedComponent--dark_xIcU"></div><b class="navbar__title text--truncate">Kong Insomnia Developer Workshop</b></a><a aria-current="page" class="navbar__item navbar__link navbar__link--active" href="/kong-insomnia-dev-workshop/docs/intro/">실습</a></div><div class="theme-layout-navbar-right navbar__items navbar__items--right"><div class="navbar__item dropdown dropdown--hoverable dropdown--right"><a href="#" aria-haspopup="true" aria-expanded="false" role="button" class="navbar__link"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" class="iconLanguage_nlXk"><path fill="currentColor" d="M12.87 15.07l-2.54-2.51.03-.03c1.74-1.94 2.98-4.17 3.71-6.53H17V4h-7V2H8v2H1v1.99h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7l1.62-4.33L19.12 17h-3.24z"></path></svg>한국어</a><ul class="dropdown__menu"><li><a href="/kong-insomnia-dev-workshop/docs/module-02-project-setup-git/" target="_self" rel="noopener noreferrer" class="dropdown__link dropdown__link--active" lang="ko">한국어</a></li><li><a href="/kong-insomnia-dev-workshop/en/docs/module-02-project-setup-git/" target="_self" rel="noopener noreferrer" class="dropdown__link" lang="en">English</a></li></ul></div><a href="https://github.com/Great-Stone-Kong/kong-insomnia-dev-workshop" target="_blank" rel="noopener noreferrer" class="navbar__item navbar__link">GitHub<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a><div class="toggle_vylO colorModeToggle_DEke"><button class="clean-btn toggleButton_gllP toggleButtonDisabled_aARS" type="button" disabled="" title="system mode" aria-label="어두운 모드와 밝은 모드 전환하기 (현재 system mode)"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_g3eP lightToggleIcon_pyhR"><path fill="currentColor" d="M12,9c1.65,0,3,1.35,3,3s-1.35,3-3,3s-3-1.35-3-3S10.35,9,12,9 M12,7c-2.76,0-5,2.24-5,5s2.24,5,5,5s5-2.24,5-5 S14.76,7,12,7L12,7z M2,13l2,0c0.55,0,1-0.45,1-1s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S1.45,13,2,13z M20,13l2,0c0.55,0,1-0.45,1-1 s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S19.45,13,20,13z M11,2v2c0,0.55,0.45,1,1,1s1-0.45,1-1V2c0-0.55-0.45-1-1-1S11,1.45,11,2z M11,20v2c0,0.55,0.45,1,1,1s1-0.45,1-1v-2c0-0.55-0.45-1-1-1C11.45,19,11,19.45,11,20z M5.99,4.58c-0.39-0.39-1.03-0.39-1.41,0 c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0s0.39-1.03,0-1.41L5.99,4.58z M18.36,16.95 c-0.39-0.39-1.03-0.39-1.41,0c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0c0.39-0.39,0.39-1.03,0-1.41 L18.36,16.95z M19.42,5.99c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06c-0.39,0.39-0.39,1.03,0,1.41 s1.03,0.39,1.41,0L19.42,5.99z M7.05,18.36c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06 c-0.39,0.39-0.39,1.03,0,1.41s1.03,0.39,1.41,0L7.05,18.36z"></path></svg><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_g3eP darkToggleIcon_wfgR"><path fill="currentColor" d="M9.37,5.51C9.19,6.15,9.1,6.82,9.1,7.5c0,4.08,3.32,7.4,7.4,7.4c0.68,0,1.35-0.09,1.99-0.27C17.45,17.19,14.93,19,12,19 c-3.86,0-7-3.14-7-7C5,9.07,6.81,6.55,9.37,5.51z M12,3c-4.97,0-9,4.03-9,9s4.03,9,9,9s9-4.03,9-9c0-0.46-0.04-0.92-0.1-1.36 c-0.98,1.37-2.58,2.26-4.4,2.26c-2.98,0-5.4-2.42-5.4-5.4c0-1.81,0.89-3.42,2.26-4.4C12.92,3.04,12.46,3,12,3L12,3z"></path></svg><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_g3eP systemToggleIcon_QzmC"><path fill="currentColor" d="m12 21c4.971 0 9-4.029 9-9s-4.029-9-9-9-9 4.029-9 9 4.029 9 9 9zm4.95-13.95c1.313 1.313 2.05 3.093 2.05 4.95s-0.738 3.637-2.05 4.95c-1.313 1.313-3.093 2.05-4.95 2.05v-14c1.857 0 3.637 0.737 4.95 2.05z"></path></svg></button></div><div class="navbarSearchContainer_Bca1"></div></div></div><div role="presentation" class="navbar-sidebar__backdrop"></div></nav><div id="__docusaurus_skipToContent_fallback" class="theme-layout-main main-wrapper mainWrapper_z2l0"><div class="docsWrapper_hBAB"><button aria-label="맨 위로 스크롤하기" class="clean-btn theme-back-to-top-button backToTopButton_sjWU" type="button"></button><div class="docRoot_UBD9"><aside class="theme-doc-sidebar-container docSidebarContainer_YfHR"><div class="sidebarViewport_aRkj"><div class="sidebar_njMd"><nav aria-label="문서 사이드바" class="menu thin-scrollbar menu_SIkG"><ul class="theme-doc-sidebar-menu menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/kong-insomnia-dev-workshop/docs/intro/"><span class="linkLabel_WmDU">워크숍 소개</span></a></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret menu__link--active" role="button" aria-expanded="true" href="/kong-insomnia-dev-workshop/docs/module-01-introduction/"><span class="categoryLinkLabel_W154">Modules</span></a></div><ul class="menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/kong-insomnia-dev-workshop/docs/module-01-introduction/"><span class="linkLabel_WmDU">Kong Insomnia 소개</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link menu__link--active" aria-current="page" tabindex="0" href="/kong-insomnia-dev-workshop/docs/module-02-project-setup-git/"><span class="linkLabel_WmDU">프로젝트 설정과 Git 연동</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/kong-insomnia-dev-workshop/docs/module-03-api-design/"><span class="linkLabel_WmDU">API 명세 설계</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/kong-insomnia-dev-workshop/docs/module-04-collections-scripting/"><span class="linkLabel_WmDU">컬렉션과 스크립팅</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/kong-insomnia-dev-workshop/docs/module-05-testing/"><span class="linkLabel_WmDU">API 테스트</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/kong-insomnia-dev-workshop/docs/module-06-spectral-linting/"><span class="linkLabel_WmDU">Spectral 커스텀 린팅</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/kong-insomnia-dev-workshop/docs/module-07-inso-cicd/"><span class="linkLabel_WmDU">Inso CLI CI/CD 테스트</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/kong-insomnia-dev-workshop/docs/module-08-mocking/"><span class="linkLabel_WmDU">Insomnia 모킹</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/kong-insomnia-dev-workshop/docs/module-09-secrets-collaboration/"><span class="linkLabel_WmDU">시크릿과 안전한 협업</span></a></li></ul></li></ul></nav></div></div></aside><main class="docMainContainer_TBSr"><div class="container padding-top--md padding-bottom--lg"><div class="row"><div class="col docItemCol_VOVn"><div class="docItemContainer_Djhp"><article><nav class="theme-doc-breadcrumbs breadcrumbsContainer_Z_bl" aria-label="탐색 경로"><ul class="breadcrumbs"><li class="breadcrumbs__item"><a aria-label="홈" class="breadcrumbs__link" href="/kong-insomnia-dev-workshop/"><svg viewBox="0 0 24 24" class="breadcrumbHomeIcon_YNFT"><path d="M10 19v-5h4v5c0 .55.45 1 1 1h3c.55 0 1-.45 1-1v-7h1.7c.46 0 .68-.57.33-.87L12.67 3.6c-.38-.34-.96-.34-1.34 0l-8.36 7.53c-.34.3-.13.87.33.87H5v7c0 .55.45 1 1 1h3c.55 0 1-.45 1-1z" fill="currentColor"></path></svg></a></li><li class="breadcrumbs__item"><span class="breadcrumbs__link">Modules</span></li><li class="breadcrumbs__item breadcrumbs__item--active"><span class="breadcrumbs__link">프로젝트 설정과 Git 연동</span></li></ul></nav><div class="tocCollapsible_ETCw theme-doc-toc-mobile tocMobile_ITEo"><button type="button" class="clean-btn tocCollapsibleButton_TO0P">이 페이지에서</button></div><div class="theme-doc-markdown markdown"><header><h1>프로젝트 설정과 Git 연동</h1></header><p>Academy 코드: <code>KDLL-232</code></p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="목적">목적<a href="#목적" class="hash-link" aria-label="목적에 대한 직접 링크" title="목적에 대한 직접 링크" translate="no">​</a></h2>
+<p>Git으로 백업되는 Insomnia 프로젝트를 만들고, GitHub 저장소와 연동한 뒤 Git 작업을 수행하며, Insomnia가 프로젝트 메타데이터를 저장하는 방식을 확인합니다.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="사전-조건">사전 조건<a href="#사전-조건" class="hash-link" aria-label="사전 조건에 대한 직접 링크" title="사전 조건에 대한 직접 링크" translate="no">​</a></h2>
+<ul>
+<li class="">Module 01 완료 (Insomnia <strong>13.5.0</strong>)</li>
+<li class="">Docker 및 Docker Compose</li>
+<li class="">GitHub 계정</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="모듈-목표">모듈 목표<a href="#모듈-목표" class="hash-link" aria-label="모듈 목표에 대한 직접 링크" title="모듈 목표에 대한 직접 링크" translate="no">​</a></h2>
+<ol>
+<li class=""><code>accounts-service</code>를 로컬에서 클론·기동합니다.</li>
+<li class="">Insomnia를 열고 로그인합니다.</li>
+<li class="">Git Sync 프로젝트를 설정합니다.</li>
+<li class="">메타데이터 저장 방식을 확인합니다.</li>
+<li class="">Insomnia 앱 안에서 Git 작업과 브랜치를 다룹니다.</li>
+</ol>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="랩">랩<a href="#랩" class="hash-link" aria-label="랩에 대한 직접 링크" title="랩에 대한 직접 링크" translate="no">​</a></h2>
+<p>경로: <code>labs/accounts-service</code><br>
+이미지: <code>kongcx/accounts-service:1.0.1</code> · 호스트 포트 <strong>8081</strong></p>
+<p>기준 템플릿 저장소: <a href="https://github.com/Great-Stone-Kong/kong-insomnia-dev-workshop" target="_blank" rel="noopener noreferrer" class="">Great-Stone-Kong/kong-insomnia-dev-workshop</a></p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="실습-단계">실습 단계<a href="#실습-단계" class="hash-link" aria-label="실습 단계에 대한 직접 링크" title="실습 단계에 대한 직접 링크" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="1-템플릿에서-저장소-생성">1. 템플릿에서 저장소 생성<a href="#1-템플릿에서-저장소-생성" class="hash-link" aria-label="1. 템플릿에서 저장소 생성에 대한 직접 링크" title="1. 템플릿에서 저장소 생성에 대한 직접 링크" translate="no">​</a></h3>
+<p>실습자는 <strong>공유 원본을 직접 push하지 않고</strong>, Template로 본인 저장소를 만듭니다.</p>
+<ol>
+<li class=""><a href="https://github.com/Great-Stone-Kong/kong-insomnia-dev-workshop" target="_blank" rel="noopener noreferrer" class="">https://github.com/Great-Stone-Kong/kong-insomnia-dev-workshop</a> 를 엽니다.</li>
+<li class="">우측의 <strong>Use this template</strong> → <strong>Create a new repository</strong>를 선택합니다.</li>
+<li class="">저장소 이름 예: <code>kong-insomnia-dev-workshop-&lt;이니셜&gt;</code> (예: <code>kong-insomnia-dev-workshop-gs</code>).</li>
+<li class="">본인 계정(또는 실습용 org)에 생성한 뒤 로컬로 클론합니다.</li>
+</ol>
+<div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token function" style="color:#d73a49">git</span><span class="token plain"> clone https://github.com/</span><span class="token operator" style="color:#393A34">&lt;</span><span class="token plain">your-org</span><span class="token operator" style="color:#393A34">&gt;</span><span class="token plain">/kong-insomnia-dev-workshop-</span><span class="token operator" style="color:#393A34">&lt;</span><span class="token plain">initial</span><span class="token operator" style="color:#393A34">&gt;</span><span class="token plain">.git</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain"></span><span class="token builtin class-name">cd</span><span class="token plain"> kong-insomnia-dev-workshop-</span><span class="token operator" style="color:#393A34">&lt;</span><span class="token plain">initial</span><span class="token operator" style="color:#393A34">&gt;</span><br></div></code></pre></div></div>
+<p>운영자 참고: 원본 저장소 Settings에서 <strong>Template repository</strong>가 켜져 있어야 <code>Use this template</code>가 보입니다.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="2-docker-compose로-accounts-service-기동">2. Docker Compose로 accounts-service 기동<a href="#2-docker-compose로-accounts-service-기동" class="hash-link" aria-label="2. Docker Compose로 accounts-service 기동에 대한 직접 링크" title="2. Docker Compose로 accounts-service 기동에 대한 직접 링크" translate="no">​</a></h3>
+<p>Compose 파일은 <code>labs/accounts-service</code>에 있습니다. <strong>저장소 루트가 아니라 이 디렉터리로 이동한 뒤</strong> 기동합니다.</p>
+<div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token builtin class-name">cd</span><span class="token plain"> kong-insomnia-dev-workshop-</span><span class="token operator" style="color:#393A34">&lt;</span><span class="token plain">initial</span><span class="token operator" style="color:#393A34">&gt;</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain"></span><span class="token builtin class-name">cd</span><span class="token plain"> labs/accounts-service</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain"></span><span class="token function" style="color:#d73a49">docker</span><span class="token plain"> compose up </span><span class="token parameter variable" style="color:#36acaa">-d</span><br></div></code></pre></div></div>
+<p>구성 요약:</p>
+<div class="language-yaml codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-yaml codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token key atrule" style="color:#00a4db">services</span><span class="token punctuation" style="color:#393A34">:</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">  </span><span class="token key atrule" style="color:#00a4db">accounts-service</span><span class="token punctuation" style="color:#393A34">:</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">    </span><span class="token key atrule" style="color:#00a4db">image</span><span class="token punctuation" style="color:#393A34">:</span><span class="token plain"> kongcx/accounts</span><span class="token punctuation" style="color:#393A34">-</span><span class="token plain">service</span><span class="token punctuation" style="color:#393A34">:</span><span class="token plain">1.0.1</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">    </span><span class="token key atrule" style="color:#00a4db">ports</span><span class="token punctuation" style="color:#393A34">:</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">      </span><span class="token punctuation" style="color:#393A34">-</span><span class="token plain"> </span><span class="token string" style="color:#e3116c">&quot;8081:8081&quot;</span><br></div></code></pre></div></div>
+<p>기동 확인:</p>
+<div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token function" style="color:#d73a49">docker</span><span class="token plain"> compose </span><span class="token function" style="color:#d73a49">ps</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain"></span><span class="token function" style="color:#d73a49">curl</span><span class="token plain"> </span><span class="token parameter variable" style="color:#36acaa">-sS</span><span class="token plain"> http://localhost:8081/health</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain"></span><span class="token function" style="color:#d73a49">curl</span><span class="token plain"> </span><span class="token parameter variable" style="color:#36acaa">-sS</span><span class="token plain"> http://localhost:8081/accounts</span><br></div></code></pre></div></div>
+<ul>
+<li class=""><code>/health</code>는 Accounts API 기동 메시지를 반환합니다.</li>
+<li class=""><code>/accounts</code>는 JSON 배열을 반환합니다. 처음에는 <code>[]</code>일 수 있습니다.</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="docker compose up in labs/accounts-service" src="/kong-insomnia-dev-workshop/assets/images/module-02-1-76f829a6ace2cd79c565f570dfd49d0e.png" width="2408" height="510" class="img_ev3q"></p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="3-insomnia-실행-및-로그인">3. Insomnia 실행 및 로그인<a href="#3-insomnia-실행-및-로그인" class="hash-link" aria-label="3. Insomnia 실행 및 로그인에 대한 직접 링크" title="3. Insomnia 실행 및 로그인에 대한 직접 링크" translate="no">​</a></h3>
+<ol>
+<li class="">Insomnia를 엽니다.</li>
+<li class="">계정이 없으면 <strong>Continue with Email</strong>(또는 Google / GitHub / SSO)로 가입·로그인합니다.</li>
+<li class="">브라우저 인증 후 앱으로 돌아옵니다.</li>
+</ol>
+<p><img decoding="async" loading="lazy" alt="Insomnia 로그인" src="/kong-insomnia-dev-workshop/assets/images/module-02-2-1-4886227effad93c8125bf29c4165bdbc.png" width="2958" height="1888" class="img_ev3q"></p>
+<p><img decoding="async" loading="lazy" alt="Insomnia 로그인 이메일 확인" src="/kong-insomnia-dev-workshop/assets/images/module-02-2-2-ab0bc86cf46561d83d47ac4a1aebea26.png" width="2954" height="1888" class="img_ev3q"></p>
+<p><img decoding="async" loading="lazy" alt="Insomnia 로그인 후 화면" src="/kong-insomnia-dev-workshop/assets/images/module-02-2-3-b1f7a2b0caa0b992ef8f838f528981fc.png" width="2958" height="1888" class="img_ev3q"></p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="4-github-계정을-insomnia에-연결">4. GitHub 계정을 Insomnia에 연결<a href="#4-github-계정을-insomnia에-연결" class="hash-link" aria-label="4. GitHub 계정을 Insomnia에 연결에 대한 직접 링크" title="4. GitHub 계정을 Insomnia에 연결에 대한 직접 링크" translate="no">​</a></h3>
+<ol>
+<li class="">메뉴바의 <strong>Preferences</strong>를 엽니다.</li>
+<li class=""><strong>Credentials</strong> 탭을 선택합니다.</li>
+<li class="">Git Credentials의 <strong>+ Add Credential</strong> → <strong>Github</strong>을 선택합니다.</li>
+<li class=""><strong>Authenticate with Github App</strong>을 누르고 브라우저에서 Insomnia를 승인합니다.</li>
+<li class="">앱이 자동으로 갱신되지 않으면 표시되는 토큰을 대화 상자에 붙여 넣습니다.</li>
+</ol>
+<p>GitHub App이 실습용 저장소에 접근할 수 있는지(Repository access)를 확인합니다.</p>
+<p><img decoding="async" loading="lazy" alt="GitHub Credential 추가" src="/kong-insomnia-dev-workshop/assets/images/module-02-3-1-124adb369eca8c36480b3932513e69c0.png" width="2958" height="1888" class="img_ev3q"></p>
+<p><img decoding="async" loading="lazy" alt="GitHub 앱 연계" src="/kong-insomnia-dev-workshop/assets/images/module-02-3-2-1c45de328d2c595f8534bddb81964053.png" width="2954" height="1888" class="img_ev3q"></p>
+<p><img decoding="async" loading="lazy" alt="GitHub 앱 연계 후 Insomnia" src="/kong-insomnia-dev-workshop/assets/images/module-02-3-3-c218b3e0058a2beddf2543804241f2b6.png" width="2958" height="1888" class="img_ev3q"></p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="5-git-sync-프로젝트-추가">5. Git Sync 프로젝트 추가<a href="#5-git-sync-프로젝트-추가" class="hash-link" aria-label="5. Git Sync 프로젝트 추가에 대한 직접 링크" title="5. Git Sync 프로젝트 추가에 대한 직접 링크" translate="no">​</a></h3>
+<ol>
+<li class="">좌측 <strong>PROJECTS</strong>에서 <strong>+ New Project</strong>를 클릭합니다.</li>
+<li class=""><strong>Project name</strong> 예: <code>kong-insomnia-dev-workshop-&lt;이니셜&gt;</code> (로컬 클론·원격 이름과 맞춥니다).</li>
+<li class=""><strong>Type</strong>에서 <strong>Git Sync</strong>를 선택합니다.</li>
+<li class=""><strong>Authorized as</strong>에서 위에서 연결한 GitHub 계정을 고릅니다.</li>
+<li class=""><strong>Repository</strong>에서 <code>kong-insomnia-dev-workshop-&lt;이니셜&gt;</code>을 검색·선택합니다.</li>
+<li class=""><strong>Scan for files</strong>를 누릅니다. Insomnia 파일이 없으면 <strong>Create Blank Project</strong>로 빈 프로젝트를 시작합니다.</li>
+<li class="">프로젝트 옆에 <strong>Git sync</strong> 아이콘이 보이는지 확인합니다.</li>
+</ol>
+<p>이미 로컬 클론만 쓰고 싶다면 <strong>Open local folder</strong>로 같은 저장소 루트를 열어도 됩니다. 이 워크숍 기본 경로는 Academy와 같이 <strong>GitHub 원격 연결</strong>입니다.</p>
+<p><img decoding="async" loading="lazy" alt="Git Sync 프로젝트 생성" src="/kong-insomnia-dev-workshop/assets/images/module-02-4-1-bdf368ad2f7ae93bd9a12179f1285e1a.png" width="2870" height="2084" class="img_ev3q"></p>
+<p><img decoding="async" loading="lazy" alt="Git Sync 프로젝트 확인" src="/kong-insomnia-dev-workshop/assets/images/module-02-4-2-8a03042cbb541793b3f24348e2c6634c.png" width="2958" height="1328" class="img_ev3q"></p>
+<p><img decoding="async" loading="lazy" alt="Git Sync 프로젝트 표기" src="/kong-insomnia-dev-workshop/assets/images/module-02-4-3-8a09c40bfbad3ec1237d8112872d3c53.png" width="2958" height="1328" class="img_ev3q"></p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="6-프로젝트-메타데이터-저장-방식">6. 프로젝트 메타데이터 저장 방식<a href="#6-프로젝트-메타데이터-저장-방식" class="hash-link" aria-label="6. 프로젝트 메타데이터 저장 방식에 대한 직접 링크" title="6. 프로젝트 메타데이터 저장 방식에 대한 직접 링크" translate="no">​</a></h3>
+<p>Insomnia <strong>v11+</strong>(이 워크숍은 <strong>13.5.0</strong>)에서는 다음이 적용됩니다.</p>
+<ul>
+<li class="">메타데이터가 OpenAPI / 컬렉션 YAML에 <strong>임베드</strong>됩니다.</li>
+<li class="">예전처럼 저장소 루트에 별도 <strong><code>.insomnia</code> 디렉터리만</strong> 두는 방식이 아닙니다.</li>
+<li class="">Git 동기화·협업이 단순해지고, <strong>한 Git 저장소에 여러 OAS·컬렉션 파일</strong>을 둘 수 있습니다 (이 워크숍의 monorepo 모델).</li>
+</ul>
+<p>파일이 생기면 저장소 안 YAML에서 Insomnia 전용 메타데이터 블록을 볼 수 있습니다. Module 03 이후 Spec·컬렉션을 만들면 변경이 Git에 나타납니다.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="7-insomnia에서-git-작업">7. Insomnia에서 Git 작업<a href="#7-insomnia에서-git-작업" class="hash-link" aria-label="7. Insomnia에서 Git 작업에 대한 직접 링크" title="7. Insomnia에서 Git 작업에 대한 직접 링크" translate="no">​</a></h3>
+<p>왼쪽 하단 브랜치 이름(예: <code>main</code>)을 눌러 Sync 메뉴를 엽니다.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>항목</th><th>역할</th></tr></thead><tbody><tr><td><strong>Open folder</strong></td><td>로컬 저장소 폴더를 파일 관리자로 엽니다</td></tr><tr><td><strong>Branches</strong></td><td>브랜치 생성·전환</td></tr><tr><td><strong>Commit</strong></td><td>로컬 커밋</td></tr><tr><td><strong>Push</strong> / <strong>Pull</strong></td><td>원격과 동기화</td></tr><tr><td><strong>History</strong></td><td>커밋 이력</td></tr><tr><td><strong>Fetch</strong></td><td>원격 갱신</td></tr><tr><td><strong>Merge</strong></td><td>병합·충돌 해결 (UI에서 지원하는 범위)</td></tr></tbody></table>
+<p>권장:</p>
+<ul>
+<li class="">기능 브랜치에서 작업하고, 리뷰가 필요하면 Pull Request를 사용합니다.</li>
+<li class=""><strong>Commit</strong> → diff 확인·stage → 메시지 입력 → <strong>Push</strong>.</li>
+<li class="">협업자 변경은 <strong>Pull</strong>로 가져옵니다.</li>
+<li class="">(선택) LLM을 연결하면 변경 파일 기준 커밋 메시지를 제안받을 수 있습니다.
+<ul>
+<li class="">Preferences &gt; AI settings</li>
+</ul>
+</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Git Sync 메뉴" src="/kong-insomnia-dev-workshop/assets/images/module-02-5-7be1261cc8fb7a96dd5c1a5f7bb0ed04.png" width="2958" height="1328" class="img_ev3q"></p>
+<p>추가 작업:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>작업</th><th>방법</th><th>참고</th></tr></thead><tbody><tr><td>Disconnect</td><td>Preferences → Credentials에서 연결 계정 삭제</td><td></td></tr><tr><td>Rename Project</td><td>프로젝트 우클릭 또는 <code>...</code> → Settings</td><td><strong>로컬만</strong>, Git에 이름 변경이 동기화되지 않음</td></tr><tr><td>Delete Project</td><td>프로젝트 우클릭 또는 <code>...</code> → Delete Project</td><td><strong>원격 GitHub 저장소는 삭제되지 않음</strong></td></tr><tr><td>Delete file</td><td>파일 우클릭 또는 <code>...</code> → Delete</td><td>커밋·푸시 시 <strong>원격 파일도 삭제</strong></td></tr></tbody></table>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="8-module-03용-feature-브랜치">8. Module 03용 feature 브랜치<a href="#8-module-03용-feature-브랜치" class="hash-link" aria-label="8. Module 03용 feature 브랜치에 대한 직접 링크" title="8. Module 03용 feature 브랜치에 대한 직접 링크" translate="no">​</a></h3>
+<p>다음 모듈(API Spec 설계) 전에 브랜치를 만듭니다.</p>
+<ol>
+<li class="">Sync 메뉴 → <strong>Branches</strong></li>
+<li class="">New branch name: <code>feature/api-spec-design</code></li>
+<li class=""><strong>Create</strong> — Insomnia가 해당 브랜치로 전환합니다.</li>
+</ol>
+<p>기능 브랜치에서 작업하면 리뷰·격리가 쉬워집니다.</p>
+<p><img decoding="async" loading="lazy" alt="Git Branch 메뉴" src="/kong-insomnia-dev-workshop/assets/images/module-02-6-1-8006216b3185c56062723ec6299674dc.png" width="2958" height="1328" class="img_ev3q"></p>
+<p><img decoding="async" loading="lazy" alt="Git Branch 생성 후 자동 전환" src="/kong-insomnia-dev-workshop/assets/images/module-02-6-2-c39f54c820d2a11c758462e9244e2c20.png" width="2958" height="1328" class="img_ev3q"></p>
+<p><img decoding="async" loading="lazy" alt="현재 Branch 확인" src="/kong-insomnia-dev-workshop/assets/images/module-02-6-3-3fa52187bb9de1a4e2db1ccd5df551ad.png" width="2870" height="1240" class="img_ev3q"></p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="요약과-다음-단계">요약과 다음 단계<a href="#요약과-다음-단계" class="hash-link" aria-label="요약과 다음 단계에 대한 직접 링크" title="요약과 다음 단계에 대한 직접 링크" translate="no">​</a></h2>
+<p>이 모듈에서 한 일:</p>
+<ul>
+<li class="">템플릿에서 본인 저장소를 만들고 <code>labs/accounts-service</code>에서 서비스를 기동했습니다.</li>
+<li class="">Git Sync 프로젝트를 연결했습니다.</li>
+<li class="">v11+ 메타데이터 저장 방식을 확인했습니다.</li>
+<li class="">Insomnia 안에서 Git 작업·브랜치를 살펴봤습니다.</li>
+</ul>
+<p><strong>다음:</strong> <a class="" href="/kong-insomnia-dev-workshop/docs/module-03-api-design/">Module 03 API 명세 설계</a></p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="확인">확인<a href="#확인" class="hash-link" aria-label="확인에 대한 직접 링크" title="확인에 대한 직접 링크" translate="no">​</a></h2>
+<ul class="contains-task-list containsTaskList_mC6p">
+<li class="task-list-item"><input type="checkbox" disabled=""> Template로 <code>kong-insomnia-dev-workshop-&lt;이니셜&gt;</code> 저장소를 만들었다.</li>
+<li class="task-list-item"><input type="checkbox" disabled=""> <code>cd labs/accounts-service &amp;&amp; docker compose up -d</code> 후 <code>/health</code>, <code>/accounts</code>가 성공한다.</li>
+<li class="task-list-item"><input type="checkbox" disabled=""> Insomnia에 로그인했고 GitHub Credential이 연결되어 있다.</li>
+<li class="task-list-item"><input type="checkbox" disabled=""> Git Sync 프로젝트가 본인 GitHub 저장소를 가리킨다.</li>
+<li class="task-list-item"><input type="checkbox" disabled=""> Sync 메뉴에서 Commit / Push / Pull / Branches를 찾을 수 있다.</li>
+<li class="task-list-item"><input type="checkbox" disabled=""> (권장) <code>feature/api-spec-design</code> 브랜치를 만들었다.</li>
+</ul></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col noPrint_WFHX"><a href="https://github.com/Great-Stone-Kong/kong-insomnia-dev-workshop/tree/main/website/docs/module-02-project-setup-git/index.md" target="_blank" rel="noopener noreferrer" class="theme-edit-this-page"><svg fill="currentColor" height="20" width="20" viewBox="0 0 40 40" class="iconEdit_Z9Sw" aria-hidden="true"><g><path d="m34.5 11.7l-3 3.1-6.3-6.3 3.1-3q0.5-0.5 1.2-0.5t1.1 0.5l3.9 3.9q0.5 0.4 0.5 1.1t-0.5 1.2z m-29.5 17.1l18.4-18.5 6.3 6.3-18.4 18.4h-6.3v-6.2z"></path></g></svg>페이지 편집</a></div><div class="col lastUpdated_JAkA"></div></div></footer></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="문서 페이지"><a class="pagination-nav__link pagination-nav__link--prev" href="/kong-insomnia-dev-workshop/docs/module-01-introduction/"><div class="pagination-nav__sublabel">이전</div><div class="pagination-nav__label">Kong Insomnia 소개</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/kong-insomnia-dev-workshop/docs/module-03-api-design/"><div class="pagination-nav__sublabel">다음</div><div class="pagination-nav__label">API 명세 설계</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_bqdL thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#목적" class="table-of-contents__link toc-highlight">목적</a></li><li><a href="#사전-조건" class="table-of-contents__link toc-highlight">사전 조건</a></li><li><a href="#모듈-목표" class="table-of-contents__link toc-highlight">모듈 목표</a></li><li><a href="#랩" class="table-of-contents__link toc-highlight">랩</a></li><li><a href="#실습-단계" class="table-of-contents__link toc-highlight">실습 단계</a><ul><li><a href="#1-템플릿에서-저장소-생성" class="table-of-contents__link toc-highlight">1. 템플릿에서 저장소 생성</a></li><li><a href="#2-docker-compose로-accounts-service-기동" class="table-of-contents__link toc-highlight">2. Docker Compose로 accounts-service 기동</a></li><li><a href="#3-insomnia-실행-및-로그인" class="table-of-contents__link toc-highlight">3. Insomnia 실행 및 로그인</a></li><li><a href="#4-github-계정을-insomnia에-연결" class="table-of-contents__link toc-highlight">4. GitHub 계정을 Insomnia에 연결</a></li><li><a href="#5-git-sync-프로젝트-추가" class="table-of-contents__link toc-highlight">5. Git Sync 프로젝트 추가</a></li><li><a href="#6-프로젝트-메타데이터-저장-방식" class="table-of-contents__link toc-highlight">6. 프로젝트 메타데이터 저장 방식</a></li><li><a href="#7-insomnia에서-git-작업" class="table-of-contents__link toc-highlight">7. Insomnia에서 Git 작업</a></li><li><a href="#8-module-03용-feature-브랜치" class="table-of-contents__link toc-highlight">8. Module 03용 feature 브랜치</a></li></ul></li><li><a href="#요약과-다음-단계" class="table-of-contents__link toc-highlight">요약과 다음 단계</a></li><li><a href="#확인" class="table-of-contents__link toc-highlight">확인</a></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Docs</div><ul class="footer__items clean-list"><li class="footer__item"><a class="footer__link-item" href="/kong-insomnia-dev-workshop/docs/intro/">소개</a></li><li class="footer__item"><a class="footer__link-item" href="/kong-insomnia-dev-workshop/docs/module-01-introduction/">Module 01</a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">More</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://github.com/Great-Stone-Kong/kong-insomnia-dev-workshop" target="_blank" rel="noopener noreferrer" class="footer__link-item">GitHub<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://github.com/Great-Stone-Kong/kong-insomnia-dev-workshop/tree/main/labs" target="_blank" rel="noopener noreferrer" class="footer__link-item">Labs<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div></div><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2026 Great-Stone-Kong. Built with Docusaurus.</div></div></div></footer></div>
+</body>
+</html>
