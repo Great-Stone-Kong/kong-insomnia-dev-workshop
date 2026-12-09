@@ -10,7 +10,7 @@ Academy 코드: `KDLL-233`
 
 ## 사전 조건
 
-- Module 02 완료 (`accounts-service` 컬렉션, `base_url`, 서비스 기동)
+- Module 02 완료 (Git Sync 프로젝트 연결, `labs/accounts-service` 기동, `feature/api-spec-design` 브랜치 생성)
 - Insomnia 13.5.0
 - 소스 참고: `labs/accounts-service/accounts/api/routes.py`, `models.py`
 
@@ -18,7 +18,7 @@ Academy 코드: `KDLL-233`
 
 `labs/accounts-service`
 
-`labs/accounts-service/api/`에는 미리 배포된 `oas.yaml`이 **없습니다**. 명세는 Insomnia Spec 탭에서 직접 작성합니다. 나중에 파일로 내보내기는 선택입니다.
+이 모듈에서는 Insomnia의 **Spec** 탭에서 OpenAPI 명세를 단계별로 직접 작성합니다.
 
 ## API 요약 (소스 기준)
 
@@ -44,17 +44,20 @@ Academy 코드: `KDLL-233`
 
 ## 실습 단계
 
-### 1. Spec 탭 열기
+### 1. 작업 브랜치 확인
 
-1. Git Sync 프로젝트에서 `accounts-service` API Collection을 엽니다.
-2. **Spec** 탭을 선택합니다. 가운데 패널이 OpenAPI 편집기입니다.
-3. 왼쪽 사이드에 INFO / SERVERS / PATHS / SCHEMAS 등이 채워지는지 보며 작성합니다.
+브랜치 생성은 **Module 02 Step 8**에서 이미 다뤘습니다.
 
-![Module 03 Spec 편집기](/img/module-03/module-03-1.png)
+1. Insomnia 좌측 하단 브랜치 표시가 `feature/api-spec-design`인지 확인합니다.
+2. 아직 `main`에 있다면 Sync 메뉴 → **Branches**에서 `feature/api-spec-design` 브랜치로 전환(또는 생성)합니다.
 
-### 2. OpenAPI 골격 작성
+### 2. Spec 편집기 열기 (Document 대체 방식)
 
-편집기에 OpenAPI 3.0 또는 3.1/3.2 골격을 둡니다. 예시는 **3.1.0**입니다. 서버 URL은 환경과 맞춥니다.
+> **Insomnia 13.5.0 변경 사항**: 이전 버전의 **Design Document(Document)** 생성 메뉴는 통합되어 없어졌습니다. 현재 버전에서는 **Collection**을 만든 뒤 상단 **Spec** 탭에서 OpenAPI 명세를 직접 작성합니다.
+
+1. Git Sync 프로젝트 안에서 **+ New** → **Request Collection**을 선택해 `accounts-service` 컬렉션을 만듭니다. (이미 생성되어 있다면 해당 컬렉션을 엽니다.)
+2. 상단 탭에서 **Spec**을 선택합니다. 가운데 패널이 OpenAPI 편집기입니다.
+3. 편집기에 아래 OpenAPI 3.1.0 기본 골격을 붙여 넣습니다. 왼쪽 사이드바에 `INFO`, `SERVERS`, `PATHS`, `SCHEMAS` 항목이 표시되는지 확인합니다.
 
 ```yaml
 openapi: 3.1.0
@@ -67,53 +70,555 @@ servers:
     description: Local accounts-service
 tags:
   - name: accounts
-  - name: health
+    description: Create, list, fetch, credit, and debit accounts
 paths: {}
 components:
+  parameters: {}
   schemas: {}
 ```
 
-### 3. components.schemas 추가
+![Module 03 Spec 편집기](/img/module-03/module-03-1.png)
 
-`AccountType`, `ErrorCode`, `Account`, `CreateAccountRequest`, `UpdateBalanceRequest`, `ErrorResponse`를 `components.schemas`에 정의합니다.
+### 3. `components` (parameters · schemas) 추가
+
+`components:` 블록 전체를 아래 내용으로 교체합니다.
 
 요점:
 
-- `AccountType` / `ErrorCode`는 `type: string` + `enum`.
-- `account_id`는 `format: uuid`.
-- `initial_balance`는 `minimum: 0`.
-- `ErrorResponse.error_code`는 `$ref`로 `ErrorCode`를 가리킵니다.
+- 공통 path parameter `AccountId` (`account_id`, UUID, required)를 정의해 재사용합니다.
+- `AccountType`, `ErrorCode`는 `type: string` + `enum`으로 선언합니다.
+- `account_id`는 `format: uuid`, `initial_balance`는 `minimum: 0`으로 제약합니다.
+- `ErrorResponse.error_code`는 `$ref`로 `ErrorCode`를 참조합니다.
 
-### 4. paths 작성
+```yaml
+components:
+  parameters:
+    AccountId:
+      name: account_id
+      in: path
+      required: true
+      description: Account UUID
+      schema:
+        type: string
+        format: uuid
+  schemas:
+    AccountType:
+      type: string
+      enum:
+        - checking
+        - savings
+    ErrorCode:
+      type: string
+      enum:
+        - INTERNAL_ERROR
+        - NOT_FOUND
+        - INSUFFICIENT_FUNDS
+        - INVALID_INPUT
+    Account:
+      type: object
+      required:
+        - account_id
+        - type
+        - balance
+      properties:
+        account_id:
+          type: string
+          format: uuid
+        type:
+          $ref: "#/components/schemas/AccountType"
+        balance:
+          type: number
+          format: double
+    CreateAccountRequest:
+      type: object
+      required:
+        - type
+        - initial_balance
+      properties:
+        type:
+          $ref: "#/components/schemas/AccountType"
+        initial_balance:
+          type: number
+          format: double
+          minimum: 0
+    UpdateBalanceRequest:
+      type: object
+      required:
+        - amount
+      properties:
+        amount:
+          type: number
+          format: double
+    ErrorResponse:
+      type: object
+      required:
+        - error_code
+        - message
+      properties:
+        error_code:
+          $ref: "#/components/schemas/ErrorCode"
+        message:
+          type: string
+```
 
-`paths`에 위 표의 엔드포인트를 추가합니다.
+### 4. `paths` 작성
 
-1. `GET` / `POST` `/accounts`
-2. `GET` `/accounts/{account_id}` - `parameters`에 path `account_id` (uuid, required)
-3. `POST` `/accounts/{account_id}/debit` 및 `/credit` - body는 `UpdateBalanceRequest`
-4. (선택) `GET` `/health`
+`paths: {}` 블록을 아래 내용으로 교체합니다.
 
-각 operation에 `operationId`, `summary`, `tags`, `requestBody`(해당 시), `responses`를 둡니다. 성공 스키마는 `$ref: '#/components/schemas/Account'` (목록은 array of Account). 오류는 `ErrorResponse`를 참조합니다.
+요점:
 
-### 5. Lint 패널로 수정
+- `GET /accounts`, `POST /accounts`, `GET /accounts/{account_id}`, `POST /accounts/{account_id}/debit`, `POST /accounts/{account_id}/credit` 5개 엔드포인트를 정의합니다.
+- 각 operation에 `tags`, `operationId`, `summary`, `description`, `responses`를 포함합니다.
+- 성공 응답은 `Account`(목록은 `Account` 배열), 오류 응답(`400`/`404`/`500`)은 `ErrorResponse`를 참조합니다.
+
+```yaml
+paths:
+  /accounts:
+    get:
+      tags:
+        - accounts
+      operationId: listAccounts
+      summary: List all accounts
+      description: Returns every account with type and balance.
+      responses:
+        "200":
+          description: Account list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Account"
+        "500":
+          description: Internal error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    post:
+      tags:
+        - accounts
+      operationId: createAccount
+      summary: Create a new account
+      description: Creates an account with an initial balance. Account ID is generated server-side.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateAccountRequest"
+      responses:
+        "201":
+          description: Account created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Account"
+        "400":
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "500":
+          description: Internal error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /accounts/{account_id}:
+    get:
+      tags:
+        - accounts
+      operationId: getAccountById
+      summary: Retrieve a single account
+      description: Returns details for the specified account including current balance.
+      parameters:
+        - $ref: "#/components/parameters/AccountId"
+      responses:
+        "200":
+          description: Account found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Account"
+        "404":
+          description: Account not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "500":
+          description: Internal error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /accounts/{account_id}/debit:
+    post:
+      tags:
+        - accounts
+      operationId: debitAccount
+      summary: Debit an account
+      description: Decreases the account balance by the specified amount.
+      parameters:
+        - $ref: "#/components/parameters/AccountId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateBalanceRequest"
+      responses:
+        "200":
+          description: Debit applied
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Account"
+        "400":
+          description: Insufficient funds or invalid amount
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "404":
+          description: Account not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "500":
+          description: Internal error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /accounts/{account_id}/credit:
+    post:
+      tags:
+        - accounts
+      operationId: creditAccount
+      summary: Credit an account
+      description: Increases the account balance by the specified amount.
+      parameters:
+        - $ref: "#/components/parameters/AccountId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateBalanceRequest"
+      responses:
+        "200":
+          description: Credit applied
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Account"
+        "400":
+          description: Invalid amount
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "404":
+          description: Account not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "500":
+          description: Internal error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+```
+
+### 5. Lint 패널 확인 및 보완
 
 1. Spec 편집기 **아래** Lint 패널을 확인합니다.
-2. warning 이상이면 Generate가 막힐 수 있습니다. 메시지대로 `$ref`, required, path parameter, response schema를 고칩니다.
-3. UI에 표시되는 **`inso lint spec ...`** 힌트를 메모해 두면 Module 06–07에서 그대로 재현할 수 있습니다.
+2. `info.contact` 경고(`info-contact`) 등이 표시되면 `info:` 블록에 아래처럼 `contact`를 추가해 경고를 해소합니다.
+
+```yaml
+info:
+  title: Accounts API
+  description: Kong Bank account information and balances (workshop lab).
+  version: 1.0.0
+  contact:
+    name: Accounts API Team
+    email: accounts-api@example.com
+```
+
+3. 그 외 `$ref` 오타, `required`, path parameter, response schema 관련 error/warning이 남아 있다면 Lint 메시지대로 수정합니다.
+4. UI에 표시되는 **`inso lint spec ...`** 힌트를 메모해 두면 Module 06–07에서 그대로 재현할 수 있습니다.
 
 ![Module 03 Lint 오류 또는 정리된 상태](/img/module-03/module-03-2.png)
 
-### 6. Preview와 Generate 준비
+### 6. Preview 확인 및 Generate 준비
 
-1. Spec **Preview**(또는 동등한 미리보기)에서 paths·schemas가 보이는지 확인합니다.
+1. Spec **Preview**(또는 동등한 미리보기)에서 `PATHS`와 `SCHEMAS`가 정상 렌더링되는지 확인합니다.
 2. 린트가 깨끗하면 **Generate → Requests**를 실행할 준비가 된 것입니다. 요청 생성·스크립트는 Module 04에서 이어 갑니다. 이 모듈에서는 린트 통과와 미리보기까지면 충분합니다.
-3. (선택) Spec을 파일로 내보내 저장소에 둘 수 있습니다. 사전 제공 `api/oas.yaml`은 없다고 가정합니다.
+3. 좌측 하단 Sync 메뉴에서 변경 사항을 `feature/api-spec-design` 브랜치에 커밋·푸시합니다.
 
 ![Module 03 Spec Preview](/img/module-03/module-03-3.png)
 
+## 완성본 (Completed OAS)
+
+단계별 편집을 한 번에 적용하거나 결과를 비교하려면 아래 전체 YAML을 Insomnia **Spec** 탭에 그대로 붙여 넣으면 됩니다.
+
+```yaml
+openapi: 3.1.0
+info:
+  title: Accounts API
+  description: Kong Bank account information and balances (workshop lab).
+  version: 1.0.0
+  contact:
+    name: Accounts API Team
+    email: accounts-api@example.com
+servers:
+  - url: http://localhost:8081
+    description: Local accounts-service
+tags:
+  - name: accounts
+    description: Create, list, fetch, credit, and debit accounts
+paths:
+  /accounts:
+    get:
+      tags:
+        - accounts
+      operationId: listAccounts
+      summary: List all accounts
+      description: Returns every account with type and balance.
+      responses:
+        "200":
+          description: Account list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Account"
+        "500":
+          description: Internal error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    post:
+      tags:
+        - accounts
+      operationId: createAccount
+      summary: Create a new account
+      description: Creates an account with an initial balance. Account ID is generated server-side.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateAccountRequest"
+      responses:
+        "201":
+          description: Account created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Account"
+        "400":
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "500":
+          description: Internal error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /accounts/{account_id}:
+    get:
+      tags:
+        - accounts
+      operationId: getAccountById
+      summary: Retrieve a single account
+      description: Returns details for the specified account including current balance.
+      parameters:
+        - $ref: "#/components/parameters/AccountId"
+      responses:
+        "200":
+          description: Account found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Account"
+        "404":
+          description: Account not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "500":
+          description: Internal error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /accounts/{account_id}/debit:
+    post:
+      tags:
+        - accounts
+      operationId: debitAccount
+      summary: Debit an account
+      description: Decreases the account balance by the specified amount.
+      parameters:
+        - $ref: "#/components/parameters/AccountId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateBalanceRequest"
+      responses:
+        "200":
+          description: Debit applied
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Account"
+        "400":
+          description: Insufficient funds or invalid amount
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "404":
+          description: Account not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "500":
+          description: Internal error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /accounts/{account_id}/credit:
+    post:
+      tags:
+        - accounts
+      operationId: creditAccount
+      summary: Credit an account
+      description: Increases the account balance by the specified amount.
+      parameters:
+        - $ref: "#/components/parameters/AccountId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateBalanceRequest"
+      responses:
+        "200":
+          description: Credit applied
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Account"
+        "400":
+          description: Invalid amount
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "404":
+          description: Account not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "500":
+          description: Internal error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+components:
+  parameters:
+    AccountId:
+      name: account_id
+      in: path
+      required: true
+      description: Account UUID
+      schema:
+        type: string
+        format: uuid
+  schemas:
+    AccountType:
+      type: string
+      enum:
+        - checking
+        - savings
+    ErrorCode:
+      type: string
+      enum:
+        - INTERNAL_ERROR
+        - NOT_FOUND
+        - INSUFFICIENT_FUNDS
+        - INVALID_INPUT
+    Account:
+      type: object
+      required:
+        - account_id
+        - type
+        - balance
+      properties:
+        account_id:
+          type: string
+          format: uuid
+        type:
+          $ref: "#/components/schemas/AccountType"
+        balance:
+          type: number
+          format: double
+    CreateAccountRequest:
+      type: object
+      required:
+        - type
+        - initial_balance
+      properties:
+        type:
+          $ref: "#/components/schemas/AccountType"
+        initial_balance:
+          type: number
+          format: double
+          minimum: 0
+    UpdateBalanceRequest:
+      type: object
+      required:
+        - amount
+      properties:
+        amount:
+          type: number
+          format: double
+    ErrorResponse:
+      type: object
+      required:
+        - error_code
+        - message
+      properties:
+        error_code:
+          $ref: "#/components/schemas/ErrorCode"
+        message:
+          type: string
+```
+
 ## 확인
 
-- [ ] Spec에 list/create/get/debit/credit(및 선택적 health)이 있다.
+- [ ] 현재 브랜치가 `feature/api-spec-design`이다.
+- [ ] Spec에 list/create/get/debit/credit 엔드포인트가 있다.
 - [ ] `Account`, `CreateAccountRequest`, `UpdateBalanceRequest`, `ErrorResponse`와 enum이 있다.
 - [ ] Lint에 generate를 막는 warning/error가 없다.
 - [ ] Preview에서 PATHS / SCHEMAS가 보인다.
