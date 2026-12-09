@@ -73,15 +73,14 @@ Insomnia **13.5**부터 Collection에 Folder와 동일하게 **Auth**, **Headers
 
 ### 4. 환경 변수 `base_url`
 
-1. 환경 선택기에서 Base Environment 또는 활성 서브 환경을 편집합니다.
+1. 환경 변수 선택기에서 Base Environment 또는 활성 서브 환경을 편집합니다.
 2. 다음 변수를 둡니다.
 
 | 이름 | 값 | 설명 |
 |------|-----|------|
 | `base_url` | {{ _.scheme }}://{{ _.host }}{{ _.base_path }} | accounts-service 베이스 URL |
-| `accountId` | (비움) | create 응답에서 스크립트가 채움 |
 
-3. 환경 선택기에서 `OpenAPI env localhost:8081` 환경도 아래와 같이 구성합니다.
+3. 환경 변수 선택기에서 `OpenAPI env localhost:8081` 환경도 아래와 같이 구성합니다.
 
 | 이름      | 값             | 설명                       |
 | --------- | -------------- | -------------------------- |
@@ -135,25 +134,24 @@ if (insomnia.response.code === 201 && jsonBody && jsonBody.account_id) {
 
 
 
-### 7. Happy path 수동 실행
+### 6. 저장된 Env로 호출
 
-활성 환경이 `base_url`을 가진 환경인지 확인한 뒤 순서대로 **Send**합니다.
+`after-response` 스크립트를 활용하여 마지막 요청에서 저장된 환경변수를 활용합니다.
 
-1. **Create** `POST {{ _.base_url }}/accounts`  
-   - 기대: **201**, 본문에 `account_id`, `type`, `balance`  
-   - 환경에 `accountId`가 UUID로 채워짐
-2. **Get** `GET {{ _.base_url }}/accounts/{{ _.accountId }}`  
-   - 기대: **200**, 동일 `account_id`, `balance` ≈ 1000
-3. **Credit** `POST {{ _.base_url }}/accounts/{{ _.accountId }}/credit`  
-   - Body: `{ "amount": 250 }`  
-   - 기대: **200**, `balance` ≈ 1250
-4. **Debit** `POST {{ _.base_url }}/accounts/{{ _.accountId }}/debit`  
-   - Body: `{ "amount": 100 }`  
-   - 기대: **200**, `balance` ≈ 1150
+1. 환경 변수 선택기에서 `OpenAPI env localhost:8081` 내용을 확인합니다. `accountId`가 추가되어있는지 확인합니다.
+2. `Retrieve a single account` 의 `/accounts/:account_id` 요청을 실행합니다. (값이 없으므로 422 에러)
+3. 아래 `PATH PARAMETERS`의 `account_id`의 값으로 {{.accountId}} 를 넣어 환경변수에서 읽어오게 합니다.
+4. 요청을 실행합니다.
 
-![환경에 accountId 캡처 후 성공 응답](/img/module-04/module-04-4.png)
+![저장된 환경변수 확인](/img/module-04/module-04-5-1.png)
 
-체이닝 요지: Create의 after-response가 `accountId`를 쓰면, 이후 Get/Credit/Debit은 경로에 `{{ _.accountId }}`만 있으면 됩니다. Create를 다시 보내면 `accountId`가 새 UUID로 갱신됩니다.
+![환경변수로 요청](/img/module-04/module-04-5-2.png)
+
+
+
+`5. Create 요청 after-response 스크립트`  요지: Create의 after-response가 `accountId`를 쓰면, 이후 Get/Credit/Debit은 경로에 `{{ _.accountId }}`만 있으면 됩니다. Create를 다시 보내면 `accountId`가 새 UUID로 갱신됩니다.
+
+
 
 ## 확인
 
