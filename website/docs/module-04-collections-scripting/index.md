@@ -151,7 +151,16 @@ if (insomnia.response.code === 201 && jsonBody && jsonBody.account_id) {
 
 `5. Create 요청 after-response 스크립트`  요지: Create의 after-response가 `accountId`를 쓰면, 이후 Get/Credit/Debit은 경로에 `{{ _.accountId }}`만 있으면 됩니다. Create를 다시 보내면 `accountId`가 새 UUID로 갱신됩니다.
 
+### 7. 변경 사항 커밋 및 `main` 브랜치 병합 (Merge)
 
+Module 03–04에서 `feature/api-spec-design` 브랜치에 작성한 OpenAPI Spec, 생성된 요청, 스크립트를 `main` 브랜치로 병합합니다.
+
+1. 좌측 하단 Sync 메뉴 → **Commit**을 열어 변경 사항을 스테이징하고 `feature/api-spec-design` 브랜치에 커밋·푸시합니다.
+   - Message: `Add Module 04 generated requests and after-response script`
+   - **Commit and push**
+2. Sync 메뉴 → **Branches**에서 `main` 브랜치로 전환(**Checkout**)합니다.
+3. Sync 메뉴 → **Branches**에서 `feature/api-spec-design`을 선택해 **Merge**합니다. (또는 GitHub에서 Pull Request를 생성·병합한 뒤 Insomnia에서 `main` 브랜치를 **Pull**합니다.)
+4. 병합이 완료되면 Sync 메뉴 → **Push**로 원격 `main` 브랜치에 반영합니다.
 
 ## 확인
 
@@ -159,5 +168,6 @@ if (insomnia.response.code === 201 && jsonBody && jsonBody.account_id) {
 - 컬렉션 Headers에 `Content-Type: application/json`, Auth None, Docs 작성됨 (13.5 상속)
 - Create 후 환경에 `accountId`가 채워짐
 - create → get → credit → debit이 각각 201 / 200 / 200 / 200
+- `feature/api-spec-design` 변경 사항이 `main` 브랜치에 병합됨
 
 다음 모듈(Module 05)에서 동일 요청으로 Test Suite assertion을 작성합니다.

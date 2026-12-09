@@ -149,11 +149,23 @@ Confirm the active environment includes `base_url`, then **Send** in order:
 
 Chaining idea: once Create’s after-response sets `accountId`, Get/Credit/Debit only need `{{ _.accountId }}` in the path. Sending Create again refreshes `accountId` to a new UUID.
 
+### 8. Commit changes and merge into `main`
+
+Merge the OpenAPI Spec, generated requests, and scripts from `feature/api-spec-design` into `main`.
+
+1. Open the Sync menu in the bottom-left corner → **Commit**, stage your changes, and commit & push to `feature/api-spec-design`.
+   - Message: `Add Module 04 generated requests and after-response script`
+   - **Commit and push**
+2. Open Sync menu → **Branches** and checkout `main`.
+3. In **Branches**, select `feature/api-spec-design` and choose **Merge** (or open and merge a Pull Request on GitHub, then **Pull** `main` in Insomnia).
+4. Run **Push** from the Sync menu to update remote `main`.
+
 ## Verification
 
 - Generate → Requests produced a request list aligned with Spec operations
 - Collection Headers include `Content-Type: application/json`, Auth is None, Docs are filled (13.5 inheritance)
 - After Create, the environment holds `accountId`
 - create → get → credit → debit return 201 / 200 / 200 / 200
+- Changes from `feature/api-spec-design` are merged into `main`
 
 Module 05 adds Test Suite assertions on the same requests.
