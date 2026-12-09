@@ -36,13 +36,13 @@ Git으로 백업되는 Insomnia 프로젝트를 만들고, GitHub 저장소와 �
 실습자는 **공유 원본을 직접 push하지 않고**, Template로 본인 저장소를 만듭니다.
 
 1. https://github.com/Great-Stone-Kong/kong-insomnia-dev-workshop 를 엽니다.
-2. **Use this template** → **Create a new repository**를 선택합니다.
+2. 우측의 **Use this template** → **Create a new repository**를 선택합니다.
 3. 저장소 이름 예: `kong-insomnia-dev-workshop-<이니셜>` (예: `kong-insomnia-dev-workshop-gs`).
 4. 본인 계정(또는 실습용 org)에 생성한 뒤 로컬로 클론합니다.
 
 ```bash
-git clone https://github.com/<you>/kong-insomnia-dev-workshop-<이니셜>.git
-cd kong-insomnia-dev-workshop-<이니셜>
+git clone https://github.com/<your-org>/kong-insomnia-dev-workshop-<initial>.git
+cd kong-insomnia-dev-workshop-<initial>
 ```
 
 운영자 참고: 원본 저장소 Settings에서 **Template repository**가 켜져 있어야 `Use this template`가 보입니다.
@@ -52,6 +52,7 @@ cd kong-insomnia-dev-workshop-<이니셜>
 Compose 파일은 `labs/accounts-service`에 있습니다. **저장소 루트가 아니라 이 디렉터리로 이동한 뒤** 기동합니다.
 
 ```bash
+cd kong-insomnia-dev-workshop-<initial>
 cd labs/accounts-service
 docker compose up -d
 ```
@@ -85,11 +86,15 @@ curl -sS http://localhost:8081/accounts
 2. 계정이 없으면 **Continue with Email**(또는 Google / GitHub / SSO)로 가입·로그인합니다.
 3. 브라우저 인증 후 앱으로 돌아옵니다.
 
-![Insomnia 로그인](/img/module-02/module-02-2.png)
+![Insomnia 로그인](/img/module-02/module-02-2-1.png)
+
+![Insomnia 로그인 이메일 확인](/img/module-02/module-02-2-2.png)
+
+![Insomnia 로그인 후 화면](/img/module-02/module-02-2-3.png)
 
 ### 4. GitHub 계정을 Insomnia에 연결
 
-1. 왼쪽 하단 **Preferences**를 엽니다.
+1. 메뉴바의 **Preferences**를 엽니다.
 2. **Credentials** 탭을 선택합니다.
 3. Git Credentials의 **+ Add Credential** → **Github**을 선택합니다.
 4. **Authenticate with Github App**을 누르고 브라우저에서 Insomnia를 승인합니다.
@@ -97,11 +102,15 @@ curl -sS http://localhost:8081/accounts
 
 GitHub App이 실습용 저장소에 접근할 수 있는지(Repository access)를 확인합니다.
 
-![GitHub Credential 추가](/img/module-02/module-02-3.png)
+![GitHub Credential 추가](/img/module-02/module-02-3-1.png)
+
+![GitHub 앱 연계](/img/module-02/module-02-3-2.png)
+
+![GitHub 앱 연계 후 Insomnia](/img/module-02/module-02-3-3.png)
 
 ### 5. Git Sync 프로젝트 추가
 
-1. **PROJECTS**에서 **+ New Project**를 클릭합니다.
+1. 좌측 **PROJECTS**에서 **+ New Project**를 클릭합니다.
 2. **Project name** 예: `kong-insomnia-dev-workshop-<이니셜>` (로컬 클론·원격 이름과 맞춥니다).
 3. **Type**에서 **Git Sync**를 선택합니다.
 4. **Authorized as**에서 위에서 연결한 GitHub 계정을 고릅니다.
@@ -111,7 +120,11 @@ GitHub App이 실습용 저장소에 접근할 수 있는지(Repository access)�
 
 이미 로컬 클론만 쓰고 싶다면 **Open local folder**로 같은 저장소 루트를 열어도 됩니다. 이 워크숍 기본 경로는 Academy와 같이 **GitHub 원격 연결**입니다.
 
-![Git Sync 프로젝트 생성](/img/module-02/module-02-4.png)
+![Git Sync 프로젝트 생성](/img/module-02/module-02-4-1.png)
+
+![Git Sync 프로젝트 확인](/img/module-02/module-02-4-2.png)
+
+![Git Sync 프로젝트 표기](/img/module-02/module-02-4-3.png)
 
 ### 6. 프로젝트 메타데이터 저장 방식
 
@@ -143,6 +156,7 @@ Insomnia **v11+**(이 워크숍은 **13.5.0**)에서는 다음이 적용됩니�
 - **Commit** → diff 확인·stage → 메시지 입력 → **Push**.
 - 협업자 변경은 **Pull**로 가져옵니다.
 - (선택) LLM을 연결하면 변경 파일 기준 커밋 메시지를 제안받을 수 있습니다.
+  - Preferences > AI settings
 
 ![Git Sync 메뉴](/img/module-02/module-02-5.png)
 
@@ -164,6 +178,12 @@ Insomnia **v11+**(이 워크숍은 **13.5.0**)에서는 다음이 적용됩니�
 3. **Create** — Insomnia가 해당 브랜치로 전환합니다.
 
 기능 브랜치에서 작업하면 리뷰·격리가 쉬워집니다.
+
+![Git Branch 메뉴](/img/module-02/module-02-6-1.png)
+
+![Git Branch 생성 후 자동 전환](/img/module-02/module-02-6-2.png)
+
+![현재 Branch 확인](/img/module-02/module-02-6-3.png)
 
 ## 요약과 다음 단계
 

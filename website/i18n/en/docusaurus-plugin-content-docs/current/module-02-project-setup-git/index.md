@@ -82,11 +82,15 @@ curl -sS http://localhost:8081/accounts
 2. Sign in with **Continue with Email** (or Google / GitHub / SSO). Email creates an account if you do not have one
 3. After browser auth, Insomnia returns to the app
 
-![Insomnia sign-in](/img/module-02/module-02-2.png)
+![Insomnia sign-in](/img/module-02/module-02-2-1.png)
+
+![Insomnia email confirmation](/img/module-02/module-02-2-2.png)
+
+![Insomnia after sign-in](/img/module-02/module-02-2-3.png)
 
 ### 4. Add your GitHub account to Insomnia
 
-1. Open **Preferences** (bottom left)
+1. Open **Preferences** from the menu bar
 2. Open the **Credentials** tab
 3. Under Git Credentials, **+ Add Credential** → **Github**
 4. Click **Authenticate with Github App** and authorize in the browser
@@ -94,7 +98,11 @@ curl -sS http://localhost:8081/accounts
 
 Confirm the GitHub App can access your workshop repository.
 
-![Add GitHub credential](/img/module-02/module-02-3.png)
+![Add GitHub credential](/img/module-02/module-02-3-1.png)
+
+![Authorize GitHub App](/img/module-02/module-02-3-2.png)
+
+![Insomnia after GitHub App link](/img/module-02/module-02-3-3.png)
 
 ### 5. Add a Git-backed project
 
@@ -108,7 +116,11 @@ Confirm the GitHub App can access your workshop repository.
 
 Alternatively use **Open local folder** on the same clone. The default workshop path matches Academy: connect the **GitHub remote**.
 
-![Create Git Sync project](/img/module-02/module-02-4.png)
+![Create Git Sync project](/img/module-02/module-02-4-1.png)
+
+![Confirm Git Sync project](/img/module-02/module-02-4-2.png)
+
+![Git Sync project indicator](/img/module-02/module-02-4-3.png)
 
 ### 6. How Insomnia stores project metadata
 
@@ -140,6 +152,7 @@ Recommended flow:
 - **Commit** → inspect diffs, stage, message → **Push**
 - **Pull** collaborator changes
 - (Optional) Connect an LLM to suggest commit messages from changed files
+  - Preferences > AI settings
 
 ![Git Sync menu](/img/module-02/module-02-5.png)
 
@@ -161,6 +174,12 @@ Before designing the API spec:
 3. **Create** — Insomnia switches to the new branch
 
 Feature branches keep changes isolated for review.
+
+![Git Branches menu](/img/module-02/module-02-6-1.png)
+
+![Branch created and switched](/img/module-02/module-02-6-2.png)
+
+![Current branch](/img/module-02/module-02-6-3.png)
 
 ## Summary and what is next
 
