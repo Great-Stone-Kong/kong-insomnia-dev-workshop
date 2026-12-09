@@ -1,110 +1,183 @@
 ---
-title: "Project Setup & Git Integration"
+title: "Project Setup and Git Integration"
 ---
 
 Academy code: `KDLL-232`
 
 ## Purpose
 
-Start the workshop `accounts-service`, create an Insomnia Git Sync project and API Collection, and set a `base_url` environment variable.
+Set up a Git-backed project in Insomnia, connect it to GitHub, practice Git operations, and see how Insomnia stores project metadata.
 
 ## Prerequisites
 
 - Module 01 complete (Insomnia **13.5.0**)
 - Docker and Docker Compose
-- Git
-- A local clone of this workshop repository
+- A GitHub account
+
+## Module Objectives
+
+1. Clone and run `accounts-service` locally
+2. Open Insomnia and sign in
+3. Set up a Git-synced project in Insomnia
+4. Explore how metadata is stored
+5. Explore Git operations and branch management in the Insomnia app
 
 ## Lab
 
-Path: `labs/accounts-service`
-
+Path: `labs/accounts-service`  
 Image: `kongcx/accounts-service:1.0.1` · host port **8081**
+
+Template repository: [Great-Stone-Kong/kong-insomnia-dev-workshop](https://github.com/Great-Stone-Kong/kong-insomnia-dev-workshop)
 
 ## Steps
 
-### 1. Start the service
+### 1. Create your repository from the template
 
-1. Open a terminal at the workshop repository root.
-2. Start Accounts:
+Do not push to the shared upstream. Create your own repo from the template.
+
+1. Open https://github.com/Great-Stone-Kong/kong-insomnia-dev-workshop
+2. Click **Use this template** → **Create a new repository**
+3. Name it e.g. `kong-insomnia-dev-workshop-<your-initials>`
+4. Clone your new repository locally
+
+```bash
+git clone https://github.com/<you>/kong-insomnia-dev-workshop-<your-initials>.git
+cd kong-insomnia-dev-workshop-<your-initials>
+```
+
+Operator note: the upstream repo must have **Template repository** enabled in Settings for **Use this template** to appear.
+
+### 2. Start accounts-service with Docker Compose
+
+The Compose file lives under `labs/accounts-service`. Change into that directory (not the repo root) before starting.
 
 ```bash
 cd labs/accounts-service
 docker compose up -d
 ```
 
-`make docker-compose-up` works as well.
+Configuration summary:
 
-3. Confirm the container is running (`docker compose ps`).
-
-```text
-# Optional: example compose up output
-[+] Running 1/1
- ✔ Container accounts  Started
+```yaml
+services:
+  accounts-service:
+    image: kongcx/accounts-service:1.0.1
+    ports:
+      - "8081:8081"
 ```
 
-![Module 02 compose up terminal](/img/module-02/module-02-1.png)
-
-### 2. Verify with curl
-
-Check health and the account list:
+Verify:
 
 ```bash
+docker compose ps
 curl -sS http://localhost:8081/health
 curl -sS http://localhost:8081/accounts
 ```
 
-- `/health` returns `"Accounts API is running"` (or equivalent).
-- `/accounts` returns a JSON array of accounts (often `[]` at first).
+![docker compose up in labs/accounts-service](/img/module-02/module-02-1.png)
 
-If either call is refused, confirm Compose is up and port **8081** is free.
+### 3. Open Insomnia and sign in
 
-### 3. Create a Git Sync project
+1. Open Insomnia
+2. Sign in with **Continue with Email** (or Google / GitHub / SSO). Email creates an account if you do not have one
+3. After browser auth, Insomnia returns to the app
 
-Version workshop assets with Git. In Insomnia 13.5, **Open local folder** attaches an already-cloned repo as a project.
+![Insomnia sign-in](/img/module-02/module-02-2.png)
 
-1. Under **PROJECTS** in the left pane, click **+**.
-2. **Project name**: e.g. `kong-insomnia-dev-workshop` (or your team naming).
-3. **Type**: select **Git Sync**.
-4. Choose **Open local folder** and pick the workshop repository root (top of this clone).
-5. If Insomnia content already exists, follow the import prompt; otherwise start empty.
-6. For credentials, use **Preferences → Credentials** or system Git / Git Credential Manager. Insomnia 13.5 can complete GCM sign-in inside the app.
+### 4. Add your GitHub account to Insomnia
 
-**Clone from remote** (GitHub / GitLab / Git URI) is available when you do not have a local clone yet. For this workshop, **Open local folder** is the simplest path.
+1. Open **Preferences** (bottom left)
+2. Open the **Credentials** tab
+3. Under Git Credentials, **+ Add Credential** → **Github**
+4. Click **Authenticate with Github App** and authorize in the browser
+5. If the app does not refresh, paste the token from the browser into the dialog
 
-![Module 02 create project (Git Sync)](/img/module-02/module-02-2.png)
+Confirm the GitHub App can access your workshop repository.
 
-![Module 02 Git connect / Open local folder](/img/module-02/module-02-3.png)
+![Add GitHub credential](/img/module-02/module-02-3.png)
 
-### 4. Create an API Collection
+### 5. Add a Git-backed project
 
-1. In the project, choose **Create → API Collection**.
-2. Name it `accounts-service`.
-3. Open the collection; you now have **Spec**, the request tree, **Tests**, and **Environments**.
+1. Click **+ New Project** under PROJECTS
+2. **Project name** e.g. `kong-insomnia-dev-workshop-<your-initials>`
+3. Set **Type** to **Git Sync**
+4. Under **Authorized as**, select the linked GitHub account
+5. Choose repository `kong-insomnia-dev-workshop-<your-initials>`
+6. Click **Scan for files**. If none are found, click **Create Blank Project**
+7. Confirm the **Git sync** icon next to the project
 
-### 5. Role of the `.insomnia` folder
+Alternatively use **Open local folder** on the same clone. The default workshop path matches Academy: connect the **GitHub remote**.
 
-With Git Sync, Insomnia writes project resources (collections, environments, specs, and so on) as YAML in the repository, typically under **`.insomnia`** (or an equivalent Insomnia YAML layout).
+![Create Git Sync project](/img/module-02/module-02-4.png)
 
-- Teammates clone the same repo and each open a Git Sync project against it.
-- Module 07 **Inso CLI** operates on these local YAML files (`lint` / `run`). Work done in the UI still lands in Git as files.
-- Committing is optional right now. When you see changes, use the branch control at the bottom of the left pane for **Commit** / **Push**.
+### 6. How Insomnia stores project metadata
 
-### 6. Set `base_url` on the Base environment
+In Insomnia **v11+** (this workshop uses **13.5.0**):
 
-1. Open **Environments** on the `accounts-service` collection.
-2. Edit the **Base environment** (default environment).
-3. Add `base_url` with value `http://localhost:8081`.
-4. Later request URLs use the environment template, e.g. `{{ _.base_url }}/accounts` (match the exact template syntax shown in the UI help).
+- Metadata is **embedded** in OpenAPI / collection YAML files
+- There is no separate root-only **`.insomnia`** directory model from older versions
+- Sync and collaboration are simpler, and **multiple OAS or collection files** can live in one Git repo (this monorepo)
 
-Confidential (masked) variables are available for secrets. Keep `base_url` as a normal public variable.
+After you create Specs and collections in later modules, those YAML files show up in Git.
 
-![Module 02 environment editor](/img/module-02/module-02-4.png)
+### 7. Git operations in Insomnia
+
+Open the Sync menu from the branch label (e.g. `main`) at the bottom left.
+
+| Action | Role |
+|---|---|
+| **Open folder** | Open the local repo in the OS file manager |
+| **Branches** | Create and switch branches |
+| **Commit** | Commit locally |
+| **Push** / **Pull** | Sync with remote |
+| **History** | Commit history |
+| **Fetch** | Refresh remote refs |
+| **Merge** | Merge and resolve conflicts (where the UI supports it) |
+
+Recommended flow:
+
+- Work on feature branches; use pull requests for review
+- **Commit** → inspect diffs, stage, message → **Push**
+- **Pull** collaborator changes
+- (Optional) Connect an LLM to suggest commit messages from changed files
+
+![Git Sync menu](/img/module-02/module-02-5.png)
+
+Additional operations:
+
+| Action | How | Note |
+|---|---|---|
+| Disconnect | Preferences → Credentials → remove linked account | |
+| Rename Project | Right-click project or `...` → Settings | **Local only**, not synced to Git |
+| Delete Project | Right-click or `...` → Delete Project | **Does not** delete the remote GitHub repo |
+| Delete file | Right-click file or `...` → Delete | **Does** delete remote file after commit/push |
+
+### 8. Prepare a feature branch for Module 03
+
+Before designing the API spec:
+
+1. Sync menu → **Branches**
+2. New branch name: `feature/api-spec-design`
+3. **Create** — Insomnia switches to the new branch
+
+Feature branches keep changes isolated for review.
+
+## Summary and what is next
+
+You have now:
+
+- Created your repo from the template and run `accounts-service` from `labs/accounts-service`
+- Set up a Git-synced Insomnia project
+- Learned how metadata is stored in Insomnia v11+
+- Explored Git operations and branches in the app
+
+**Next:** [Module 03 Designing an API Specification](/docs/module-03-api-design/)
 
 ## Verification
 
-- [ ] `curl http://localhost:8081/health` and `/accounts` succeed.
-- [ ] The Git Sync project points at the local workshop repository.
-- [ ] The API Collection is named `accounts-service`.
-- [ ] Base environment has `base_url=http://localhost:8081`.
-- [ ] (Optional) You can stage/commit Insomnia YAML from the Git panel.
+- [ ] Created `kong-insomnia-dev-workshop-<initials>` from the template
+- [ ] `cd labs/accounts-service && docker compose up -d` then `/health` and `/accounts` succeed
+- [ ] Signed in to Insomnia with GitHub credentials linked
+- [ ] Git Sync project points at your GitHub repository
+- [ ] Sync menu shows Commit / Push / Pull / Branches
+- [ ] (Recommended) Created branch `feature/api-spec-design`

@@ -10,6 +10,18 @@
 
 실습자가 Insomnia 워크플로를 로컬 랩 서비스 두 개(`accounts-service`, `transactions-service`)에 대해 끝까지 수행합니다.
 
+## 실습자 저장소
+
+기준 템플릿: https://github.com/Great-Stone-Kong/kong-insomnia-dev-workshop
+
+1. **Use this template**으로 `kong-insomnia-dev-workshop-<이니셜>` 저장소를 만듭니다.
+2. 클론한 뒤 Accounts 랩은 `labs/accounts-service`에서 기동합니다.
+
+```bash
+cd labs/accounts-service
+docker compose up -d
+```
+
 ## 구조
 
 | 경로 | 역할 |
