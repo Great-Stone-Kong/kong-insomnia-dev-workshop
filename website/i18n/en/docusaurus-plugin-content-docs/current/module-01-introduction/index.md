@@ -30,8 +30,6 @@ Topics covered:
 - Insomnia Environments
 - Security Considerations
 
-![Module Overview](/img/module-01/module-01-overview.png)
-
 ## What Is Insomnia
 
 Kong Insomnia is a **collaborative integrated development environment (IDE)** for modern API workflows.
@@ -42,7 +40,7 @@ Kong Insomnia is a **collaborative integrated development environment (IDE)** fo
 
 This workshop targets Insomnia **13.5.0**. Author OpenAPI in the **Spec** tab of an **API Collection**.
 
-![What is Insomnia](/img/module-01/module-01-1.png)
+Finished Accounts / Transactions collection screens appear only after later modules. In this module, confirm version, home, and menu locations only.
 
 ## Three Vital Stages of API Development
 
@@ -51,8 +49,6 @@ This workshop targets Insomnia **13.5.0**. Author OpenAPI in the **Spec** tab of
 | **Design** | Build API specs with linting and instant feedback |
 | **Debug** | Send requests and inspect responses across REST, SOAP, gRPC, GraphQL, and MCP |
 | **Test** | Write test scripts, view results in the editor, and automate with **Inso CLI** in CI/CD |
-
-![3 Vital Stages](/img/module-01/module-01-3.png)
 
 ## Two Tools: Desktop App + Inso CLI
 
@@ -69,8 +65,6 @@ Benefits of signing in:
 - Collaborate via Git or Cloud Sync
 - Enterprise users get **SSO (OIDC/SAML)**
 
-![Desktop App and Inso CLI](/img/module-01/module-01-two-tools.png)
-
 ## Enterprise Features Overview
 
 Enterprise capabilities explored in later modules:
@@ -79,16 +73,14 @@ Enterprise capabilities explored in later modules:
 |---|---|
 | **Organisations** | Group related projects and teams |
 | **RBAC** | Role-based access control |
-| **Mocking** | Cloud and self-hosted (unlimited requests on enterprise) |
+| **Mocking** | Cloud and self-hosted |
 | **Secrets Management** | HashiCorp Vault, AWS Secrets Manager, Azure Key Vault, GCP Secret Manager |
 | **Data Residency** | Keep assets local, in Git, or in the cloud |
 | **SSO & Access Control** | SAML/OIDC, SCIM, invite and domain restrictions |
 
-![Enterprise Features](/img/module-01/module-01-enterprise.png)
-
 ## IDE Layout
 
-Open an API Collection and switch among:
+Open an API Collection and switch among the areas below. You will open a real collection in Module 02.
 
 | Area | Role |
 |---|---|
@@ -117,15 +109,13 @@ Define variables once at the environment level and reference them dynamically. A
 
 Shared environments sync via Git or Cloud Sync. **Private** environments stay local and are not synced.
 
-![Insomnia Environments](/img/module-01/module-01-environments.png)
-
 ### How Environments Are Used
 
 - Define API base URLs (for example `{{ _.base_url }}` or `{{ base_url }}`)
 - Set authentication tokens and credentials dynamically
 - Parameterise region, version numbers, and user roles
 
-Example:
+Example shape:
 
 ```json
 {
@@ -134,23 +124,19 @@ Example:
 }
 ```
 
-Insomnia can auto-generate environments from OpenAPI `servers` blocks. Rename generated environments to match your project.
-
-![How Environments Are Used](/img/module-01/module-01-env-usage.png)
+Keep values like `api_key` in Private environments or a vault in later modules. Insomnia can auto-generate environments from OpenAPI `servers` blocks; rename them to match your project.
 
 ## Security Considerations
 
 - Put sensitive values in **Private Environments** or external vaults
 - Use private environments or secret types so secrets are not committed by accident
-- Enterprise vault integrations are covered in Module 09 (Secrets)
+- Enterprise vault integrations are covered in Module 09
 
 Using environments enables:
 
 - Fast switching between API stages
 - Secure management of credentials and configuration
 - Cleaner, reusable requests and better team collaboration
-
-![Security Considerations](/img/module-01/module-01-security.png)
 
 ## Workshop Map
 
@@ -176,6 +162,8 @@ Using environments enables:
 2. macOS: **Insomnia → About Insomnia**. Windows/Linux: **Help → About**.
 3. Confirm **13.5.0**.
 
+![About Insomnia 13.5.0](/img/module-01/module-01-1.png)
+
 ### 2. Sign in
 
 1. Sign in with email or SSO.
@@ -186,14 +174,16 @@ Using environments enables:
 1. On home, find **Create** / **Import**.
 2. Open **Create → API Collection** briefly; create the real project in Module 02.
 
+![Home or Create menu](/img/module-01/module-01-2.png)
+
+Do not place finished Spec, collection, or test screenshots in this module. Capture those UI shots in Modules 02–09 as you reach each step.
+
 ## Summary and What Is Next
 
 - Insomnia is a complete API IDE for Design, Debug, and Test
 - Two tools: Desktop App and Inso CLI for automation
 - Environments enable flexible, secure, collaborative workflows
 - Enterprise features (Git Sync, RBAC, mocking, secrets) appear in later modules
-
-![Summary](/img/module-01/module-01-summary.png)
 
 **Next:** [Module 02 Project Setup and Git Integration](/docs/module-02-project-setup-git/)
 
