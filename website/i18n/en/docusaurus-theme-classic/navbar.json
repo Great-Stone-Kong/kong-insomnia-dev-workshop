@@ -1,0 +1,18 @@
+{
+  "title": {
+    "message": "Kong Insomnia Developer Workshop",
+    "description": "The title in the navbar"
+  },
+  "logo.alt": {
+    "message": "Kong",
+    "description": "The alt text of navbar logo"
+  },
+  "item.label.실습": {
+    "message": "Labs",
+    "description": "Navbar item with label 실습"
+  },
+  "item.label.GitHub": {
+    "message": "GitHub",
+    "description": "Navbar item with label GitHub"
+  }
+}
