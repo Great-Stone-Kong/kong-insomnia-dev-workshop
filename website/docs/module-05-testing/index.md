@@ -35,6 +35,8 @@ Module 04 마지막 단계에서 `feature/api-spec-design` 브랜치를 `main`�
 3. **New branch name**에 `feature/add-test-scripts-and-delete-endpoint`를 입력합니다.
 4. **+ Create**를 클릭하여 새 브랜치로 전환합니다.
 
+![main 기반 신규 브랜치 생성](/img/module-05/module-05-1.png)
+
 ### 2. After-Response 테스트 스크립트 이해
 
 Insomnia의 각 요청 **Scripts** → **After-response** 탭에는 하나 이상의 테스트를 작성할 수 있습니다.
@@ -57,28 +59,30 @@ insomnia.test('Status code is 200', () => {
 
 #### 3-1. Create a new account (`POST /accounts`)
 
-기존 After-Response 스크립트를 아래 내용으로 업데이트합니다. `account_id`를 환경 변수에 저장하고, 상태 코드 `201`과 응답 스키마를 검증합니다.
+Module 04에서 작성한 기존 After-Response 스크립트(`accountId` 환경 변수 저장 및 `201` 검증)를 유지한 채, 응답 스키마 검증 테스트를 추가합니다.
 
 ```javascript
-// Extract account_id and store in environment
-let data = insomnia.response.json();
-insomnia.environment.set("accountId", data.account_id);
+const jsonBody = insomnia.response.json();
 
-// Test HTTP Response code is expected 201
-insomnia.test('Status code is 201', () => {
-  insomnia.expect(insomnia.response.code).to.equal(201);
+insomnia.test("create returns 201", () => {
+  insomnia.expect(insomnia.response.code).to.eql(201);
 });
 
-// Test HTTP Response Body conforms to schema
-insomnia.test('Account has expected properties', () => {
-  const account = insomnia.response.json();
-  insomnia.expect(account).to.have.property('account_id').that.is.a('string');
-  insomnia.expect(account).to.have.property('type').that.is.a('string');
-  insomnia.expect(account).to.have.property('balance').that.is.a('number');
+insomnia.test("Account has expected properties", () => {
+  insomnia.expect(jsonBody).to.have.property("account_id").that.is.a("string");
+  insomnia.expect(jsonBody).to.have.property("type").that.is.a("string");
+  insomnia.expect(jsonBody).to.have.property("balance").that.is.a("number");
 });
+
+if (insomnia.response.code === 201 && jsonBody && jsonBody.account_id) {
+  insomnia.environment.set("accountId", jsonBody.account_id);
+  console.log("captured accountId:", jsonBody.account_id);
+}
 ```
 
 **Send** 실행 후 우측 **Tests** 탭에서 `2 / 2` PASS를 확인합니다.
+
+![Tests 확인](/img/module-05/module-05-2.png)
 
 #### 3-2. List all accounts (`GET /accounts`)
 
@@ -120,6 +124,9 @@ insomnia.test("Body contains 'Accounts API'", () => {
 
 상태 코드 `200`과 숫자형 `balance` 속성을 검증합니다.
 
+- 요청 시 파라메터에 `{{.accountId}}` 가 추가되어야 성공합니다.
+- Body의 입금할 `amount`가 0보다 커야 합니다.
+
 ```javascript
 // Test HTTP Response code is expected 200
 insomnia.test('Status code is 200', () => {
@@ -136,6 +143,9 @@ insomnia.test('Response has numeric balance', () => {
 
 상태 코드 `200`과 숫자형 `balance` 속성을 검증합니다.
 
+- 요청 시 파라메터에 `{{.accountId}}` 가 추가되어야 성공합니다.
+- Body의 출금할 `amount`가 0보다 커야 하고, 보유한 금액보다 작아야 합니다.
+
 ```javascript
 // Test HTTP Response code is expected 200
 insomnia.test('Status code is 200', () => {
@@ -151,6 +161,8 @@ insomnia.test('Response has numeric balance', () => {
 #### 3-6. Retrieve a single account (`GET /accounts/:account_id`)
 
 상태 코드 `200`과 문자열 `account_id` 속성을 검증합니다.
+
+- 요청 시 파라메터에 `{{.accountId}}` 가 추가되어야 성공합니다.
 
 ```javascript
 // Test HTTP Response code is expected 200
@@ -184,7 +196,7 @@ info:
   version: 1.1.0  # Updated: Add DELETE endpoint
 ```
 
-2. `/accounts/{accountId}` (또는 `/accounts/{account_id}`) 경로 아래에 `delete` operation을 추가합니다.
+2. `/accounts/{account_id}` 경로 아래에 `delete` operation을 추가합니다. `get`과 동일하게 `#/components/parameters/AccountId`를 참조하면 경로 파라미터 이름(`account_id`) 불일치 오류를 방지할 수 있습니다.
 
 ```yaml
     delete:
@@ -194,18 +206,15 @@ info:
       summary: Delete an account
       description: Permanently removes the specified account. Cannot be undone.
       parameters:
-        - name: accountId
-          in: path
-          required: true
-          description: The UUID of the account to retrieve
-          schema:
-            type: string
-            format: uuid
-          example: 123e4567-e89b-12d3-a456-426614174000
+        - $ref: "#/components/parameters/AccountId"
       responses:
-        '204':
+        "204":
           description: Account successfully deleted
 ```
+
+![Spec에 delete 추가](/img/module-05/module-05-3.png)
+
+
 
 ### 6. DELETE 요청 수동 생성 및 테스트 작성
 
@@ -215,7 +224,6 @@ info:
    - 이름: `Delete an account`
    - Method: `DELETE`
    - Path: `{{ _.base_url }}/accounts/:accountId` (경로 파라미터 `accountId` 값은 `{{ _.accountId }}`로 설정)
-2. **Pre-request script**: Credit 요청에 Pre-request 스크립트가 있는 경우 복사해 넣습니다.
 3. **After-response script**: 환경 변수에서 `accountId`를 제거하고 `204` 상태 코드를 검증하는 스크립트를 작성합니다.
 
 ```javascript
@@ -230,6 +238,12 @@ insomnia.test('Status code is 204', () => {
 
 > 참고: `accounts-service` 백엔드 구현이 아직 `DELETE` 엔드포인트를 지원하지 않으므로, 이 테스트는 구현이 추가되기 전까지 실패합니다.
 
+![새로운 request 추가](/img/module-05/module-05-4-1.png)
+
+![Delete an account 구성](/img/module-05/module-05-4-2.png)
+
+![After-response에 Test 코드 구성](/img/module-05/module-05-4-3.png)
+
 ### 7. 버전 관리 모범 사례 및 변경 사항 커밋
 
 Semantic Versioning 원칙에 따라 변경 유형별로 버전을 관리하면 API 소비자에게 변경의 영향도를 명확히 전달할 수 있습니다.
@@ -241,6 +255,8 @@ Semantic Versioning 원칙에 따라 변경 유형별로 버전을 관리하면 
 | Bug fixes | Patch (`1.0.0` → `1.0.1`) | 오타 수정, 예시 보완 |
 
 Spec 확장(`1.1.0` + `DELETE` operation)과 `Delete an account` 요청·테스트 변경 사항을 `feature/add-test-scripts-and-delete-endpoint` 브랜치에 커밋하고 푸시합니다.
+
+- Message: Add testing functions
 
 ## 확인
 

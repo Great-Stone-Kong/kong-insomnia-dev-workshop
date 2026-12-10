@@ -6,154 +6,120 @@ Academy 코드: `KDLL-236`
 
 ## 목적
 
-팀 API 표준을 Spectral 규칙 세트로 표현하고, Insomnia 13.5 Spec 탭에서 커스텀 규칙 세트를 적용한 뒤 UI 린트와 Inso CLI(`inso lint spec`)로 동일한 결과를 확인합니다.
+Spectral을 사용해 조직의 API 표준(예: `DELETE` 엔드포인트 금지)을 `.spectral.yaml` 커스텀 규칙 세트로 정의하고, Insomnia에 적용해 규칙 위반을 탐지·수정합니다. 또한 기능 제거(Breaking Change)에 따른 Semantic Versioning(`1.1.0` → `2.0.0`)과 Git PR 병합 절차를 실습합니다.
 
 ## 사전 조건
 
+- Module 05 완료: `feature/add-test-scripts-and-delete-endpoint` 브랜치에 `1.1.0` 버전 및 `DELETE` 엔드포인트가 커밋된 상태
 - Insomnia **13.5.0**
-- Module 03 수준의 Accounts OpenAPI(컬렉션 Spec 탭 또는 랩 파일)
-- Module 02 Git 동기화를 썼다면 프로젝트에 `.insomnia`가 있어도 됩니다
-- (선택) Inso CLI 13.5 - Module 07에서 본격 설치. 미리 쓰려면 [Inso CLI 설치](https://developer.konghq.com/inso-cli/) 참고
+- 로컬 텍스트/코드 편집기 또는 터미널 (`.spectral.yaml` 파일 생성용)
 
-## 랩
+## Spectral 커스텀 린팅 개요
 
-경로: `labs/accounts-service`
+- **Spectral**은 OpenAPI, JSON Schema, AsyncAPI 명세를 검사하는 규칙 엔진으로, 스타일·구조·일관성 문제를 자동으로 탐지합니다.
+- Insomnia는 기본적으로 OpenAPI용 **Default OAS Ruleset**을 내장하고 있습니다.
+- 커스텀 규칙 세트(`.spectral.yaml`)를 통해 조직 표준에 맞게 규칙을 제어할 수 있습니다.
+  - **Add**: 새 규칙 추가 (예: 모든 파라미터에 `description` 필수)
+  - **Replace**: 기본 규칙 재정의 (예: `operationId` 네이밍 패턴 변경)
+  - **Remove**: 기본 규칙 비활성화 (`severity: off`)
 
-```bash
-cd labs/accounts-service
-docker compose up -d
-```
+### 규칙 수정 참고 예시 (프로젝트에 추가하지 않음)
 
-이 모듈에서 쓰는 파일:
-
-| 파일 | 역할 |
-|---|---|
-| `api/openapi.yaml` | accounts 라우트에 맞춘 스타터 명세(의도적 린트 이슈 포함) |
-| `api/.spectral.yml` | 워크숍용 커스텀 Spectral 규칙 세트 |
-
-베이스 URL: `http://localhost:8081`
-
-## Spectral 규칙 세트 개요
-
-Spectral은 OpenAPI(및 기타) 문서에 JSONPath 기반 규칙을 적용합니다. Insomnia 13.x는 컬렉션 Spec에 **Default OAS Ruleset**을 기본으로 쓰고, 팀 표준이 있으면 YAML 규칙 세트로 교체합니다.
-
-지원하는 최상위 키는 `extends`와 `rules`입니다. 커스텀 JavaScript 함수는 허용되지 않으며, Spectral 내장 함수(`truthy`, `pattern`, `schema` 등)만 사용합니다.
-
-랩의 `.spectral.yml`은 `spectral:oas`를 확장하고 교육용 규칙을 몇 개만 둡니다.
-
-- `operation-operationId` - 모든 operation에 `operationId` 필수 (error)
-- `operation-4xx-response` - 최소 하나의 4xx 응답 문서화 (warn)
-- `path-no-verbs` - 경로에 get/create/update/delete/fetch 동사 지양 (warn)
-- `info-contact` / `info-contact-email` - API 소유 연락처 (warn)
+기본 규칙 비활성화 예시:
 
 ```yaml
 extends: spectral:oas
 rules:
-  operation-operationId:
-    description: Every operation must declare operationId.
-    given: $.paths[*][get,post,put,patch,delete]
-    severity: error
-    then:
-      field: operationId
-      function: truthy
-  # ... 나머지 규칙은 api/.spectral.yml 참고
+  info-contact: off
 ```
+
+커스텀 규칙 추가 예시 (파라미터 설명 필수화):
+
+```yaml
+rules:
+  parameter-description:
+    severity: error
+    given: "$.paths[*][*].parameters[*]"
+    then: {field: description, function: truthy}
+```
+
+> 위 두 예시는 문법 참고용입니다. 실제 실습에서는 아래 Step 3의 `no-delete-accounts` 규칙을 사용합니다.
 
 ## 실습 단계
 
-### 1. Spec 준비
+### 1. 기능 브랜치 생성 (`feature/custom-spectral-rules`)
 
-다음 중 하나로 Spec을 엽니다.
+Module 05에서 작업한 `feature/add-test-scripts-and-delete-endpoint` 브랜치(`1.1.0` + `DELETE` 포함)가 체크아웃된 상태에서 새 브랜치를 분기합니다.
 
-1. Module 03에서 만든 **API Collection** → **Spec** 탭
-2. 또는 `api/openapi.yaml` 내용을 Spec 에디터에 붙여 넣기 / Import
+1. Insomnia 좌측 하단 **Git(Sync)** 메뉴를 클릭하고 **Branches**를 선택합니다.
+2. **New branch name**에 `feature/custom-spectral-rules`를 입력합니다.
+3. **+ Create**를 클릭하여 새 브랜치로 전환합니다.
 
-스타터 명세는 실습용으로 다음을 비워 두었습니다.
+### 2. 명세 파일 버전 업데이트 (`1.1.0` → `2.0.0`)
 
-- `info.contact` 없음 → `info-contact` 경고
-- `POST /accounts/{account_id}/credit`에 `operationId` 없음 → error
-- 같은 credit operation에 4xx 응답 없음 → warn
-- `GET /accounts`에 4xx 없음 → warn (목록 API도 클라이언트 오류를 문서화하는 팀 표준 예시)
+이번 모듈에서는 기존 `DELETE` 기능을 제거할 예정입니다. 기능 제거는 **Breaking Change**이므로 Major 버전을 올립니다.
 
-![Module 06 Spec 탭과 Default OAS Ruleset](/img/module-06/module-06-1.png)
-
-### 2. 커스텀 규칙 세트 추가
-
-1. Spec 탭 하단 **Default OAS Ruleset** 옆 **업로드** 아이콘을 클릭합니다.
-2. `labs/accounts-service/api/.spectral.yml`을 선택합니다.
-3. Insomnia가 프로젝트에 커스텀 규칙 세트를 두고, UI에는 **Custom Ruleset**으로 표시합니다. (로컬 파일명은 `.spectral.yaml`로 저장될 수 있습니다.)
-4. **Custom Ruleset**을 열어 내용이 랩 파일과 같은지 확인합니다.
-
-이미 Custom Ruleset이 있으면 교체(다시 업로드)하거나 로컬 `.spectral.yaml`을 편집한 뒤 UI에서 새로고침합니다.
-
-![Module 06 규칙 세트 업로드](/img/module-06/module-06-2.png)
-
-### 3. UI 린트 결과 확인
-
-Spec을 저장하면 린트가 다시 실행됩니다. 패널에서 다음을 확인합니다.
-
-- `operation-operationId` error (credit)
-- `info-contact` warn
-- `operation-4xx-response` warn (list, credit)
-
-Insomnia는 같은 검사를 CLI로 재현할 때 쓸 수 있는 `inso lint spec ...` 명령을 UI에 보여 줄 수 있습니다. 표시된 명령을 메모해 둡니다.
-
-![Module 06 린트 경고·에러](/img/module-06/module-06-3.png)
-
-### 4. Inso CLI로 동일 규칙 실행
-
-랩 디렉터리에서 파일 경로로 린트합니다. `--ruleset`은 폴더에 있는 기본 `.spectral.y(a)ml`보다 우선합니다.
-
-```bash
-cd labs/accounts-service
-inso lint spec ./api/openapi.yaml --ruleset ./api/.spectral.yml --ci
-```
-
-Git 동기화 프로젝트(`.insomnia`)라면 컬렉션/문서 식별자로도 됩니다.
-
-```bash
-inso lint spec "Accounts API" --ci
-# 또는
-inso lint spec -w . --ci
-```
-
-예상 출력 요지: lint errors/warnings 건수, `info-contact`, `operation-operationId`, `operation-4xx-response` 위치.
-
-### 5. 명세 수정 후 클린 린트
-
-Spec(또는 `api/openapi.yaml`)을 다음처럼 고칩니다.
-
-1. `info`에 contact 추가:
+1. **Spec** 탭에서 `info.version`을 `1.1.0`에서 `2.0.0`으로 수정합니다.
 
 ```yaml
 info:
   title: Accounts API
-  version: 1.0.0
-  contact:
-    name: Accounts API team
-    email: accounts-api@example.com
+  version: 2.0.0
 ```
 
-2. credit operation에 `operationId: creditAccount` 복구
-3. credit에 `400` / `404` 응답 추가 (랩 `routes.py`와 동일)
-4. (선택) `GET /accounts`에 `400` 또는 팀 표준에 맞는 4xx 추가
+2. 좌측 하단 **Git(Sync)** 메뉴에서 버전 변경 사항을 커밋하고 푸시합니다.
 
-저장 후 UI 린트와 CLI를 다시 실행합니다. custom 규칙 기준 error/warn이 사라져야 합니다. `extends: spectral:oas` 때문에 기본 OAS 경고가 남을 수 있습니다. 필요하면 severity를 조정하거나 해당 규칙을 끕니다.
+### 3. `.spectral.yaml` 파일 생성 및 업로드
 
-![Module 06 클린 린트](/img/module-06/module-06-4.png)
+로컬 환경에서 별도의 `.spectral.yaml` 파일을 생성한 뒤 Insomnia Spec 에디터로 불러옵니다.
+
+1. 로컬 텍스트/코드 편집기(또는 터미널)에서 `.spectral.yaml` 파일을 생성하고 아래 내용을 저장합니다.
+
+```yaml
+extends: spectral:oas
+
+rules:
+  no-delete-accounts:
+    description: DELETE operations on accounts are not permitted
+    severity: error
+    given: "$.paths[*].delete"
+    then:
+      function: falsy
+```
+
+2. Insomnia에서 `accounts-service` **Spec** 탭을 엽니다.
+3. Spec 에디터 좌측 하단의 **Default OAS Ruleset** 옆 **Upload** 아이콘을 클릭하고 방금 생성한 `.spectral.yaml` 파일을 선택합니다.
+4. 업로드된 파일은 Git 저장소 루트 폴더에 저장되며, 이후 다른 명세 파일의 린팅에도 재사용할 수 있습니다.
+
+### 4. 규칙 적용 확인 및 `.spectral.yaml` 조회
+
+업로드가 완료되면 OpenAPI 명세가 커스텀 규칙으로 자동 재검사됩니다.
+
+1. 하단 린트 패널에 `Custom Ruleset`과 함께 아래 에러가 표시되는지 확인합니다.
+   - `no-delete-accounts: DELETE operations on accounts are not permitted`
+2. 에러 메시지의 줄 번호(`Ln ...`)를 클릭하면 Spec 에디터에서 위반된 `delete:` 블록이 하이라이트됩니다.
+3. 하단의 **Custom Ruleset** 링크에 마우스를 올리면 `.spectral.yaml`의 로컬 전체 경로를 확인할 수 있고, 링크를 클릭하면 파일 내용을 다이얼로그로 바로 열람할 수 있습니다.
+
+### 5. 린트 이슈 해결 (Compliance Fix)
+
+규칙을 준수하도록 `DELETE` 요청과 명세 정의를 제거합니다.
+
+1. **Collection** 탭에서 `Delete an account` 요청을 삭제합니다.
+2. **Spec** 탭에서 `/accounts/{account_id}` 아래의 `delete` operation을 제거합니다.
+3. 하단 린트 패널에서 에러가 사라지고 **No lint problems** 상태가 되는지 확인합니다.
+
+### 6. 컨텍스트를 담은 커밋 및 `main` 브랜치 병합
+
+1. 좌측 하단 **Git(Sync)** 메뉴 → **Commit**을 열어 변경 사항(`.spectral.yaml`, 수정된 Spec, 삭제된 요청)을 스테이징하고 커밋·푸시합니다.
+   - Commit message: `feat!: remove DELETE /accounts/{account_id} to meet API compliance`
+   - 메시지 타입 뒤의 `!`는 **Breaking Change**를 의미합니다(Conventional Commits).
+2. GitHub 저장소에서 `feature/custom-spectral-rules` → `main` **Pull Request**를 생성합니다.
+   - PR 설명에 적용한 API 표준(`no-delete-accounts`)과 버전이 `2.0.0`으로 올라간 이유를 함께 기록합니다.
+3. 리뷰 후 `main` 브랜치로 병합(Merge)합니다.
 
 ## 확인
 
-- Spec 탭에 **Custom Ruleset**이 적용됨
-- 의도적 이슈가 UI와 `inso lint spec`에서 같은 규칙 이름으로 보임
-- contact / operationId / 4xx 수정 후 커스텀 error가 없음
-- 랩에 `api/.spectral.yml`과 `api/openapi.yaml`이 존재함
-
-## 스크린샷 슬롯
-
-| 슬롯 | 내용 |
-|---|---|
-| `module-06-1.png` | Spec 탭 + Default OAS Ruleset |
-| `module-06-2.png` | 커스텀 규칙 세트 업로드 / Custom Ruleset |
-| `module-06-3.png` | 린트 경고·에러 목록 |
-| `module-06-4.png` | 수정 후 클린(또는 OAS만 남은) 린트 |
+- `feature/custom-spectral-rules` 브랜치에서 작업하고 `info.version`을 `2.0.0`으로 업데이트함
+- 로컬에서 생성한 `.spectral.yaml`을 Spec 에디터에 업로드하여 **Custom Ruleset**이 적용됨
+- `no-delete-accounts` 린트 에러를 확인하고 `Delete an account` 요청 및 `delete` operation을 제거해 에러를 해소함
+- `feat!:` 커밋 메시지로 푸시한 뒤 `main` 브랜치로 PR을 병합함
