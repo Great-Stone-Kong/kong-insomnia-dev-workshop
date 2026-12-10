@@ -12,7 +12,7 @@ Spectral을 사용해 조직의 API 표준(예: `DELETE` 엔드포인트 금지)
 
 - Module 05 완료: `feature/add-test-scripts-and-delete-endpoint` 브랜치에 `1.1.0` 버전 및 `DELETE` 엔드포인트가 커밋된 상태
 - Insomnia **13.5.0**
-- 로컬 텍스트/코드 편집기 또는 터미널 (`.spectral.yaml` 파일 생성용)
+- 로컬에 클론된 워크숍 저장소 (`labs/accounts-service/api/.spectral.yaml` 사용)
 
 ## Spectral 커스텀 린팅 개요
 
@@ -55,6 +55,8 @@ Module 05에서 작업한 `feature/add-test-scripts-and-delete-endpoint` 브랜�
 2. **New branch name**에 `feature/custom-spectral-rules`를 입력합니다.
 3. **+ Create**를 클릭하여 새 브랜치로 전환합니다.
 
+![feature/add-test-scripts-and-delete-endpoint 기반 신규 브랜치 생성](/img/module-06/module-06-1.png)
+
 ### 2. 명세 파일 버전 업데이트 (`1.1.0` → `2.0.0`)
 
 이번 모듈에서는 기존 `DELETE` 기능을 제거할 예정입니다. 기능 제거는 **Breaking Change**이므로 Major 버전을 올립니다.
@@ -69,11 +71,13 @@ info:
 
 2. 좌측 하단 **Git(Sync)** 메뉴에서 버전 변경 사항을 커밋하고 푸시합니다.
 
-### 3. `.spectral.yaml` 파일 생성 및 업로드
+![Spec 버전 수정](/img/module-06/module-06-2.png)]
 
-로컬 환경에서 별도의 `.spectral.yaml` 파일을 생성한 뒤 Insomnia Spec 에디터로 불러옵니다.
+### 3. `.spectral.yaml` 파일 확인 및 업로드
 
-1. 로컬 텍스트/코드 편집기(또는 터미널)에서 `.spectral.yaml` 파일을 생성하고 아래 내용을 저장합니다.
+워크숍 저장소에 미리 제공된 `labs/accounts-service/api/.spectral.yaml` 파일을 확인한 뒤 Insomnia Spec 에디터로 불러옵니다.
+
+1. `labs/accounts-service/api/.spectral.yaml` 파일을 열어 아래 커스텀 규칙(`no-delete-accounts`)이 정의되어 있는지 확인합니다.
 
 ```yaml
 extends: spectral:oas
@@ -88,7 +92,8 @@ rules:
 ```
 
 2. Insomnia에서 `accounts-service` **Spec** 탭을 엽니다.
-3. Spec 에디터 좌측 하단의 **Default OAS Ruleset** 옆 **Upload** 아이콘을 클릭하고 방금 생성한 `.spectral.yaml` 파일을 선택합니다.
+3. Spec 에디터 좌측 하단의 **Default OAS Ruleset** 옆 **Upload** 아이콘을 클릭하고 `labs/accounts-service/api/.spectral.yaml` 파일을 선택합니다.
+   - macOS 파일 선택 창에서 숨김 파일(`.spectral.yaml`)이 보이지 않으면 `Cmd + Shift + .`을 눌러 표시합니다.
 4. 업로드된 파일은 Git 저장소 루트 폴더에 저장되며, 이후 다른 명세 파일의 린팅에도 재사용할 수 있습니다.
 
 ### 4. 규칙 적용 확인 및 `.spectral.yaml` 조회
@@ -120,6 +125,6 @@ rules:
 ## 확인
 
 - `feature/custom-spectral-rules` 브랜치에서 작업하고 `info.version`을 `2.0.0`으로 업데이트함
-- 로컬에서 생성한 `.spectral.yaml`을 Spec 에디터에 업로드하여 **Custom Ruleset**이 적용됨
+- `labs/accounts-service/api/.spectral.yaml`을 확인하고 Spec 에디터에 업로드하여 **Custom Ruleset**이 적용됨
 - `no-delete-accounts` 린트 에러를 확인하고 `Delete an account` 요청 및 `delete` operation을 제거해 에러를 해소함
 - `feat!:` 커밋 메시지로 푸시한 뒤 `main` 브랜치로 PR을 병합함
