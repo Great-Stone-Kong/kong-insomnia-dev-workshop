@@ -267,7 +267,7 @@ Tests:         2 passed, 2 total
 inso run collection -w accounts-service.yaml $INSO_WORK_ID --env "OpenAPI env localhost:8081"
 ```
 
-6개 요청이 모두 테스트를 통과해야 합니다.
+6개 요청이 모두 테스트를 통과해야 합니다. (Module 06에서 `Delete an account`는 제거한 상태입니다.)
 
 - Create a new account, List all accounts, Health Check
 - Credit an Account, Debit an Account, Retrieve a single account
@@ -276,6 +276,8 @@ inso run collection -w accounts-service.yaml $INSO_WORK_ID --env "OpenAPI env lo
 Test Requests: 6 passed, 6 total
 Tests:         12 passed, 12 total
 ```
+
+> 요청은 6개인데 테스트가 10개면 `Retrieve a single account`에 After-response 스크립트가 없는 경우가 많습니다. Module 05 3-6 스크립트를 넣은 뒤 다시 실행합니다.
 
 테스트가 하나라도 실패하면 종료 코드가 `1`이 되며, 이것이 CI에서 단계를 실패시키는 기준입니다.
 
