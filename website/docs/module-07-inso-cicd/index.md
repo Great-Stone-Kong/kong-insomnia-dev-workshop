@@ -441,4 +441,4 @@ inso export spec -w accounts-service.yaml $INSO_SPEC_ID -o "$env:TEMP\accounts-s
 - `inso lint spec`이 `--ruleset ../../../.spectral.yaml`과 함께 `No linting errors or warnings.`를 출력함
 - `inso run collection`으로 6개 요청, 12개 테스트가 모두 통과함
 - GitHub 웹 편집기에서 `.github/workflows/api-validation.yml`을 만들고, PR의 **API Validation** 체크가 통과(✅)함
-- (선택) `DELETE`를 다시 추가한 PR에서 `no-delete-accounts` 오류로 체크가 실패(❌)함
+- (선택) `inso export spec`으로 순수 OpenAPI 명세를 내보냄
