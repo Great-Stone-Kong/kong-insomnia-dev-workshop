@@ -71,7 +71,7 @@ info:
 
 2. 좌측 하단 **Git(Sync)** 메뉴에서 버전 변경 사항을 커밋하고 푸시합니다.
 
-![Spec 버전 수정](/img/module-06/module-06-2.png)]
+![Spec 버전 수정](/img/module-06/module-06-2.png)
 
 ### 3. `.spectral.yaml` 파일 확인 및 업로드
 
@@ -96,9 +96,9 @@ rules:
    - macOS 파일 선택 창에서 숨김 파일(`.spectral.yaml`)이 보이지 않으면 `Cmd + Shift + .`을 눌러 표시합니다.
 4. 업로드된 파일은 Git 저장소 루트 폴더에 저장되며, 이후 다른 명세 파일의 린팅에도 재사용할 수 있습니다.
 
-![OAS Ruleset Upload](/img/module-06/module-06-3-1.png)]
+![OAS Ruleset Upload](/img/module-06/module-06-3-1.png)
 
-![Custom lint result](/img/module-06/module-06-3-2.png)]
+![Custom lint result](/img/module-06/module-06-3-2.png)
 
 ### 4. 규칙 적용 확인 및 `.spectral.yaml` 조회
 
@@ -109,7 +109,7 @@ rules:
 2. 에러 메시지의 줄 번호(`Ln ...`)를 클릭하면 Spec 에디터에서 위반된 `delete:` 블록이 하이라이트됩니다.
 3. 하단의 **Custom Ruleset** 링크에 마우스를 올리면 `.spectral.yaml`의 로컬 전체 경로를 확인할 수 있고, 링크를 클릭하면 파일 내용을 다이얼로그로 바로 열람할 수 있습니다.
 
-![Checking the custom lint](/img/module-06/module-06-4.png)]
+![Checking the custom lint](/img/module-06/module-06-4.png)
 
 ### 5. 린트 이슈 해결 (Compliance Fix)
 
@@ -119,37 +119,34 @@ rules:
 2. **Spec** 탭에서 `/accounts/{account_id}` 아래의 `delete` operation을 제거합니다.
 3. 하단 린트 패널에서 에러가 사라지고 **No lint problems** 상태가 되는지 확인합니다.
 
-![Solve the lint error](/img/module-06/module-06-5.png)]
+![Solve the lint error](/img/module-06/module-06-5.png)
 
 ### 6. 컨텍스트를 담은 커밋 및 `main` 브랜치 병합
 
 #### 6-1. 변경 사항 커밋 및 푸시 (Insomnia UI)
 
 1. Insomnia 좌측 하단 **Git(Sync)** 메뉴를 클릭하고 **Commit**을 선택합니다.
-2. 변경 목록에 `.spectral.yaml`, 수정된 OpenAPI Spec, 삭제된 `Delete an account` 요청이 표시되는지 확인하고 모두 스테이징(Stage)합니다.
+2. 변경 목록에 `.spectral.yaml`, 수정된 OpenAPI Spec, 삭제된 `Delete an account` 요청이 표시되는지 확인하고 모두 스테이징(Stage)합니다. (Unstaged changes의 `+` 버튼 클릭하여 Staged changes로 변경 옮김)
 3. **Commit Message**에 아래 메시지를 입력합니다.
    - `feat!: remove DELETE /accounts/{account_id} to meet API compliance`
    - 메시지 타입 뒤의 `!`는 **Breaking Change**를 의미합니다(Conventional Commits).
 4. **Commit and push** 버튼을 클릭하여 `feature/custom-spectral-rules` 원격 브랜치에 반영합니다.
 
-#### 6-2. `main` 브랜치로 병합 (Insomnia UI 또는 GitHub PR)
+![move to commit](/img/module-06/module-06-6-1.png)
 
-**방법 A: GitHub Pull Request로 병합 (권장)**
+![commit and push](/img/module-06/module-06-6-2.png)
 
-1. GitHub 저장소로 이동하여 **Pull requests** → **New pull request**를 클릭합니다.
-2. Base 브랜치를 `main`, Compare 브랜치를 `feature/custom-spectral-rules`로 선택합니다.
-3. PR 설명에 적용한 API 표준(`no-delete-accounts`)과 버전이 `2.0.0`으로 올라간 이유를 기록한 뒤 PR을 생성하고 **Merge pull request**로 병합합니다.
-4. Insomnia로 돌아와 좌측 하단 **Git(Sync)** 메뉴 → **Branches**에서 `main` 브랜치를 **Checkout**합니다.
-   - `main` 체크아웃 직후 **Commit** 창에 미커밋 변경이 남아 있다면 파일 옆 뒤로가기 아이콘(**Discard**)으로 정리합니다.
-5. **Git(Sync)** 메뉴 → **Pull**을 클릭하여 병합된 최신 `main` 브랜치를 로컬에 반영합니다.
-
-**방법 B: Insomnia UI에서 직접 병합**
+#### 6-2. `main` 브랜치로 병합
 
 1. Insomnia 좌측 하단 **Git(Sync)** 메뉴 → **Branches**를 엽니다.
 2. `main` 브랜치의 **Checkout**을 클릭하여 전환합니다.
    - `main`에 미커밋 변경이 남아 있다면 **Commit** 창에서 파일 옆 뒤로가기 아이콘(**Discard**)을 수행합니다.
 3. 다시 **Branches**에서 `feature/custom-spectral-rules`의 **Merge** 버튼을 클릭합니다.
 4. 병합이 완료되면 **Git(Sync)** 메뉴 → **Push**를 클릭하여 원격 `main` 브랜치에 반영합니다.
+
+![merge](/img/module-06/module-06-6-3.png)
+
+![push](/img/module-06/module-06-6-4.png)
 
 ## 확인
 
