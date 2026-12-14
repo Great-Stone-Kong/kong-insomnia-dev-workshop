@@ -291,7 +291,7 @@ GitHub의 본인 실습 저장소(`main` 브랜치)를 열어 `labs/accounts-ser
 
 #### 5-2. 새 파일 만들기
 
-1. 저장소 화면에서 **Add file** → **Create new file**을 클릭합니다.
+1. Github 저장소 화면에서 **Add file** → **Create new file**을 클릭합니다.
 2. 파일 이름 칸에 `.github/workflows/api-validation.yml`을 입력합니다. `/`를 입력하면 폴더가 자동으로 만들어집니다.
 3. 편집기에 아래 내용을 그대로 붙여 넣습니다.
 
@@ -335,7 +335,16 @@ jobs:
       - name: Start accounts-service
         run: |
           docker compose -f labs/accounts-service/docker-compose.yaml up -d
-          curl -fsS --retry 15 --retry-delay 2 --retry-connrefused http://localhost:8081/health
+          # 컨테이너가 Listen만 되고 앱이 뜨기 전이면 curl 56(Connection reset)이 납니다.
+          # --retry-connrefused는 그 경우를 재시도하지 않으므로 루프로 대기합니다.
+          for i in $(seq 1 30); do
+            if curl -fsS http://localhost:8081/health; then
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "accounts-service did not become ready in time" >&2
+          exit 1
 
       - name: Run collection and tests
         run: |
@@ -353,12 +362,22 @@ jobs:
 | Start accounts-service | 러너에는 서비스가 없으므로 `docker compose`로 기동하고 `/health`가 응답할 때까지 기다립니다. 이 단계가 없으면 `Couldn't connect to server`로 테스트가 실패합니다. |
 | Run collection and tests | 4-2단계와 같은 컬렉션 실행입니다. 테스트가 실패하면 종료 코드 `1`로 실패합니다. |
 
+![github create new file](/img/module-07/module-07-2-1.png)
+
+![github workflows file](/img/module-07/module-07-2-2.png)
+
+
+
 #### 5-3. 커밋하고 Pull Request 만들기
 
 1. 페이지 우측 상단의 **Commit changes...** 를 클릭합니다.
 2. Commit message에 `ci: add API validation workflow`를 입력합니다.
 3. **Create a new branch for this commit and start a pull request**를 선택하고 브랜치 이름을 `feature/inso-ci`로 입력합니다.
 4. **Propose changes**를 클릭한 뒤, 이어지는 **Open a pull request** 화면에서 **Create pull request**를 클릭합니다.
+
+![Commit changes](/img/module-07/module-07-3-1.png)
+
+![Create pull request](/img/module-07/module-07-3-2.png)
 
 ### 6. Pull Request에서 실행 결과 확인
 
@@ -437,6 +456,7 @@ inso export spec -w accounts-service.yaml $INSO_SPEC_ID -o "$env:TEMP\accounts-s
 | `No environment identified; cannot run requests ...` | `--env` 이름이 Insomnia와 대소문자까지 다릅니다. |
 | Credit/Debit/Retrieve가 `404`로 실패 | `Create a new account`가 더 아래에 있습니다. 4단계의 요청 순서를 확인합니다. |
 | `Couldn't connect to server` | `accounts-service`가 꺼져 있습니다. `docker compose up -d`로 기동합니다. (CI에서는 `Start accounts-service` 단계 확인) |
+| CI `Start accounts-service`에서 `curl: (56) Recv failure: Connection reset by peer` | 컨테이너는 떴지만 앱이 준비되기 전에 health를 친 경우입니다. 워크플로의 health 대기를 `--retry-connrefused` 한 줄이 아니라 **재시도 루프**로 바꿉니다. |
 | 린트는 통과하는데 `DELETE`가 남아 있음 | `--ruleset`을 빠뜨렸습니다. |
 | `ENOENT: no such file or directory, open '.../.spectral.yaml'` | `--ruleset` 경로가 틀렸습니다. 경로는 명세 파일이 있는 폴더 기준이므로 `labs/accounts-service/api`에서는 `../../../.spectral.yaml`입니다. 루트에 `.spectral.yaml`이 있는지(Module 06 병합·Pull 여부)도 확인합니다. |
 
