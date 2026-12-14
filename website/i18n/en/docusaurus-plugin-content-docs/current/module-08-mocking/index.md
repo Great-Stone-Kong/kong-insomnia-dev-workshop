@@ -6,203 +6,322 @@ Academy code: `KDLL-238`
 
 ## Purpose
 
-transactions-service looks up and updates balances on the Accounts service before it records a transaction. You can still develop and verify the transactions API when the real Accounts stack is unavailable, as long as the contract (paths, status codes, JSON) matches. This module fronts the Accounts dependency with the self-hosted Mockbin in Compose, then calls the transactions collection from Insomnia.
+So you can develop and verify `transactions-service` without a live Accounts service, create a **self-hosted Mock server** in Insomnia and fill Mock routes from **real** `accounts-service` responses. Connect that Mock to Docker Compose (Mockbin) so `transactions-service` calls the Mock instead of Accounts, and version the whole configuration in Git.
 
 ## Prerequisites
 
-- Concepts from modules 01–07
-- Docker Desktop (or an equivalent Compose runtime)
+- Module 07 complete (`main` is up to date and pushed)
 - Insomnia **13.5.0**
-- Lab path: `labs/transactions-service`
+- Docker (Docker Desktop or an equivalent Compose runtime)
+- The `accounts-service` collection from Modules 04–05 (environment `OpenAPI env localhost:8081`, After-response script that stores `accountId`)
+
+## Mocking overview
+
+API mocking lets teams:
+
+- Develop **in parallel** before the backend is ready
+- **Prototype** integrations whether or not the backend is up
+- Validate request and response shapes **early and often**
+
+Insomnia supports two mocking modes:
+
+| Mode | Description |
+| --- | --- |
+| **Cloud Mock** | Available to every signed-in user |
+| **Self-hosted Mock** | Recommended for compliance, security, or offline needs. Used in this module |
+
+What you do in this module:
+
+1. Create a self-hosted Mock of `accounts-service`
+2. Fill Mock routes from real requests
+3. Connect the Mock to `transactions-service` with Docker Compose
+4. Version the Mock configuration in Git
+
+Services used: `accounts-service` (Mock source), `transactions-service` (Mock consumer)
 
 ## Lab
 
+Both services already live under `labs/` in your repository, so you **do not need to create or clone another repository**. One Insomnia Git Sync project covers both collections.
+
 | Item | Value |
 | --- | --- |
-| Compose | `labs/transactions-service/docker-compose.yaml` |
-| transactions API | `http://localhost:8082` |
-| Mockbin (Accounts front) | `http://localhost:8080` |
-| Redis | Mockbin backend |
-| Insomnia export | `labs/transactions-service/api/transactions-service.yaml` |
+| accounts-service (Mock source) | `labs/accounts-service` → `http://localhost:8081` |
+| transactions-service (Mock consumer) | `labs/transactions-service` → `http://localhost:8082` |
+| Mock server file location | `labs/transactions-service/mocks/` |
+| Insomnia collection | `labs/transactions-service/api/transactions-service.yaml` |
 
-The transactions container points at Mockbin instead of a real Accounts service:
+`labs/transactions-service/docker-compose.yaml` includes these containers:
+
+| Service | Role |
+| --- | --- |
+| `transactions-api` | Depends on `account-service-mock` for credit/debit and related calls |
+| `account-service-mock` | Kong **Mockbin** image that emulates API responses (`http://localhost:8080`) |
+| `redis` | Required for Mockbin to store route and response definitions |
+| `vault` | HashiCorp Vault. Used in Module 09 (secrets) |
+
+`transactions-api` calls Accounts at:
 
 ```text
 ACCOUNTS_SERVICE_URL=http://account-service-mock:8080/bin/${MOCK_PATH_ID}
 ```
 
-The client appends `/accounts/{id}`, `/accounts/{id}/credit`, `/accounts/{id}/debit`, and `/health` to that base URL. Put the Mockbin **bin id** in `MOCK_PATH_ID`, then register per-path mock responses under that id.
+> **Important:** Set `MOCK_PATH_ID` to the value Insomnia creates later in this module (step 5 onward). **Do not start the `transactions-service` containers before that.**
 
 ## Steps
 
-### 1. Start Mockbin and Redis
+### 1. Create a feature branch
 
-Bring up the mock first. You can start mockbin and redis before `MOCK_PATH_ID` exists.
+1. Open bottom-left **Git(Sync)** → **Branches**.
+2. Confirm `main` is current. If not, **Git(Sync)** → **Pull** first.
+3. Enter `feature/add-mock-server` as the new branch name and click **Create**. Insomnia switches to the new branch.
+
+![Workflow result](/img/module-08/module-08-1.png)
+
+### 2. Confirm accounts-service is running
+
+Mock routes are filled from **real responses**, so `accounts-service` must be up.
+
+Open [http://localhost:8081/health](http://localhost:8081/health) in a browser. `"Accounts API is running"` means it is healthy. If there is no response, run the following from your cloned repository folder (Terminal on macOS/Linux, PowerShell on Windows):
+
+```bash
+cd labs/accounts-service
+docker compose up -d
+```
+
+```powershell
+cd labs\accounts-service
+docker compose up -d
+```
+
+Also send the **Health check endpoint** request in the Insomnia `accounts-service` collection and confirm `200 OK` with `"Accounts API is running"`.
+
+![accounts-service health check](/img/module-08/module-08-2.png)
+
+### 3. Confirm the transactions-service collection
+
+In the Insomnia project created with Git Sync in Module 02, confirm `transactions-service` (Spec + Collection) appears in the list. Insomnia recognizes `labs/transactions-service/api/transactions-service.yaml` automatically.
+
+> If it is missing, **Import** → **From File** and select `labs/transactions-service/api/transactions-service.yaml`.
+
+Open the `transactions-service` collection and only confirm that environment `OpenAPI env localhost:8082` exists. (You change values in step 8.)
+
+![transactions-service check](/img/module-08/module-08-3-1.png)
+
+![env check](/img/module-08/module-08-3-2.png)
+
+![env detail](/img/module-08/module-08-3-3.png)
+
+
+
+### 4. Create the Mock server
+
+Stay in the same project that holds the `accounts-service` collection.
+
+1. On the project screen, click **Create** → **Mock Server**.
+2. Enter:
+
+   | Field | Value |
+   | --- | --- |
+   | Name | `accounts-service-mock` |
+   | File name | `accounts-service-mock` |
+   | Folder | `labs/transactions-service/mocks` |
+   | Creation mode | **Start from Scratch** |
+   | Hosting | **Self Hosted Mock** |
+   | Self-hosted mock URL | `http://localhost:8080` |
+
+3. Click **Create**.
+
+![Create → Mock Server](/img/module-08/module-08-4-1.png)
+
+![Mock Server settings](/img/module-08/module-08-4-2.png)
+
+4. In **Git(Sync)** → **Commit**, Stage `accounts-service-mock.yaml` and **Commit and push** with:
+
+   ```text
+   feat: add mock server configuration
+   ```
+
+![Commit menu](/img/module-08/module-08-4-3.png)
+
+![Commit and Push](/img/module-08/module-08-4-4.png)
+
+
+
+### 5. Fill Mock routes (real request → Mock)
+
+Send **every** request in the `accounts-service` collection once against the real server, then create a Mock route from each response. Repeat the same sequence for each request.
+
+1. On the `accounts-service` **Collection** tab, select the `Health check endpoint` request.
+2. In the right response panel, open the **Mock** tab.
+3. Without an `Enterprise Plan`, Self-hosted Mock is unavailable, so activate a `Trial` if needed.
+4. Under **Choose Mock Server** pick `accounts-service-mock`, under **Choose Mock Route** pick `-- Create New --`, then click **Create**.
+5. In **Create Mock Route**, confirm **Path** and **HTTP Method** match the request, then click **Create Mock Route**.
+
+![Mock tab](/img/module-08/module-08-5-1.png)
+
+![Enable Enterprise / Trial](/img/module-08/module-08-5-2.png)
+
+![Create a new Mock Route from the Mock tab](/img/module-08/module-08-5-3.png)
+
+![Confirm Path and HTTP Method](/img/module-08/module-08-5-4.png)
+
+> **Always confirm HTTP Method matches the request** (for example HEAD stays HEAD).
+
+After `Health` exists, create the remaining routes in this order. **When the same path has multiple methods, create GET last** (avoids method conflicts in Mockbin).
+
+| Order | Method | Path |
+| --- | --- | --- |
+| 1 | `POST` | `/accounts` (Create a new account) |
+| 2 | `GET` | `/accounts` (List all accounts) |
+| 3 | `POST` | `/accounts/{accountId}/credit` (Credit an account) |
+| 4 | `POST` | `/accounts/{accountId}/debit` (Debit an account) |
+| 5 | `GET` | `/accounts/{accountId}` (Retrieve a single account) |
+| 6 | `GET` | `/health` (already created - Health check endpoint) |
+
+> If the collection has a `HEAD /health` request, create that the same way and **before** `GET /health`.
+
+Paths with `{accountId}` use the **real account UUID from the request you just sent**. You reuse that UUID in step 8, so send **Create a new account** first so `accountId` is stored in the environment, then credit / debit / retrieve. (The Module 04 After-response script stores `accountId`.)
+
+When finished, opening the Mock server shows the route list on the left.
+
+![Mock route list](/img/module-08/module-08-5-5.png)
+
+### 6. Copy the Mock ID
+
+Copy the Mock ID (`MOCK_PATH_ID`) that becomes part of the URL `transactions-service` uses to find the Mock.
+
+1. Open the `accounts-service-mock` Mock server and select any route (for example `/health`).
+2. Click **Show URL** at the top.
+3. Copy the value after `/bin/` that **starts with `mock_`**:
+
+```text
+http://localhost:8080/bin/mock_99d7057a2c684e259d5ce091c98f13fd/health
+                         └────────── this part (include mock_) ─────────┘
+```
+
+![Show URL Mock ID](/img/module-08/module-08-6-1.png)
+
+![Confirm Mock ID](/img/module-08/module-08-6-2.png)
+
+> Include the `mock_` prefix. The value differs per person.
+
+### 7. Start the stack with the Mock ID
+
+From `labs/transactions-service` in your cloned repository, set `MOCK_PATH_ID` to the copied value and start Compose. Replace `<value-of-mock-hash>` with the step 6 value.
+
+**macOS / Linux**
 
 ```bash
 cd labs/transactions-service
-docker compose up -d redis account-service-mock
+MOCK_PATH_ID=<value-of-mock-hash> docker compose up -d
 ```
 
-You are ready when `http://localhost:8080` responds.
+**Windows (PowerShell)**
 
-![Compose mockbin and redis running](/img/module-08/module-08-1.png)
-
-### 2. Create a mock bin and set `MOCK_PATH_ID`
-
-Pick a fixed account UUID for the workshop. This example matches the lab README:
-
-```text
-123e4567-e89b-12d3-a456-426614174000
-```
-
-Create a bin on Mockbin. The UUID in the response body (or `Location` header) is the **bin id**.
-
-```bash
-curl -sS -X POST http://localhost:8080/bin/create \
-  -H 'Content-Type: application/json' \
-  -d '{
-    "status": 200,
-    "statusText": "OK",
-    "httpVersion": "HTTP/1.1",
-    "headers": [{"name":"Content-Type","value":"application/json"}],
-    "cookies": [],
-    "content": {
-      "mimeType": "application/json",
-      "text": "{\"account_id\":\"123e4567-e89b-12d3-a456-426614174000\",\"type\":\"checking\",\"balance\":1000.00}"
-    },
-    "redirectURL": "",
-    "headersSize": -1,
-    "bodySize": -1
-  }'
-```
-
-Copy the UUID into `.env`. Use `.env.example` as the template.
-
-```bash
-cp .env.example .env
-# MOCK_PATH_ID=<uuid from create>
-```
-
-Do not commit `.env` (it is listed in the lab `.gitignore`).
-
-### 3. Register Accounts path mocks
-
-Mockbin pathing uses `PUT /bin/upsert/:id/...` so each path after the id can return a different HAR response. Export `MOCK_PATH_ID`, then run:
-
-```bash
-export MOCK_PATH_ID='<your-bin-uuid>'
-ACCOUNT_ID='123e4567-e89b-12d3-a456-426614174000'
-
-# GET /accounts/{id}
-curl -sS -X PUT "http://localhost:8080/bin/upsert/${MOCK_PATH_ID}/accounts/${ACCOUNT_ID}" \
-  -H 'Content-Type: application/json' \
-  -d '{"status":200,"statusText":"OK","httpVersion":"HTTP/1.1","headers":[{"name":"Content-Type","value":"application/json"}],"cookies":[],"content":{"mimeType":"application/json","text":"{\"account_id\":\"'"${ACCOUNT_ID}"'\",\"type\":\"checking\",\"balance\":1000.00}"},"redirectURL":"","headersSize":-1,"bodySize":-1}'
-
-# POST /accounts/{id}/credit
-curl -sS -X PUT "http://localhost:8080/bin/upsert/${MOCK_PATH_ID}/accounts/${ACCOUNT_ID}/credit" \
-  -H 'Content-Type: application/json' \
-  -d '{"status":200,"statusText":"OK","httpVersion":"HTTP/1.1","headers":[{"name":"Content-Type","value":"application/json"}],"cookies":[],"content":{"mimeType":"application/json","text":"{\"account_id\":\"'"${ACCOUNT_ID}"'\",\"type\":\"checking\",\"balance\":1050.00}"},"redirectURL":"","headersSize":-1,"bodySize":-1}'
-
-# POST /accounts/{id}/debit
-curl -sS -X PUT "http://localhost:8080/bin/upsert/${MOCK_PATH_ID}/accounts/${ACCOUNT_ID}/debit" \
-  -H 'Content-Type: application/json' \
-  -d '{"status":200,"statusText":"OK","httpVersion":"HTTP/1.1","headers":[{"name":"Content-Type","value":"application/json"}],"cookies":[],"content":{"mimeType":"application/json","text":"{\"account_id\":\"'"${ACCOUNT_ID}"'\",\"type\":\"checking\",\"balance\":950.00}"},"redirectURL":"","headersSize":-1,"bodySize":-1}'
-
-# GET /health (transactions health dependency)
-curl -sS -X PUT "http://localhost:8080/bin/upsert/${MOCK_PATH_ID}/health" \
-  -H 'Content-Type: application/json' \
-  -d '{"status":200,"statusText":"OK","httpVersion":"HTTP/1.1","headers":[{"name":"Content-Type","value":"application/json"}],"cookies":[],"content":{"mimeType":"application/json","text":"{\"status\":\"UP\"}"},"redirectURL":"","headersSize":-1,"bodySize":-1}'
-```
-
-![Mockbin per-path upsert configuration](/img/module-08/module-08-2.png)
-
-You can perform the same setup in the Insomnia UI by pointing a mock server at `http://localhost:8080` and creating routes, including from the response **Mock** tab to a self-hosted mock. Turn off **Enable proxy** under Preferences → Proxy so local Mockbin traffic is not intercepted.
-
-### 4. Start the transactions stack
-
-With `MOCK_PATH_ID` set in `.env`, bring the full Compose stack up:
-
-```bash
+```powershell
+cd labs\transactions-service
+$env:MOCK_PATH_ID = "<value-of-mock-hash>"
 docker compose up -d
+```
+
+> If you reopen PowerShell later, set `$env:MOCK_PATH_ID` again. To persist the value in a file, copy `.env.example` to `.env` and paste after `MOCK_PATH_ID=`. (`.env` is in `.gitignore` and will not be committed.)
+
+Mockbin + Redis, the `transactions-api` container, and HashiCorp Vault start together.
+
+```bash
 docker compose ps
 ```
 
-Expected services: `transactions` (8082), `account-service-mock` (8080), `redis`, and `vault` (8200 - used in Module 09).
+![Compose running](/img/module-08/module-08-7.png)
 
-![Full Compose service list](/img/module-08/module-08-3.png)
+### 8. Activate Mock routes and set the environment
 
-Health check:
+#### 8-1. Activate Mock routes (Test)
 
-```bash
-curl -sS http://localhost:8082/health
-```
+Routes on the Mock server only respond from Mockbin after you click **Test**.
 
-If `account_service` is UP, the Mockbin link is working.
+1. In `accounts-service-mock`, select each route and click **Test** (all 6).
+2. Confirm each route returns `200 OK` with the Mock response body.
 
-### 5. Import the transactions collection
+![Activate Mock routes with Test](/img/module-08/module-08-8-1.png)
 
-1. In Insomnia, choose **Import** → **From File**
-2. Select `labs/transactions-service/api/transactions-service.yaml` (Insomnia v5 export)
-3. Activate the **OpenAPI env localhost:8082** environment (`scheme=http`, `host=localhost:8082`)
-4. Add `accountId` to the environment and set it to the UUID you mocked:
+> The `account_id` in **Mock Body** is the `accountId` you use in 8-2 (example: `d08c6647-68bb-424a-a269-23bcaff1fd98`). You can also read it from the Show URL path (`/accounts/<UUID>/credit`).
+
+#### 8-2. Add `accountId` to the transactions-service environment
+
+1. Open the `transactions-service` **Collection** tab.
+2. Edit **OpenAPI env localhost:8082** and add `accountId`. The value must match the UUID in the Mock route path **exactly**.
 
 ```json
 {
-  "accountId": "123e4567-e89b-12d3-a456-426614174000"
+  "scheme": "http",
+  "host": "localhost:8082",
+  "accountId": "<UUID from the Mock route path>"
 }
 ```
 
-Request groups:
+3. Select environment **OpenAPI env localhost:8082**.
 
-| Request | Method | Path |
-| --- | --- | --- |
-| Check service health | GET | `/health` |
-| Create new transaction credit | POST | `/accounts/{{ _.accountId }}/transactions` |
-| Create new transaction debit | POST | `/accounts/{{ _.accountId }}/transactions` |
-| Retrieve account transactions | GET | `/accounts/{{ _.accountId }}/transactions` |
+![Confirm AccountId](/img/module-08/module-08-8-2.png)
 
-### 6. Call transactions against the mocked Accounts service
+![Edit Env](/img/module-08/module-08-8-3.png)
 
-1. Send **Create new transaction credit** → expect `201` and a transaction body
-2. Send **Create new transaction debit** → expect `201`
-3. Send **Retrieve account transactions** → expect the recorded list
+![Add AccountId to Env](/img/module-08/module-08-8-4.png)
 
-transactions treats Mockbin credit/debit responses as successful balance updates, so you can verify the 8082 contract without a real Accounts service.
+#### 8-3. Send the requests
 
-![Successful transactions credit response](/img/module-08/module-08-4.png)
+Run the `transactions-service` collection requests in order. All of them talk to the Mock `accounts-service`.
 
-### 7. Alternative - response Mock tab (cloud / self-hosted)
+| Request | Expected result |
+| --- | --- |
+| Check service health | `200 OK` (Accounts dependency healthy) |
+| Create new transaction credit | `201 Created` |
+| Create new transaction debit | `201 Created` |
+| Retrieve account transactions | `200 OK`, list of the transactions just recorded |
 
-Compose Mockbin replaces a **service-to-service** dependency. The Insomnia **Mock** tab is better when you need a quick stand-in for an endpoint that a **client** calls.
+![Run transactions-service requests](/img/module-08/module-08-8-5.png)
 
-| Approach | Role | Place in this lab |
-| --- | --- | --- |
-| Compose `ghcr.io/kong/insomnia-mockbin` + `MOCK_PATH_ID` | URL that the transactions container calls for Accounts | Default path in this module |
-| Response pane **Mock** tab | Builds a mock route from the last response status, headers, and body (cloud or self-hosted URL) | Client-only checks, or seeding Mockbin routes from the UI |
+### 9. Commit and merge into `main`
 
-Optional contrast flow:
+1. In **Git(Sync)** → **Commit**, Stage changed files (`transactions-service.yaml` and others) and **Commit and push** with:
 
-1. Send a request that already has a good response (real Accounts on `localhost:8081`, or a successful transactions call).
-2. Open the **Mock** tab in the right panel → select or create a mock server and route.
-3. For self-hosted, set the base URL to `http://localhost:8080`.
-4. Point a collection request at the new mock URL and confirm the same payload returns.
+   ```text
+   chore: update environment to work with mocked accounts service
+   ```
 
-![Insomnia Mock tab with self-hosted URL](/img/module-08/module-08-5.png)
+2. Open **Git(Sync)** → **Commit** again and confirm **no files remain**. If anything is left, commit and Push as in step 1. (In this module, commit every change before moving to `main`.)
+3. **Git(Sync)** → **Branches**, then **Checkout** `main`.
+4. After switching to `main`, Insomnia may resurface the files you just wrote as changes. Open **Git(Sync)** → **Commit** and **Discard** every file (back-arrow icon beside each file). The list must be empty before you can merge.
+5. Back in **Branches**, click **Merge** on `feature/add-mock-server`.
+6. **Git(Sync)** → **Push** to update remote `main`.
+
+> **If you see "You have uncommitted changes in your working tree":** before merging, close and reopen **Commit** and confirm the list is empty; if not, Discard again. If the error persists and **Branches** shows `main` already at the same commit as `feature/add-mock-server` (`chore: update environment to work with mocked accounts service`), the merge is done—go straight to Push.
+>
+> **Never do this:** do not commit while Commit shows files such as `accounts-service-mock.yaml` as **Deleted**. Committing the deletion removes Mock config from `main`. Discard those entries instead.
+
+> Module 09 uses Vault from the same Compose stack, so **leave the stack running**.
+
+## Troubleshooting
+
+| Symptom | Cause and fix |
+| --- | --- |
+| **Test** fails on a Mock route | Confirm Mockbin (`http://localhost:8080`) is up. Check `account-service-mock` with `docker compose ps`. |
+| transactions requests return `404` or `500` | `accountId` does not match the Mock route path UUID. Fix the value in 8-2. |
+| health shows Accounts dependency DOWN | You did not **Test** `/health` in 8-1, or `MOCK_PATH_ID` is wrong (include the `mock_` prefix). Fix the value and rerun `docker compose up -d`. |
+| `MOCK_PATH_ID` variable warning | You ran `docker compose up` without setting the value as in step 7. Set it and start again. |
+| Mock server file missing from the repo | Confirm step 4 Folder was `labs/transactions-service/mocks`. |
 
 ## Verification
 
-- `docker compose ps` shows mockbin and transactions healthy/running
-- `GET http://localhost:8082/health` reports the Accounts dependency UP
-- credit / debit / list succeed against the mocked account UUID
-- You can explain Compose Mockbin versus the Mock tab path
+- `accounts-service-mock` Mock server is stored under `labs/transactions-service/mocks/` and committed to Git
+- Six Mock routes (`/accounts` POST·GET, credit, debit, `/accounts/{id}` GET, `/health`) are filled from real responses
+- `docker compose ps` shows `transactions`, `account-service-mock`, `redis`, and `vault` running
+- Without `accounts-service`, transactions credit / debit / list succeed (`accountId` matches the Mock)
+- `feature/add-mock-server` is merged into `main` and pushed
 
-## Screenshot slots
+## Wrap-up
 
-| File | Content |
-| --- | --- |
-| `/img/module-08/module-08-1.png` | mockbin and redis Compose up |
-| `/img/module-08/module-08-2.png` | Mockbin upsert / mock route config |
-| `/img/module-08/module-08-3.png` | Full Compose services |
-| `/img/module-08/module-08-4.png` | Successful transactions call |
-| `/img/module-08/module-08-5.png` | Insomnia Mock tab (alternative) |
+- You built a **self-hosted Mock** with Insomnia and Mockbin.
+- You filled **Mock routes** from real requests.
+- You **versioned** Mock configuration in Git.
+- **Local development** works without the upstream `accounts-service`.

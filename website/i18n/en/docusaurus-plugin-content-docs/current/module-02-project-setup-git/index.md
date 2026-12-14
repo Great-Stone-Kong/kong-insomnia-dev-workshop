@@ -74,6 +74,9 @@ curl -sS http://localhost:8081/health
 curl -sS http://localhost:8081/accounts
 ```
 
+- `/health` returns the Accounts API startup message.
+- `/accounts` returns a JSON array. It may be `[]` at first.
+
 ![docker compose up in labs/accounts-service](/img/module-02/module-02-1.png)
 
 ### 3. Open Insomnia and sign in

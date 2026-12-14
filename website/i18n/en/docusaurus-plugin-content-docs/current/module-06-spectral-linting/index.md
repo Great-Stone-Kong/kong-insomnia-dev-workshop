@@ -6,154 +6,151 @@ Academy code: `KDLL-236`
 
 ## Purpose
 
-Express team API standards as a Spectral ruleset, apply it on an Insomnia 13.5 Spec tab, then confirm the same findings in the UI and with Inso CLI (`inso lint spec`).
+Use Spectral to express organizational API standards (for example, no `DELETE` endpoints) as a `.spectral.yaml` custom ruleset, apply it in Insomnia to detect and fix violations, then practice Semantic Versioning for a breaking change (`1.1.0` → `2.0.0`) and merging via Git.
 
 ## Prerequisites
 
+- Module 05 complete: `feature/add-test-scripts-and-delete-endpoint` has version `1.1.0` and the `DELETE` endpoint committed
 - Insomnia **13.5.0**
-- An Accounts OpenAPI document at Module 03 level (collection Spec tab or lab file)
-- Optional `.insomnia` directory if you completed Module 02 Git sync
-- Optional Inso CLI 13.5 - full install is Module 07; see [Inso CLI](https://developer.konghq.com/inso-cli/) if you want CLI lint now
+- Local clone of the workshop repository (uses `resources/module-06/.spectral.yaml`)
 
-## Lab
+## Spectral custom linting overview
 
-Path: `labs/accounts-service`
+- **Spectral** is a rules engine for OpenAPI, JSON Schema, and AsyncAPI specs. It automatically finds style, structure, and consistency issues.
+- Insomnia ships a built-in **Default OAS Ruleset** for OpenAPI.
+- A custom ruleset (`.spectral.yaml`) lets you control rules for your standards:
+  - **Add**: new rules (for example, every parameter must have a `description`)
+  - **Replace**: override defaults (for example, change the `operationId` naming pattern)
+  - **Remove**: disable a default rule (`severity: off`)
 
-```bash
-cd labs/accounts-service
-docker compose up -d
-```
+### Rule-edit reference examples (do not add these to the project)
 
-Files used in this module:
-
-| File | Role |
-|---|---|
-| `api/openapi.yaml` | Starter spec aligned with accounts routes (intentional lint gaps) |
-| `api/.spectral.yml` | Workshop custom Spectral ruleset |
-
-Base URL: `http://localhost:8081`
-
-## Spectral ruleset overview
-
-Spectral applies JSONPath-based rules to OpenAPI (and other) documents. Insomnia 13.x ships a **Default OAS Ruleset** on the collection Spec and lets you replace it with a team YAML ruleset.
-
-Only top-level `extends` and `rules` are supported. Custom JavaScript functions are not allowed; use Spectral core functions (`truthy`, `pattern`, `schema`, and similar).
-
-The lab `.spectral.yml` extends `spectral:oas` and adds a small educational set:
-
-- `operation-operationId` - require `operationId` on every operation (error)
-- `operation-4xx-response` - require at least one 4xx response (warn)
-- `path-no-verbs` - discourage get/create/update/delete/fetch verbs in paths (warn)
-- `info-contact` / `info-contact-email` - require ownership contact (warn)
+Disable a default rule:
 
 ```yaml
 extends: spectral:oas
 rules:
-  operation-operationId:
-    description: Every operation must declare operationId.
-    given: $.paths[*][get,post,put,patch,delete]
-    severity: error
-    then:
-      field: operationId
-      function: truthy
-  # ... see api/.spectral.yml for the full set
+  info-contact: off
 ```
+
+Add a custom rule (require parameter descriptions):
+
+```yaml
+rules:
+  parameter-description:
+    severity: error
+    given: "$.paths[*][*].parameters[*]"
+    then: {field: description, function: truthy}
+```
+
+> These two snippets are syntax references only. The hands-on steps use the `no-delete-accounts` rule in Step 3 below.
 
 ## Steps
 
-### 1. Prepare the Spec
+### 1. Create a feature branch (`feature/custom-spectral-rules`)
 
-Open a Spec in one of these ways:
+Branch from the Module 05 branch `feature/add-test-scripts-and-delete-endpoint` (which includes `1.1.0` + `DELETE`).
 
-1. The **API Collection** from Module 03 → **Spec** tab
-2. Or paste / import `api/openapi.yaml` into the Spec editor
+1. Open the Insomnia bottom-left **Git(Sync)** menu and choose **Branches**.
+2. Enter `feature/custom-spectral-rules` as the **New branch name**.
+3. Click **+ Create** to switch to the new branch.
 
-The starter leaves these gaps on purpose:
+![Create a new branch from feature/add-test-scripts-and-delete-endpoint](/img/module-06/module-06-1.png)
 
-- Missing `info.contact` → `info-contact` warning
-- Missing `operationId` on `POST /accounts/{account_id}/credit` → error
-- Missing 4xx on that credit operation → warn
-- Missing 4xx on `GET /accounts` → warn (example team standard for list errors)
+### 2. Bump the Spec version (`1.1.0` → `2.0.0`)
 
-![Module 06 Spec tab and Default OAS Ruleset](/img/module-06/module-06-1.png)
+This module removes the existing `DELETE` feature. Removing a feature is a **Breaking Change**, so bump the Major version.
 
-### 2. Add the custom ruleset
-
-1. On the Spec tab, click the **upload** icon next to **Default OAS Ruleset** at the bottom of the pane.
-2. Select `labs/accounts-service/api/.spectral.yml`.
-3. Insomnia stores the custom ruleset for the project and labels it **Custom Ruleset** (the on-disk name may be `.spectral.yaml`).
-4. Open **Custom Ruleset** and confirm it matches the lab file.
-
-If a Custom Ruleset already exists, upload again to replace it, or edit the local `.spectral.yaml` and refresh in the UI.
-
-![Module 06 ruleset upload](/img/module-06/module-06-2.png)
-
-### 3. Read UI lint results
-
-Saving the Spec re-runs lint. Confirm in the lint panel:
-
-- `operation-operationId` error (credit)
-- `info-contact` warn
-- `operation-4xx-response` warn (list, credit)
-
-Insomnia may show a matching `inso lint spec ...` command for the same check. Copy it for the next step.
-
-![Module 06 lint warnings and errors](/img/module-06/module-06-3.png)
-
-### 4. Run the same rules with Inso CLI
-
-From the lab directory, lint by file path. `--ruleset` overrides any default `.spectral.y(a)ml` beside the spec.
-
-```bash
-cd labs/accounts-service
-inso lint spec ./api/openapi.yaml --ruleset ./api/.spectral.yml --ci
-```
-
-With a Git-synced project (`.insomnia`), you can also use a collection / document identifier:
-
-```bash
-inso lint spec "Accounts API" --ci
-# or
-inso lint spec -w . --ci
-```
-
-Expect error/warning counts and locations for `info-contact`, `operation-operationId`, and `operation-4xx-response`.
-
-### 5. Fix the Spec and reach a clean custom lint
-
-Update the Spec (or `api/openapi.yaml`):
-
-1. Add contact under `info`:
+1. On the **Spec** tab, change `info.version` from `1.1.0` to `2.0.0`.
 
 ```yaml
 info:
   title: Accounts API
-  version: 1.0.0
-  contact:
-    name: Accounts API team
-    email: accounts-api@example.com
+  version: 2.0.0
 ```
 
-2. Restore `operationId: creditAccount` on the credit operation
-3. Add `400` / `404` responses on credit (aligned with lab `routes.py`)
-4. Optionally add a 4xx on `GET /accounts` to match your team standard
+2. Commit and push the version change from the bottom-left **Git(Sync)** menu.
 
-Save, then re-run UI lint and the CLI. Custom rule errors/warns should clear. Baseline `spectral:oas` findings may remain; adjust severities or disable rules if needed.
+![Update Spec version](/img/module-06/module-06-2.png)
 
-![Module 06 clean lint](/img/module-06/module-06-4.png)
+### 3. Review and upload `.spectral.yaml`
+
+Open the workshop file `resources/module-06/.spectral.yaml`, then load it into the Insomnia Spec editor.
+
+1. Open `resources/module-06/.spectral.yaml` and confirm the custom rule `no-delete-accounts` is defined:
+
+```yaml
+extends: spectral:oas
+
+rules:
+  no-delete-accounts:
+    description: DELETE operations on accounts are not permitted
+    severity: error
+    given: "$.paths[*].delete"
+    then:
+      function: falsy
+```
+
+2. In Insomnia, open the `accounts-service` **Spec** tab.
+3. Click the **Upload** icon next to **Default OAS Ruleset** at the bottom left of the Spec editor and select `resources/module-06/.spectral.yaml`.
+   - If the macOS file picker hides dotfiles (`.spectral.yaml`), press `Cmd + Shift + .` to show them.
+4. The uploaded file is stored at the Git repository root and can be reused when linting other specs.
+
+![OAS Ruleset Upload](/img/module-06/module-06-3-1.png)
+
+![Custom lint result](/img/module-06/module-06-3-2.png)
+
+### 4. Confirm the rule and inspect `.spectral.yaml`
+
+After upload, Insomnia re-lints the OpenAPI document with the custom ruleset.
+
+1. In the bottom lint panel, confirm **Custom Ruleset** and this error:
+   - `no-delete-accounts: DELETE operations on accounts are not permitted`
+2. Click the line number (`Ln ...`) in the error to highlight the offending `delete:` block in the Spec editor.
+3. Hover **Custom Ruleset** at the bottom to see the full local path of `.spectral.yaml`, or click the link to open the file in a dialog.
+
+![Checking the custom lint](/img/module-06/module-06-4.png)
+
+### 5. Fix the lint issue (Compliance Fix)
+
+Remove the `DELETE` request and Spec definition so the ruleset passes.
+
+1. On the **Collection** tab, delete the `Delete an account` request.
+2. On the **Spec** tab, remove the `delete` operation under `/accounts/{account_id}`.
+3. Confirm the bottom lint panel shows **No lint problems**.
+
+![Solve the lint error](/img/module-06/module-06-5.png)
+
+### 6. Commit with context and merge into `main`
+
+#### 6-1. Commit and push (Insomnia UI)
+
+1. Open the Insomnia bottom-left **Git(Sync)** menu and choose **Commit**.
+2. Confirm the change list includes `.spectral.yaml`, the updated OpenAPI Spec, and the deleted `Delete an account` request, then Stage them all (click `+` under Unstaged changes to move them to Staged changes).
+3. Enter this **Commit Message**:
+   - `feat!: remove DELETE /accounts/{account_id} to meet API compliance`
+   - The `!` after the type marks a **Breaking Change** (Conventional Commits).
+4. Click **Commit and push** to update the remote `feature/custom-spectral-rules` branch.
+
+![move to commit](/img/module-06/module-06-6-1.png)
+
+![commit and push](/img/module-06/module-06-6-2.png)
+
+#### 6-2. Merge into `main`
+
+1. Open **Git(Sync)** → **Branches**.
+2. Click **Checkout** on `main`.
+   - If `main` still has uncommitted changes, open **Commit** and **Discard** them (back-arrow icon beside each file).
+3. Back in **Branches**, click **Merge** on `feature/custom-spectral-rules`.
+4. After the merge, click **Git(Sync)** → **Push** to update remote `main`.
+
+![merge](/img/module-06/module-06-6-3.png)
+
+![push](/img/module-06/module-06-6-4.png)
 
 ## Verification
 
-- Spec tab shows **Custom Ruleset** applied
-- Intentional issues appear under the same rule names in the UI and `inso lint spec`
-- After fixing contact / operationId / 4xx, custom errors are gone
-- Lab files `api/.spectral.yml` and `api/openapi.yaml` are present
-
-## Screenshot slots
-
-| Slot | Content |
-|---|---|
-| `module-06-1.png` | Spec tab + Default OAS Ruleset |
-| `module-06-2.png` | Custom ruleset upload / Custom Ruleset |
-| `module-06-3.png` | Lint warning and error list |
-| `module-06-4.png` | Clean lint (or OAS-only leftovers) after fixes |
+- Worked on `feature/custom-spectral-rules` and updated `info.version` to `2.0.0`
+- Reviewed `resources/module-06/.spectral.yaml` and uploaded it so **Custom Ruleset** applies in the Spec editor
+- Confirmed the `no-delete-accounts` lint error and cleared it by removing the `Delete an account` request and `delete` operation
+- Pushed with a `feat!:` commit message and merged into `main`

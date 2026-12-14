@@ -6,13 +6,14 @@ Academy code: `KDLL-235`
 
 ## Purpose
 
-Build Test Suites in the Collection **Tests** area against Module 04 accounts requests. Assert status codes, JSON fields, and an insufficient-funds negative case. The same suites run again via Inso CLI in Module 07.
+Write structured, reusable test cases with After-Response scripts so every endpoint response is validated automatically. Then add a `DELETE` operation to the OpenAPI Spec and practice Semantic Versioning (`1.0.0` → `1.1.0`) with Git commits.
 
 ## Prerequisites
 
-- Module 04 complete: generated requests, `base_url`, and Create after-response capture of `accountId`
+- Module 04 complete: `feature/api-spec-design` merged into `main`
 - accounts-service running (`http://localhost:8081`)
 - Insomnia **13.5.0**
+- If you start from this module: import `accounts-service/module-03/api-spec/module-03-end-state.yaml` from the `insomnia-workshop-exports` repository.
 
 ## Lab
 
@@ -23,151 +24,244 @@ cd labs/accounts-service
 docker compose up -d
 ```
 
-Response contracts used in this module:
+## Steps
 
-| Case | Expected status | Body focus |
-|------|-----------------|------------|
-| Create success | 201 | `account_id`, `type`, `balance` |
-| Get success | 200 | same fields |
-| Debit over balance | 400 | FastAPI `detail` with `error_code`, `message` (ErrorResponse) |
-| Invalid input | 400 or 422 | depends on schema vs service - this lab uses debit `amount: 0` → 400 |
+### 1. Create a feature branch (start from `main`)
 
-On insufficient funds the service returns `error_code: INSUFFICIENT_FUNDS`. Because routes raise FastAPI `HTTPException`, the HTTP body usually looks like:
+In the last Module 04 step you merged `feature/api-spec-design` into `main`. For this module, always **branch a new feature branch from `main`**.
 
-```json
-{
-  "detail": {
-    "error_code": "INSUFFICIENT_FUNDS",
-    "message": "Failed to debit account: Insufficient funds - ..."
-  }
+1. In the Insomnia bottom-left **Git(Sync)** menu, confirm the checked-out branch is **`main`**. (If not, **Checkout** `main` under **Branches** and **Pull** the latest.)
+2. Open **Branches** from the Git(Sync) menu.
+3. Enter `feature/add-test-scripts-and-delete-endpoint` as the **New branch name**.
+4. Click **+ Create** to switch to the new branch.
+
+![Create a new branch from main](/img/module-05/module-05-1.png)
+
+### 2. Understand After-Response test scripts
+
+On each request, **Scripts** → **After-response** can hold one or more tests.
+
+- `insomnia.test(name, fn)`: names a test and defines the assertion logic.
+- `insomnia.expect(...)`: Chai-style assertions ([chaijs.com/api/assert](https://www.chaijs.com/api/assert/)) for status codes, body, and field types.
+
+Basic example:
+
+```javascript
+// Test HTTP Response code is expected 200
+insomnia.test('Status code is 200', () => {
+  insomnia.expect(insomnia.response.code).to.equal(200);
+});
+```
+
+### 3. Write and run per-endpoint test scripts
+
+Paste the scripts below into each request’s **Scripts** → **After-response** tab, then click **Send**. In the right response (Preview) panel **Tests** tab, confirm every item is `PASS`.
+
+#### 3-1. Create a new account (`POST /accounts`)
+
+Keep the Module 04 After-Response script (`accountId` capture and `201` check) and add schema validation tests.
+
+```javascript
+const jsonBody = insomnia.response.json();
+
+insomnia.test("create returns 201", () => {
+  insomnia.expect(insomnia.response.code).to.eql(201);
+});
+
+insomnia.test("Account has expected properties", () => {
+  insomnia.expect(jsonBody).to.have.property("account_id").that.is.a("string");
+  insomnia.expect(jsonBody).to.have.property("type").that.is.a("string");
+  insomnia.expect(jsonBody).to.have.property("balance").that.is.a("number");
+});
+
+if (insomnia.response.code === 201 && jsonBody && jsonBody.account_id) {
+  insomnia.environment.set("accountId", jsonBody.account_id);
+  console.log("captured accountId:", jsonBody.account_id);
 }
 ```
 
-## Steps
+After **Send**, confirm `2 / 2` PASS in the right **Tests** tab.
 
-### 1. Show the Tests tab (13.3+)
+![Tests check](/img/module-05/module-05-2.png)
 
-From Insomnia 13.3, the legacy unit test UI (**Tests** tab) is hidden by default. If the Collection has no legacy tests yet, the tab may be missing.
-
-1. Open **Preferences** → **General** → **Application**.
-2. Enable **Show legacy unit tests**.
-3. Re-open the accounts API Collection and confirm the **Tests** tab appears.
-
-Request **Scripts** with `insomnia.test()` remain a valid way to assert. This module and Module 07 (`inso run test`) use Collection **Tests** suites.
-
-### 2. Create a Test Suite
-
-1. Open the Collection **Tests** tab.
-2. Click **New test suite** in the sidebar.
-3. Name the suite `Accounts flows`.
-
-Split suites if you prefer, for example `Accounts happy path` and `Accounts negative`.
-
-![Test Suite and test editor](/img/module-05/module-05-1.png)
-
-### 3. Create 201 and JSON field assertions
-
-1. Click **New test** in the suite.
-2. Name: `Create account returns 201`
-3. Under **Select a request**, choose Module 04 Create (`POST /accounts`).
-4. Use:
+#### 3-2. List all accounts (`GET /accounts`)
 
 ```javascript
-const response = await insomnia.send();
-const body = JSON.parse(response.data);
+// Test HTTP Response code is expected 200
+insomnia.test('Status code is 200', () => {
+  insomnia.expect(insomnia.response.code).to.equal(200);
+});
 
-expect(response.status).to.equal(201);
-expect(body).to.have.property("account_id");
-expect(body).to.have.property("balance");
-expect(body).to.have.property("type");
-expect(body.type).to.be.oneOf(["checking", "savings"]);
-expect(body.balance).to.be.a("number");
+// Test HTTP Response Body conforms to Schema
+insomnia.test('Response is an array of accounts', () => {
+  const accounts = insomnia.response.json();
+  insomnia.expect(accounts).to.be.an('array');
+  if (accounts.length > 0) {
+    insomnia.expect(accounts[0]).to.have.property('account_id');
+  }
+});
 ```
 
-Confirm Create Body still has `type` and `initial_balance` from Module 04. When tests share the environment, the Create request after-response still refreshes `accountId`.
+After **Send**, confirm `2 / 2` PASS in the right **Tests** tab.
 
-![Status and body assertions](/img/module-05/module-05-2.png)
+#### 3-3. Health Check (`GET /health`)
 
-### 4. Get 200 assertion
-
-1. **New test** named `Get account returns 200`
-2. Request: Get by id (`GET /accounts/{account_id}`) with `{{ _.accountId }}` in the path
-3. Script:
+Assert status `200` and that the body includes `'Accounts API'`.
 
 ```javascript
-const response = await insomnia.send();
-const body = JSON.parse(response.data);
+// Test HTTP Response code is expected 200
+insomnia.test('Status code is 200', () => {
+  insomnia.expect(insomnia.response.code).to.equal(200);
+});
 
-expect(response.status).to.equal(200);
-expect(body).to.have.property("account_id");
-expect(body).to.have.property("balance");
-expect(body).to.have.property("type");
-expect(body.account_id).to.equal(insomnia.environment.get("accountId"));
+// Test response body contains 'Accounts API'
+insomnia.test("Body contains 'Accounts API'", () => {
+  insomnia.expect(insomnia.response.text()).to.include('Accounts API');
+});
 ```
 
-Keep suite order so Create runs before Get. If `accountId` is empty, run the Create test first or Send Create once in Debug.
+#### 3-4. Credit an Account (`POST /accounts/:account_id/credit`)
 
-### 5. Invalid input 400 assertion
+Assert status `200` and a numeric `balance` property.
 
-Assert 400 for an invalid debit amount.
-
-1. Set Debit Body to `{ "amount": 0 }`, or create a copy request `Debit invalid amount` with that body.
-2. **New test** → `Debit invalid amount returns 400`
-3. Select that debit request.
+- The request parameter must include `{{ _.accountId }}` to succeed.
+- Body `amount` must be greater than 0.
 
 ```javascript
-const response = await insomnia.send();
-const body = JSON.parse(response.data);
+// Test HTTP Response code is expected 200
+insomnia.test('Status code is 200', () => {
+  insomnia.expect(insomnia.response.code).to.equal(200);
+});
 
-expect(response.status).to.equal(400);
-expect(body).to.have.property("detail");
-expect(body.detail).to.have.property("error_code");
-expect(body.detail).to.have.property("message");
-expect(body.detail.error_code).to.equal("INVALID_INPUT");
+// Test response has numeric balance property
+insomnia.test('Response has numeric balance', () => {
+  insomnia.expect(insomnia.response.json()).to.have.property('balance').that.is.a('number');
+});
 ```
 
-### 6. Negative: debit more than balance
+#### 3-5. Debit an Account (`POST /accounts/:account_id/debit`)
 
-1. Prepare a request such as `Debit insufficient funds` with Body `{ "amount": 999999 }`.
-2. Path `accountId` must point at an account that still has a normal balance (from the preceding Create).
-3. **New test** → `Debit over balance returns 400 INSUFFICIENT_FUNDS`
+Assert status `200` and a numeric `balance` property.
+
+- The request parameter must include `{{ _.accountId }}` to succeed.
+- Body `amount` must be greater than 0 and less than the current balance.
 
 ```javascript
-const response = await insomnia.send();
-const body = JSON.parse(response.data);
+// Test HTTP Response code is expected 200
+insomnia.test('Status code is 200', () => {
+  insomnia.expect(insomnia.response.code).to.equal(200);
+});
 
-expect(response.status).to.equal(400);
-expect(body.detail.error_code).to.equal("INSUFFICIENT_FUNDS");
-expect(body.detail.message).to.be.a("string");
-expect(body.detail.message.toLowerCase()).to.include("insufficient");
+// Test response has numeric balance property
+insomnia.test('Response has numeric balance', () => {
+  insomnia.expect(insomnia.response.json()).to.have.property('balance').that.is.a('number');
+});
 ```
 
-Pass when the ErrorResponse shape (`error_code` + `message`) appears under `detail`.
+#### 3-6. Retrieve a single account (`GET /accounts/:account_id`)
 
-### 7. Run the suite and pass criteria
+Assert status `200` and a string `account_id` property.
 
-1. Confirm the active environment provides `base_url` (and `accountId` after Create).
-2. Click **Run tests** on the suite (or Play next to each test).
-3. In the results pane, every test should be green (pass).
+- The request parameter must include `{{ _.accountId }}` to succeed.
 
-Pass criteria:
+```javascript
+// Test HTTP Response code is expected 200
+insomnia.test('Status code is 200', () => {
+  insomnia.expect(insomnia.response.code).to.equal(200);
+});
 
-- Create: 201 plus `account_id` / `balance` / `type`
-- Get: 200 plus the same fields, `account_id` matching the environment
-- Invalid debit: 400 with `detail.error_code === INVALID_INPUT`
-- Over-balance debit: 400 with `detail.error_code === INSUFFICIENT_FUNDS`
+// Test response has string account_id property
+insomnia.test('Response has string account_id', () => {
+  insomnia.expect(insomnia.response.json()).to.have.property('account_id').that.is.a('string');
+});
+```
 
-On failure, check request URL, Body, environment, and service health, then re-run the suite.
+### 4. Run all tests and commit
 
-![Suite run results](/img/module-05/module-05-3.png)
+1. Run every endpoint request and confirm all tests `PASS`.
+2. Open Git(Sync) (bottom left) → **Commit**.
+3. Stage the changes and commit·push with this message:
+   - Commit message: `chore: Test scripts added with tests for all endpoints`
+   - **Commit and push**
 
-### 8. Preview of Module 07
+### 5. Add a DELETE endpoint to the OpenAPI Spec
 
-These Collection Tests suites run again in Module 07 with the **Inso CLI** (for example `inso run test` with collection and environment names). For now, leave every suite green in the UI. Git sync and `.insomnia` setup belong to Module 07.
+Open the **Spec** tab, bump the version for the new feature, and define a `DELETE` operation.
+
+1. Update `info.version` from `1.0.0` to `1.1.0`.
+
+```yaml
+info:
+  title: Accounts API
+  version: 1.1.0  # Updated: Add DELETE endpoint
+```
+
+2. Add a `delete` operation under `/accounts/{account_id}`. Reuse `#/components/parameters/AccountId` like `get` so you avoid path-parameter name (`account_id`) mismatches.
+
+```yaml
+    delete:
+      tags:
+        - accounts
+      operationId: deleteAccount
+      summary: Delete an account
+      description: Permanently removes the specified account. Cannot be undone.
+      parameters:
+        - $ref: "#/components/parameters/AccountId"
+      responses:
+        "204":
+          description: Account successfully deleted
+```
+
+![Add delete to Spec](/img/module-05/module-05-3.png)
+
+
+
+### 6. Manually create the DELETE request and write tests
+
+On the **Collection** tab, add a `Delete an account` request by hand.
+
+1. Create a new HTTP request:
+   - Name: `Delete an account`
+   - Method: `DELETE`
+   - Path: `{{ _.base_url }}/accounts/:accountId` (set path parameter `accountId` to `{{ _.accountId }}`)
+3. **After-response script**: remove `accountId` from the environment and assert status `204`.
+
+```javascript
+// Remove accountId from environment
+insomnia.environment.unset("accountId");
+
+// Test HTTP Response code is expected 204
+insomnia.test('Status code is 204', () => {
+  insomnia.expect(insomnia.response.code).to.equal(204);
+});
+```
+
+> Note: the `accounts-service` backend does not implement `DELETE` yet, so this test fails until the implementation lands.
+
+![Add new request](/img/module-05/module-05-4-1.png)
+
+![Configure Delete an account](/img/module-05/module-05-4-2.png)
+
+![After-response test code](/img/module-05/module-05-4-3.png)
+
+### 7. Versioning best practices and commit
+
+Semantic Versioning communicates impact to API consumers by change type.
+
+| Change type | Version bump | Example |
+|-----------|-----------|------|
+| Breaking change | Major (`1.0.0` → `2.0.0`) | Remove a field, change behavior |
+| New features | Minor (`1.0.0` → `1.1.0`) | Add an endpoint or field |
+| Bug fixes | Patch (`1.0.0` → `1.0.1`) | Fix a typo, improve examples |
+
+Commit and push the Spec expansion (`1.1.0` + `DELETE` operation) and the `Delete an account` request·tests on `feature/add-test-scripts-and-delete-endpoint`.
+
+- Message: Add testing functions
 
 ## Verification
 
-- **Show legacy unit tests** enabled so the Tests tab is visible
-- `Accounts flows` (or equivalent) includes Create / Get / invalid / insufficient tests
-- **Run tests** shows all pass
-- Failures can be compared against status codes and `detail.error_code` in the response Preview
+- Work was done on `feature/add-test-scripts-and-delete-endpoint` branched from `main`
+- After-Response test scripts exist for all existing endpoints (Create, List, Health, Credit, Debit, Get by ID) and `PASS`
+- OpenAPI Spec version is `1.1.0` and `DELETE /accounts/{accountId}` is defined
+- `Delete an account` request and `204` assertion script are added
+- Changes are committed and pushed with an appropriate message

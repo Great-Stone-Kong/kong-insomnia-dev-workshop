@@ -77,7 +77,11 @@ components:
   schemas: {}
 ```
 
-![Module 03 Spec editor](/img/module-03/module-03-1.png)
+![Module 03 API Collection create](/img/module-03/module-03-1-1.png)
+
+![Module 03 API Collection settings](/img/module-03/module-03-1-2.png)
+
+![Module 03 Spec editor](/img/module-03/module-03-1-3.png)
 
 ### 3. Add `components.schemas` (Minimal example)
 
@@ -159,12 +163,12 @@ info:
 3. Open Spec **Preview** (or equivalent) and confirm `PATHS` and `SCHEMAS` render properly.
 4. When lint is clean, the collection is ready for **Generate → Requests**. Creating and scripting those requests continues in Module 04.
 5. Commit and push your changes to `feature/api-spec-design` from the Sync menu in the bottom-left corner. Use the following commit message:
+   - Message: Add Module 03 Accounts API OpenAPI spec
+   - `Commit and push`
 
-```text
-Add Module 03 Accounts API OpenAPI spec
-```
+![Module 03 Spec Preview & branch](/img/module-03/module-03-3-1.png)
 
-![Module 03 Spec Preview](/img/module-03/module-03-3.png)
+![Module 03 Commit and push](/img/module-03/module-03-3-2.png)
 
 ## Completed OAS
 
