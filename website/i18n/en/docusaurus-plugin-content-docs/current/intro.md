@@ -4,6 +4,8 @@ title: "Workshop overview"
 
 This workshop teaches developers to design, test, and automate APIs with **Kong Insomnia 13.5.0**. Topics cover OpenAPI specifications, collections and scripting, testing, Spectral linting, Inso CLI and CI/CD, mocking, Git integration, and secrets collaboration.
 
+The original course is Kong Academy [(KDAC-203) Kong Insomnia for Developers](https://education.konghq.com/learning-journey-progression/journey/edbbf9c2-8463-45c2-a042-1fa72a8ca1b2).
+
 ## Audience
 
 - Backend and full-stack developers who want a structured Insomnia design-and-verify workflow

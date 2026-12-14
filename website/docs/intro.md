@@ -4,6 +4,8 @@ title: "워크숍 소개"
 
 이 워크숍은 **Kong Insomnia 13.5.0**으로 API를 설계하고, 테스트하며, 자동화하는 개발자 실습입니다. OpenAPI 명세, 컬렉션·스크립팅, 테스트, Spectral 린트, Inso CLI와 CI/CD, 모킹, Git 연동, 시크릿 협업까지 한 흐름으로 다룹니다.
 
+원 교육 내용은 Kong Academy의 [(KDAC-203) Kong Insomnia for Developers](https://education.konghq.com/learning-journey-progression/journey/edbbf9c2-8463-45c2-a042-1fa72a8ca1b2)입니다.
+
 ## 대상
 
 - Insomnia로 API 설계·검증을 처음 체계화하는 백엔드·풀스택 개발자
