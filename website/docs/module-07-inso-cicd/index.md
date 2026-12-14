@@ -393,40 +393,15 @@ jobs:
 
 > 체크가 나타나지 않으면 저장소 **Actions** 탭이 활성화되어 있는지, PR이 `paths`에 적은 파일(워크플로 파일 포함)을 바꾸고 있는지 확인합니다.
 
-### 7. (선택) 규칙 위반이 CI에서 잡히는지 확인
+![Workflow result](/img/module-07/module-07-4-1.png)
 
-Module 06에서 금지한 `DELETE`를 다시 추가한 PR을 만들어 CI가 실패하는 것을 확인합니다.
+![Workflow details](/img/module-07/module-07-4-2.png)
 
-1. Insomnia **Git(Sync)** 메뉴 → **Branches**에서 `feature/ci-fail-demo` 브랜치를 만듭니다.
-2. **Spec** 탭의 `/accounts/{account_id}` 아래 `get` 다음에 `delete` operation을 다시 추가합니다. 하단 린트 패널에 `no-delete-accounts` 에러가 표시되는지 확인합니다.
+![Merge pull request](/img/module-07/module-07-4-3.png)
 
-```yaml
-    delete:
-      tags:
-        - accounts
-      operationId: deleteAccount
-      summary: Delete an account
-      description: Permanently removes the specified account. Cannot be undone.
-      parameters:
-        - $ref: "#/components/parameters/AccountId"
-      responses:
-        "204":
-          description: Account successfully deleted
-```
+![Pull](/img/module-07/module-07-4-4.png)
 
-3. **Git(Sync)** 메뉴 → **Commit**에서 변경 사항을 스테이징하고 `test: re-add DELETE to verify CI gate` 메시지로 **Commit and push**합니다.
-4. GitHub 저장소 화면에 나타나는 **Compare & pull request**를 클릭해 PR을 만듭니다.
-5. **API Validation** 체크가 실패(❌)하는지 확인하고 **Details**를 엽니다. `Lint OpenAPI spec` 단계에서 아래 오류가 보이고, 이후 단계는 실행되지 않습니다.
-
-```text
-Error - no-delete-accounts - DELETE operations on accounts are not permitted
-```
-
-6. 확인이 끝나면 **Close pull request**로 닫습니다. (병합하지 않습니다.) Insomnia에서는 **Branches**에서 `main`을 **Checkout**합니다.
-
-> 체크 실패가 병합을 실제로 막게 하려면 저장소 **Settings**의 branch protection(또는 Rulesets)에서 **Require status checks to pass**를 켭니다.
-
-### 8. (선택) 명세 내보내기 (`inso export spec`)
+### 7. (선택) 명세 내보내기 (`inso export spec`)
 
 Inso CLI로 Insomnia 메타데이터를 제외한 순수 OpenAPI 명세를 꺼내 다른 도구에서 사용할 수 있습니다. 2단계에서 저장한 `$INSO_SPEC_ID`를 사용합니다.
 

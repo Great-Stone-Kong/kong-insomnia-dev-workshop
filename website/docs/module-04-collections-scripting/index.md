@@ -159,8 +159,9 @@ Module 03–04에서 `feature/api-spec-design` 브랜치에 작성한 OpenAPI Sp
    - Message: `Add Module 04 generated requests and after-response script`
    - **Commit and push**
 2. Sync 메뉴 → **Branches**에서 `main` 브랜치로 전환(**Checkout**)합니다.
-3. Sync 메뉴 → **Branches**에서 `feature/api-spec-design`을 선택해 **Merge**합니다. (또는 GitHub에서 Pull Request를 생성·병합한 뒤 Insomnia에서 `main` 브랜치를 **Pull**합니다.)
-4. 병합이 완료되면 Sync 메뉴 → **Push**로 원격 `main` 브랜치에 반영합니다.
+3. `main` 브랜치에 만약 commit할 내용이 있다면 discard (파일 옆 뒤로가기 모양의 버튼)를 수행하세요.
+4. Sync 메뉴 → **Branches**에서 `feature/api-spec-design`을 선택해 **Merge**합니다. (또는 GitHub에서 Pull Request를 생성·병합한 뒤 Insomnia에서 `main` 브랜치를 **Pull**합니다.)
+5. 병합이 완료되면 Sync 메뉴 → **Push**로 원격 `main` 브랜치에 반영합니다.
 
 ## 확인
 
