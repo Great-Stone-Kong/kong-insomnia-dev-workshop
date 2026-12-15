@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="en" dir="ltr" class="docs-wrapper plugin-docs plugin-id-default docs-version-current docs-doc-page docs-doc-id-module-08-mocking/index" data-has-hydrated="false">
+<head>
+<meta charset="UTF-8">
+<meta name="generator" content="Docusaurus v3.10.2">
+<title data-rh="true">Mocking with Insomnia | Kong Insomnia Developer Workshop</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="https://great-stone-kong.github.io/kong-insomnia-dev-workshop/en/img/kong-logomark.png"><meta data-rh="true" name="twitter:image" content="https://great-stone-kong.github.io/kong-insomnia-dev-workshop/en/img/kong-logomark.png"><meta data-rh="true" property="og:url" content="https://great-stone-kong.github.io/kong-insomnia-dev-workshop/en/docs/module-08-mocking/"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" property="og:locale:alternate" content="ko"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Mocking with Insomnia | Kong Insomnia Developer Workshop"><meta data-rh="true" name="description" content="Academy code: KDLL-238"><meta data-rh="true" property="og:description" content="Academy code: KDLL-238"><link data-rh="true" rel="icon" href="/kong-insomnia-dev-workshop/en/img/favicon.png"><link data-rh="true" rel="canonical" href="https://great-stone-kong.github.io/kong-insomnia-dev-workshop/en/docs/module-08-mocking/"><link data-rh="true" rel="alternate" href="https://great-stone-kong.github.io/kong-insomnia-dev-workshop/docs/module-08-mocking/" hreflang="ko"><link data-rh="true" rel="alternate" href="https://great-stone-kong.github.io/kong-insomnia-dev-workshop/en/docs/module-08-mocking/" hreflang="en"><link data-rh="true" rel="alternate" href="https://great-stone-kong.github.io/kong-insomnia-dev-workshop/docs/module-08-mocking/" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Mocking with Insomnia","item":"https://great-stone-kong.github.io/kong-insomnia-dev-workshop/en/docs/module-08-mocking/"}]}</script><link rel="stylesheet" href="/kong-insomnia-dev-workshop/en/assets/css/styles.ef68edb7.css">
+<script src="/kong-insomnia-dev-workshop/en/assets/js/runtime~main.7035426d.js" defer="defer"></script>
+<script src="/kong-insomnia-dev-workshop/en/assets/js/main.02e0436f.js" defer="defer"></script>
+</head>
+<body>
+<svg style="display: none;"><defs>
+<symbol id="theme-svg-external-link" viewBox="0 0 24 24"><path fill="currentColor" d="M21 13v10h-21v-19h12v2h-10v15h17v-8h2zm3-12h-10.988l4.035 4-6.977 7.07 2.828 2.828 6.977-7.07 4.125 4.172v-11z"/></symbol>
+</defs></svg>
+<script>!function(){var t=function(){try{return new URLSearchParams(window.location.search).get("docusaurus-theme")}catch(t){}}()||function(){try{return window.localStorage.getItem("theme")}catch(t){}}();document.documentElement.setAttribute("data-theme",t||(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")),document.documentElement.setAttribute("data-theme-choice",t||"system")}(),function(){try{const c=new URLSearchParams(window.location.search).entries();for(var[t,e]of c)if(t.startsWith("docusaurus-data-")){var a=t.replace("docusaurus-data-","data-");document.documentElement.setAttribute(a,e)}}catch(t){}}()</script><div id="__docusaurus"><link rel="preload" as="image" href="/kong-insomnia-dev-workshop/en/img/kong-logomark.png"><div role="region" aria-label="Skip to main content"><a class="skipToContent_fXgn" href="#__docusaurus_skipToContent_fallback">Skip to main content</a></div><nav aria-label="Main" class="theme-layout-navbar navbar navbar--fixed-top"><div class="navbar__inner"><div class="theme-layout-navbar-left navbar__items"><button aria-label="Toggle navigation bar" aria-expanded="false" class="navbar__toggle clean-btn" type="button"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-miterlimit="10" stroke-width="2" d="M4 7h22M4 15h22M4 23h22"></path></svg></button><a class="navbar__brand" href="/kong-insomnia-dev-workshop/en/"><div class="navbar__logo"><img src="/kong-insomnia-dev-workshop/en/img/kong-logomark.png" alt="Kong" class="themedComponent_mlkZ themedComponent--light_NVdE"><img src="/kong-insomnia-dev-workshop/en/img/kong-logomark.png" alt="Kong" class="themedComponent_mlkZ themedComponent--dark_xIcU"></div><b class="navbar__title text--truncate">Kong Insomnia Developer Workshop</b></a><a aria-current="page" class="navbar__item navbar__link navbar__link--active" href="/kong-insomnia-dev-workshop/en/docs/intro/">Labs</a></div><div class="theme-layout-navbar-right navbar__items navbar__items--right"><div class="navbar__item dropdown dropdown--hoverable dropdown--right"><a href="#" aria-haspopup="true" aria-expanded="false" role="button" class="navbar__link"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" class="iconLanguage_nlXk"><path fill="currentColor" d="M12.87 15.07l-2.54-2.51.03-.03c1.74-1.94 2.98-4.17 3.71-6.53H17V4h-7V2H8v2H1v1.99h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7l1.62-4.33L19.12 17h-3.24z"></path></svg>English</a><ul class="dropdown__menu"><li><a href="/kong-insomnia-dev-workshop/docs/module-08-mocking/" target="_self" rel="noopener noreferrer" class="dropdown__link" lang="ko">한국어</a></li><li><a href="/kong-insomnia-dev-workshop/en/docs/module-08-mocking/" target="_self" rel="noopener noreferrer" class="dropdown__link dropdown__link--active" lang="en">English</a></li></ul></div><a href="https://github.com/Great-Stone-Kong/kong-insomnia-dev-workshop" target="_blank" rel="noopener noreferrer" class="navbar__item navbar__link">GitHub<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a><div class="toggle_vylO colorModeToggle_DEke"><button class="clean-btn toggleButton_gllP toggleButtonDisabled_aARS" type="button" disabled="" title="system mode" aria-label="Switch between dark and light mode (currently system mode)"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_g3eP lightToggleIcon_pyhR"><path fill="currentColor" d="M12,9c1.65,0,3,1.35,3,3s-1.35,3-3,3s-3-1.35-3-3S10.35,9,12,9 M12,7c-2.76,0-5,2.24-5,5s2.24,5,5,5s5-2.24,5-5 S14.76,7,12,7L12,7z M2,13l2,0c0.55,0,1-0.45,1-1s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S1.45,13,2,13z M20,13l2,0c0.55,0,1-0.45,1-1 s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S19.45,13,20,13z M11,2v2c0,0.55,0.45,1,1,1s1-0.45,1-1V2c0-0.55-0.45-1-1-1S11,1.45,11,2z M11,20v2c0,0.55,0.45,1,1,1s1-0.45,1-1v-2c0-0.55-0.45-1-1-1C11.45,19,11,19.45,11,20z M5.99,4.58c-0.39-0.39-1.03-0.39-1.41,0 c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0s0.39-1.03,0-1.41L5.99,4.58z M18.36,16.95 c-0.39-0.39-1.03-0.39-1.41,0c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0c0.39-0.39,0.39-1.03,0-1.41 L18.36,16.95z M19.42,5.99c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06c-0.39,0.39-0.39,1.03,0,1.41 s1.03,0.39,1.41,0L19.42,5.99z M7.05,18.36c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06 c-0.39,0.39-0.39,1.03,0,1.41s1.03,0.39,1.41,0L7.05,18.36z"></path></svg><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_g3eP darkToggleIcon_wfgR"><path fill="currentColor" d="M9.37,5.51C9.19,6.15,9.1,6.82,9.1,7.5c0,4.08,3.32,7.4,7.4,7.4c0.68,0,1.35-0.09,1.99-0.27C17.45,17.19,14.93,19,12,19 c-3.86,0-7-3.14-7-7C5,9.07,6.81,6.55,9.37,5.51z M12,3c-4.97,0-9,4.03-9,9s4.03,9,9,9s9-4.03,9-9c0-0.46-0.04-0.92-0.1-1.36 c-0.98,1.37-2.58,2.26-4.4,2.26c-2.98,0-5.4-2.42-5.4-5.4c0-1.81,0.89-3.42,2.26-4.4C12.92,3.04,12.46,3,12,3L12,3z"></path></svg><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_g3eP systemToggleIcon_QzmC"><path fill="currentColor" d="m12 21c4.971 0 9-4.029 9-9s-4.029-9-9-9-9 4.029-9 9 4.029 9 9 9zm4.95-13.95c1.313 1.313 2.05 3.093 2.05 4.95s-0.738 3.637-2.05 4.95c-1.313 1.313-3.093 2.05-4.95 2.05v-14c1.857 0 3.637 0.737 4.95 2.05z"></path></svg></button></div><div class="navbarSearchContainer_Bca1"></div></div></div><div role="presentation" class="navbar-sidebar__backdrop"></div></nav><div id="__docusaurus_skipToContent_fallback" class="theme-layout-main main-wrapper mainWrapper_z2l0"><div class="docsWrapper_hBAB"><button aria-label="Scroll back to top" class="clean-btn theme-back-to-top-button backToTopButton_sjWU" type="button"></button><div class="docRoot_UBD9"><aside class="theme-doc-sidebar-container docSidebarContainer_YfHR"><div class="sidebarViewport_aRkj"><div class="sidebar_njMd"><nav aria-label="Docs sidebar" class="menu thin-scrollbar menu_SIkG"><ul class="theme-doc-sidebar-menu menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/kong-insomnia-dev-workshop/en/docs/intro/"><span class="linkLabel_WmDU">Workshop overview</span></a></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret menu__link--active" role="button" aria-expanded="true" href="/kong-insomnia-dev-workshop/en/docs/module-01-introduction/"><span class="categoryLinkLabel_W154">Modules</span></a></div><ul class="menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/kong-insomnia-dev-workshop/en/docs/module-01-introduction/"><span class="linkLabel_WmDU">Introduction to Kong Insomnia</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/kong-insomnia-dev-workshop/en/docs/module-02-project-setup-git/"><span class="linkLabel_WmDU">Project Setup and Git Integration</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/kong-insomnia-dev-workshop/en/docs/module-03-api-design/"><span class="linkLabel_WmDU">Designing an API Specification</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/kong-insomnia-dev-workshop/en/docs/module-04-collections-scripting/"><span class="linkLabel_WmDU">Collections and Scripting</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/kong-insomnia-dev-workshop/en/docs/module-05-testing/"><span class="linkLabel_WmDU">Testing APIs</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/kong-insomnia-dev-workshop/en/docs/module-06-spectral-linting/"><span class="linkLabel_WmDU">Custom Linting with Spectral</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/kong-insomnia-dev-workshop/en/docs/module-07-inso-cicd/"><span class="linkLabel_WmDU">CI/CD Testing with Inso CLI</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link menu__link--active" aria-current="page" tabindex="0" href="/kong-insomnia-dev-workshop/en/docs/module-08-mocking/"><span class="linkLabel_WmDU">Mocking with Insomnia</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/kong-insomnia-dev-workshop/en/docs/module-09-secrets-collaboration/"><span class="linkLabel_WmDU">Secrets and Secure Collaboration</span></a></li></ul></li></ul></nav></div></div></aside><main class="docMainContainer_TBSr"><div class="container padding-top--md padding-bottom--lg"><div class="row"><div class="col docItemCol_VOVn"><div class="docItemContainer_Djhp"><article><nav class="theme-doc-breadcrumbs breadcrumbsContainer_Z_bl" aria-label="Breadcrumbs"><ul class="breadcrumbs"><li class="breadcrumbs__item"><a aria-label="Home page" class="breadcrumbs__link" href="/kong-insomnia-dev-workshop/en/"><svg viewBox="0 0 24 24" class="breadcrumbHomeIcon_YNFT"><path d="M10 19v-5h4v5c0 .55.45 1 1 1h3c.55 0 1-.45 1-1v-7h1.7c.46 0 .68-.57.33-.87L12.67 3.6c-.38-.34-.96-.34-1.34 0l-8.36 7.53c-.34.3-.13.87.33.87H5v7c0 .55.45 1 1 1h3c.55 0 1-.45 1-1z" fill="currentColor"></path></svg></a></li><li class="breadcrumbs__item"><span class="breadcrumbs__link">Modules</span></li><li class="breadcrumbs__item breadcrumbs__item--active"><span class="breadcrumbs__link">Mocking with Insomnia</span></li></ul></nav><div class="tocCollapsible_ETCw theme-doc-toc-mobile tocMobile_ITEo"><button type="button" class="clean-btn tocCollapsibleButton_TO0P">On this page</button></div><div class="theme-doc-markdown markdown"><header><h1>Mocking with Insomnia</h1></header><p>Academy code: <code>KDLL-238</code></p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="purpose">Purpose<a href="#purpose" class="hash-link" aria-label="Direct link to Purpose" title="Direct link to Purpose" translate="no">​</a></h2>
+<p>So you can develop and verify <code>transactions-service</code> without a live Accounts service, create a <strong>self-hosted Mock server</strong> in Insomnia and fill Mock routes from <strong>real</strong> <code>accounts-service</code> responses. Connect that Mock to Docker Compose (Mockbin) so <code>transactions-service</code> calls the Mock instead of Accounts, and version the whole configuration in Git.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="prerequisites">Prerequisites<a href="#prerequisites" class="hash-link" aria-label="Direct link to Prerequisites" title="Direct link to Prerequisites" translate="no">​</a></h2>
+<ul>
+<li class="">Module 07 complete (<code>main</code> is up to date and pushed)</li>
+<li class="">Insomnia <strong>13.5.0</strong></li>
+<li class="">Docker (Docker Desktop or an equivalent Compose runtime)</li>
+<li class="">The <code>accounts-service</code> collection from Modules 04–05 (environment <code>OpenAPI env localhost:8081</code>, After-response script that stores <code>accountId</code>)</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="mocking-overview">Mocking overview<a href="#mocking-overview" class="hash-link" aria-label="Direct link to Mocking overview" title="Direct link to Mocking overview" translate="no">​</a></h2>
+<p>API mocking lets teams:</p>
+<ul>
+<li class="">Develop <strong>in parallel</strong> before the backend is ready</li>
+<li class=""><strong>Prototype</strong> integrations whether or not the backend is up</li>
+<li class="">Validate request and response shapes <strong>early and often</strong></li>
+</ul>
+<p>Insomnia supports two mocking modes:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Mode</th><th>Description</th></tr></thead><tbody><tr><td><strong>Cloud Mock</strong></td><td>Available to every signed-in user</td></tr><tr><td><strong>Self-hosted Mock</strong></td><td>Recommended for compliance, security, or offline needs. Used in this module</td></tr></tbody></table>
+<p>What you do in this module:</p>
+<ol>
+<li class="">Create a self-hosted Mock of <code>accounts-service</code></li>
+<li class="">Fill Mock routes from real requests</li>
+<li class="">Connect the Mock to <code>transactions-service</code> with Docker Compose</li>
+<li class="">Version the Mock configuration in Git</li>
+</ol>
+<p>Services used: <code>accounts-service</code> (Mock source), <code>transactions-service</code> (Mock consumer)</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="lab">Lab<a href="#lab" class="hash-link" aria-label="Direct link to Lab" title="Direct link to Lab" translate="no">​</a></h2>
+<p>Both services already live under <code>labs/</code> in your repository, so you <strong>do not need to create or clone another repository</strong>. One Insomnia Git Sync project covers both collections.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Item</th><th>Value</th></tr></thead><tbody><tr><td>accounts-service (Mock source)</td><td><code>labs/accounts-service</code> → <code>http://localhost:8081</code></td></tr><tr><td>transactions-service (Mock consumer)</td><td><code>labs/transactions-service</code> → <code>http://localhost:8082</code></td></tr><tr><td>Mock server file location</td><td><code>labs/transactions-service/mocks/</code></td></tr><tr><td>Insomnia collection</td><td><code>labs/transactions-service/api/transactions-service.yaml</code></td></tr></tbody></table>
+<p><code>labs/transactions-service/docker-compose.yaml</code> includes these containers:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Service</th><th>Role</th></tr></thead><tbody><tr><td><code>transactions-api</code></td><td>Depends on <code>account-service-mock</code> for credit/debit and related calls</td></tr><tr><td><code>account-service-mock</code></td><td>Kong <strong>Mockbin</strong> image that emulates API responses (<code>http://localhost:8080</code>)</td></tr><tr><td><code>redis</code></td><td>Required for Mockbin to store route and response definitions</td></tr><tr><td><code>vault</code></td><td>HashiCorp Vault. Used in Module 09 (secrets)</td></tr></tbody></table>
+<p><code>transactions-api</code> calls Accounts at:</p>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">ACCOUNTS_SERVICE_URL=http://account-service-mock:8080/bin/${MOCK_PATH_ID}</span><br></div></code></pre></div></div>
+<blockquote>
+<p><strong>Important:</strong> Set <code>MOCK_PATH_ID</code> to the value Insomnia creates later in this module (step 5 onward). <strong>Do not start the <code>transactions-service</code> containers before that.</strong></p>
+</blockquote>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="steps">Steps<a href="#steps" class="hash-link" aria-label="Direct link to Steps" title="Direct link to Steps" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="1-create-a-feature-branch">1. Create a feature branch<a href="#1-create-a-feature-branch" class="hash-link" aria-label="Direct link to 1. Create a feature branch" title="Direct link to 1. Create a feature branch" translate="no">​</a></h3>
+<ol>
+<li class="">Open bottom-left <strong>Git(Sync)</strong> → <strong>Branches</strong>.</li>
+<li class="">Confirm <code>main</code> is current. If not, <strong>Git(Sync)</strong> → <strong>Pull</strong> first.</li>
+<li class="">Enter <code>feature/add-mock-server</code> as the new branch name and click <strong>Create</strong>. Insomnia switches to the new branch.</li>
+</ol>
+<p><img decoding="async" loading="lazy" alt="Workflow result" src="/kong-insomnia-dev-workshop/en/assets/images/module-08-1-8eac8fcf8aa4eade5ff5675eca3e5804.png" width="3336" height="1718" class="img_ev3q"></p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="2-confirm-accounts-service-is-running">2. Confirm accounts-service is running<a href="#2-confirm-accounts-service-is-running" class="hash-link" aria-label="Direct link to 2. Confirm accounts-service is running" title="Direct link to 2. Confirm accounts-service is running" translate="no">​</a></h3>
+<p>Mock routes are filled from <strong>real responses</strong>, so <code>accounts-service</code> must be up.</p>
+<p>Open <a href="http://localhost:8081/health" target="_blank" rel="noopener noreferrer" class="">http://localhost:8081/health</a> in a browser. <code>&quot;Accounts API is running&quot;</code> means it is healthy. If there is no response, run the following from your cloned repository folder (Terminal on macOS/Linux, PowerShell on Windows):</p>
+<div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token builtin class-name">cd</span><span class="token plain"> labs/accounts-service</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain"></span><span class="token function" style="color:#d73a49">docker</span><span class="token plain"> compose up </span><span class="token parameter variable" style="color:#36acaa">-d</span><br></div></code></pre></div></div>
+<div class="language-powershell codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-powershell codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">cd labs\accounts-service</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">docker compose up -d</span><br></div></code></pre></div></div>
+<p>Also send the <strong>Health check endpoint</strong> request in the Insomnia <code>accounts-service</code> collection and confirm <code>200 OK</code> with <code>&quot;Accounts API is running&quot;</code>.</p>
+<p><img decoding="async" loading="lazy" alt="accounts-service health check" src="/kong-insomnia-dev-workshop/en/assets/images/module-08-2-7cc460c29aacdb2dae4998d30c540007.png" width="3038" height="716" class="img_ev3q"></p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="3-confirm-the-transactions-service-collection">3. Confirm the transactions-service collection<a href="#3-confirm-the-transactions-service-collection" class="hash-link" aria-label="Direct link to 3. Confirm the transactions-service collection" title="Direct link to 3. Confirm the transactions-service collection" translate="no">​</a></h3>
+<p>In the Insomnia project created with Git Sync in Module 02, confirm <code>transactions-service</code> (Spec + Collection) appears in the list. Insomnia recognizes <code>labs/transactions-service/api/transactions-service.yaml</code> automatically.</p>
+<blockquote>
+<p>If it is missing, <strong>Import</strong> → <strong>From File</strong> and select <code>labs/transactions-service/api/transactions-service.yaml</code>.</p>
+</blockquote>
+<p>Open the <code>transactions-service</code> collection and only confirm that environment <code>OpenAPI env localhost:8082</code> exists. (You change values in step 8.)</p>
+<p><img decoding="async" loading="lazy" alt="transactions-service check" src="/kong-insomnia-dev-workshop/en/assets/images/module-08-3-1-ef70c3e52af8c089d2b1e09ad0b09614.png" width="3336" height="1492" class="img_ev3q"></p>
+<p><img decoding="async" loading="lazy" alt="env check" src="/kong-insomnia-dev-workshop/en/assets/images/module-08-3-2-6c6e1cd15bc8f21c17f8d9565ce061b3.png" width="3336" height="1492" class="img_ev3q"></p>
+<p><img decoding="async" loading="lazy" alt="env detail" src="/kong-insomnia-dev-workshop/en/assets/images/module-08-3-3-3808a1698e0ed7812f49c9a9a69727ef.png" width="3336" height="1492" class="img_ev3q"></p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="4-create-the-mock-server">4. Create the Mock server<a href="#4-create-the-mock-server" class="hash-link" aria-label="Direct link to 4. Create the Mock server" title="Direct link to 4. Create the Mock server" translate="no">​</a></h3>
+<p>Stay in the same project that holds the <code>accounts-service</code> collection.</p>
+<ol>
+<li class="">
+<p>On the project screen, click <strong>Create</strong> → <strong>Mock Server</strong>.</p>
+</li>
+<li class="">
+<p>Enter:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody><tr><td>Name</td><td><code>accounts-service-mock</code></td></tr><tr><td>File name</td><td><code>accounts-service-mock</code></td></tr><tr><td>Folder</td><td><code>labs/transactions-service/mocks</code></td></tr><tr><td>Creation mode</td><td><strong>Start from Scratch</strong></td></tr><tr><td>Hosting</td><td><strong>Self Hosted Mock</strong></td></tr><tr><td>Self-hosted mock URL</td><td><code>http://localhost:8080</code></td></tr></tbody></table>
+</li>
+<li class="">
+<p>Click <strong>Create</strong>.</p>
+</li>
+</ol>
+<p><img decoding="async" loading="lazy" alt="Create → Mock Server" src="/kong-insomnia-dev-workshop/en/assets/images/module-08-4-1-ab388b03d18209499bd8c5a43e051583.png" width="3336" height="1492" class="img_ev3q"></p>
+<p><img decoding="async" loading="lazy" alt="Mock Server settings" src="/kong-insomnia-dev-workshop/en/assets/images/module-08-4-2-38f0f07f2d56de36a02cd9894460b849.png" width="3336" height="2558" class="img_ev3q"></p>
+<ol start="4">
+<li class="">
+<p>In <strong>Git(Sync)</strong> → <strong>Commit</strong>, Stage <code>accounts-service-mock.yaml</code> and <strong>Commit and push</strong> with:</p>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">feat: add mock server configuration</span><br></div></code></pre></div></div>
+</li>
+</ol>
+<p><img decoding="async" loading="lazy" alt="Commit menu" src="/kong-insomnia-dev-workshop/en/assets/images/module-08-4-3-b8eadbe469f88f721d67536f7678c11d.png" width="3336" height="1680" class="img_ev3q"></p>
+<p><img decoding="async" loading="lazy" alt="Commit and Push" src="/kong-insomnia-dev-workshop/en/assets/images/module-08-4-4-c1de5a37046dd9a30464d5a1790181fc.png" width="3336" height="1880" class="img_ev3q"></p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="5-fill-mock-routes-real-request--mock">5. Fill Mock routes (real request → Mock)<a href="#5-fill-mock-routes-real-request--mock" class="hash-link" aria-label="Direct link to 5. Fill Mock routes (real request → Mock)" title="Direct link to 5. Fill Mock routes (real request → Mock)" translate="no">​</a></h3>
+<p>Send <strong>every</strong> request in the <code>accounts-service</code> collection once against the real server, then create a Mock route from each response. Repeat the same sequence for each request.</p>
+<ol>
+<li class="">On the <code>accounts-service</code> <strong>Collection</strong> tab, select the <code>Health check endpoint</code> request.</li>
+<li class="">In the right response panel, open the <strong>Mock</strong> tab.</li>
+<li class="">Without an <code>Enterprise Plan</code>, Self-hosted Mock is unavailable, so activate a <code>Trial</code> if needed.</li>
+<li class="">Under <strong>Choose Mock Server</strong> pick <code>accounts-service-mock</code>, under <strong>Choose Mock Route</strong> pick <code>-- Create New --</code>, then click <strong>Create</strong>.</li>
+<li class="">In <strong>Create Mock Route</strong>, confirm <strong>Path</strong> and <strong>HTTP Method</strong> match the request, then click <strong>Create Mock Route</strong>.</li>
+</ol>
+<p><img decoding="async" loading="lazy" alt="Mock tab" src="/kong-insomnia-dev-workshop/en/assets/images/module-08-5-1-d4eca33ea6d6b7ac9394a8e1d9e00e9f.png" width="3336" height="1880" class="img_ev3q"></p>
+<p><img decoding="async" loading="lazy" alt="Enable Enterprise / Trial" src="/kong-insomnia-dev-workshop/en/assets/images/module-08-5-2-fd5e831317d45add0c3ef0bc2fa5dff9.png" width="3336" height="1880" class="img_ev3q"></p>
+<p><img decoding="async" loading="lazy" alt="Create a new Mock Route from the Mock tab" src="/kong-insomnia-dev-workshop/en/assets/images/module-08-5-3-6b16023d6415c147b94dfea52da45833.png" width="3336" height="1880" class="img_ev3q"></p>
+<p><img decoding="async" loading="lazy" alt="Confirm Path and HTTP Method" src="/kong-insomnia-dev-workshop/en/assets/images/module-08-5-4-4272f8db2971815c711b0b558b9879f4.png" width="3248" height="1792" class="img_ev3q"></p>
+<blockquote>
+<p><strong>Always confirm HTTP Method matches the request</strong> (for example HEAD stays HEAD).</p>
+</blockquote>
+<p>After <code>Health</code> exists, create the remaining routes in this order. <strong>When the same path has multiple methods, create GET last</strong> (avoids method conflicts in Mockbin).</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Order</th><th>Method</th><th>Path</th></tr></thead><tbody><tr><td>1</td><td><code>POST</code></td><td><code>/accounts</code> (Create a new account)</td></tr><tr><td>2</td><td><code>GET</code></td><td><code>/accounts</code> (List all accounts)</td></tr><tr><td>3</td><td><code>POST</code></td><td><code>/accounts/{accountId}/credit</code> (Credit an account)</td></tr><tr><td>4</td><td><code>POST</code></td><td><code>/accounts/{accountId}/debit</code> (Debit an account)</td></tr><tr><td>5</td><td><code>GET</code></td><td><code>/accounts/{accountId}</code> (Retrieve a single account)</td></tr><tr><td>6</td><td><code>GET</code></td><td><code>/health</code> (already created - Health check endpoint)</td></tr></tbody></table>
+<blockquote>
+<p>If the collection has a <code>HEAD /health</code> request, create that the same way and <strong>before</strong> <code>GET /health</code>.</p>
+</blockquote>
+<p>Paths with <code>{accountId}</code> use the <strong>real account UUID from the request you just sent</strong>. You reuse that UUID in step 8, so send <strong>Create a new account</strong> first so <code>accountId</code> is stored in the environment, then credit / debit / retrieve. (The Module 04 After-response script stores <code>accountId</code>.)</p>
+<p>When finished, opening the Mock server shows the route list on the left.</p>
+<p><img decoding="async" loading="lazy" alt="Mock route list" src="/kong-insomnia-dev-workshop/en/assets/images/module-08-5-5-5d69a2399a82d57429a34af5b180296a.png" width="3336" height="1880" class="img_ev3q"></p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="6-copy-the-mock-id">6. Copy the Mock ID<a href="#6-copy-the-mock-id" class="hash-link" aria-label="Direct link to 6. Copy the Mock ID" title="Direct link to 6. Copy the Mock ID" translate="no">​</a></h3>
+<p>Copy the Mock ID (<code>MOCK_PATH_ID</code>) that becomes part of the URL <code>transactions-service</code> uses to find the Mock.</p>
+<ol>
+<li class="">Open the <code>accounts-service-mock</code> Mock server and select any route (for example <code>/health</code>).</li>
+<li class="">Click <strong>Show URL</strong> at the top.</li>
+<li class="">Copy the value after <code>/bin/</code> that <strong>starts with <code>mock_</code></strong>:</li>
+</ol>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">http://localhost:8080/bin/mock_99d7057a2c684e259d5ce091c98f13fd/health</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">                         └────────── this part (include mock_) ─────────┘</span><br></div></code></pre></div></div>
+<p><img decoding="async" loading="lazy" alt="Show URL Mock ID" src="/kong-insomnia-dev-workshop/en/assets/images/module-08-6-1-172f09562223fceb0b9508d00e4853f1.png" width="3336" height="1880" class="img_ev3q"></p>
+<p><img decoding="async" loading="lazy" alt="Confirm Mock ID" src="/kong-insomnia-dev-workshop/en/assets/images/module-08-6-2-afc69d967ce9c8430f39dfbb4adcb0a3.png" width="3336" height="1024" class="img_ev3q"></p>
+<blockquote>
+<p>Include the <code>mock_</code> prefix. The value differs per person.</p>
+</blockquote>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="7-start-the-stack-with-the-mock-id">7. Start the stack with the Mock ID<a href="#7-start-the-stack-with-the-mock-id" class="hash-link" aria-label="Direct link to 7. Start the stack with the Mock ID" title="Direct link to 7. Start the stack with the Mock ID" translate="no">​</a></h3>
+<p>From <code>labs/transactions-service</code> in your cloned repository, set <code>MOCK_PATH_ID</code> to the copied value and start Compose. Replace <code>&lt;value-of-mock-hash&gt;</code> with the step 6 value.</p>
+<p><strong>macOS / Linux</strong></p>
+<div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token builtin class-name">cd</span><span class="token plain"> labs/transactions-service</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain"></span><span class="token assign-left variable" style="color:#36acaa">MOCK_PATH_ID</span><span class="token operator" style="color:#393A34">=</span><span class="token operator" style="color:#393A34">&lt;</span><span class="token plain">value-of-mock-hash</span><span class="token operator" style="color:#393A34">&gt;</span><span class="token plain"> </span><span class="token function" style="color:#d73a49">docker</span><span class="token plain"> compose up </span><span class="token parameter variable" style="color:#36acaa">-d</span><br></div></code></pre></div></div>
+<p><strong>Windows (PowerShell)</strong></p>
+<div class="language-powershell codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-powershell codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">cd labs\transactions-service</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">$env:MOCK_PATH_ID = &quot;&lt;value-of-mock-hash&gt;&quot;</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">docker compose up -d</span><br></div></code></pre></div></div>
+<blockquote>
+<p>If you reopen PowerShell later, set <code>$env:MOCK_PATH_ID</code> again. To persist the value in a file, copy <code>.env.example</code> to <code>.env</code> and paste after <code>MOCK_PATH_ID=</code>. (<code>.env</code> is in <code>.gitignore</code> and will not be committed.)</p>
+</blockquote>
+<p>Mockbin + Redis, the <code>transactions-api</code> container, and HashiCorp Vault start together.</p>
+<div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token function" style="color:#d73a49">docker</span><span class="token plain"> compose </span><span class="token function" style="color:#d73a49">ps</span><br></div></code></pre></div></div>
+<p><img decoding="async" loading="lazy" alt="Compose running" src="/kong-insomnia-dev-workshop/en/assets/images/module-08-7-78a1bb7bf93ede8431fc8d21cec9acb0.png" width="2408" height="1102" class="img_ev3q"></p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="8-activate-mock-routes-and-set-the-environment">8. Activate Mock routes and set the environment<a href="#8-activate-mock-routes-and-set-the-environment" class="hash-link" aria-label="Direct link to 8. Activate Mock routes and set the environment" title="Direct link to 8. Activate Mock routes and set the environment" translate="no">​</a></h3>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="8-1-activate-mock-routes-test">8-1. Activate Mock routes (Test)<a href="#8-1-activate-mock-routes-test" class="hash-link" aria-label="Direct link to 8-1. Activate Mock routes (Test)" title="Direct link to 8-1. Activate Mock routes (Test)" translate="no">​</a></h4>
+<p>Routes on the Mock server only respond from Mockbin after you click <strong>Test</strong>.</p>
+<ol>
+<li class="">In <code>accounts-service-mock</code>, select each route and click <strong>Test</strong> (all 6).</li>
+<li class="">Confirm each route returns <code>200 OK</code> with the Mock response body.</li>
+</ol>
+<p><img decoding="async" loading="lazy" alt="Activate Mock routes with Test" src="/kong-insomnia-dev-workshop/en/assets/images/module-08-8-1-cd87872d86261c84425e38aaf3cda7b5.png" width="3336" height="1732" class="img_ev3q"></p>
+<blockquote>
+<p>The <code>account_id</code> in <strong>Mock Body</strong> is the <code>accountId</code> you use in 8-2 (example: <code>d08c6647-68bb-424a-a269-23bcaff1fd98</code>). You can also read it from the Show URL path (<code>/accounts/&lt;UUID&gt;/credit</code>).</p>
+</blockquote>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="8-2-add-accountid-to-the-transactions-service-environment">8-2. Add <code>accountId</code> to the transactions-service environment<a href="#8-2-add-accountid-to-the-transactions-service-environment" class="hash-link" aria-label="Direct link to 8-2-add-accountid-to-the-transactions-service-environment" title="Direct link to 8-2-add-accountid-to-the-transactions-service-environment" translate="no">​</a></h4>
+<ol>
+<li class="">Open the <code>transactions-service</code> <strong>Collection</strong> tab.</li>
+<li class="">Edit <strong>OpenAPI env localhost:8082</strong> and add <code>accountId</code>. The value must match the UUID in the Mock route path <strong>exactly</strong>.</li>
+</ol>
+<div class="language-json codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-json codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token punctuation" style="color:#393A34">{</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">  </span><span class="token property" style="color:#36acaa">&quot;scheme&quot;</span><span class="token operator" style="color:#393A34">:</span><span class="token plain"> </span><span class="token string" style="color:#e3116c">&quot;http&quot;</span><span class="token punctuation" style="color:#393A34">,</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">  </span><span class="token property" style="color:#36acaa">&quot;host&quot;</span><span class="token operator" style="color:#393A34">:</span><span class="token plain"> </span><span class="token string" style="color:#e3116c">&quot;localhost:8082&quot;</span><span class="token punctuation" style="color:#393A34">,</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">  </span><span class="token property" style="color:#36acaa">&quot;accountId&quot;</span><span class="token operator" style="color:#393A34">:</span><span class="token plain"> </span><span class="token string" style="color:#e3116c">&quot;&lt;UUID from the Mock route path&gt;&quot;</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain"></span><span class="token punctuation" style="color:#393A34">}</span><br></div></code></pre></div></div>
+<ol start="3">
+<li class="">Select environment <strong>OpenAPI env localhost:8082</strong>.</li>
+</ol>
+<p><img decoding="async" loading="lazy" alt="Confirm AccountId" src="/kong-insomnia-dev-workshop/en/assets/images/module-08-8-2-6a49b16628de1834d5c2adb3c7d64760.png" width="3336" height="1732" class="img_ev3q"></p>
+<p><img decoding="async" loading="lazy" alt="Edit Env" src="/kong-insomnia-dev-workshop/en/assets/images/module-08-8-3-0aee4782b5ed742911e5d34164306618.png" width="3336" height="1732" class="img_ev3q"></p>
+<p><img decoding="async" loading="lazy" alt="Add AccountId to Env" src="/kong-insomnia-dev-workshop/en/assets/images/module-08-8-4-7fc521db479d301b937109d75ae4800b.png" width="3336" height="1732" class="img_ev3q"></p>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="8-3-send-the-requests">8-3. Send the requests<a href="#8-3-send-the-requests" class="hash-link" aria-label="Direct link to 8-3. Send the requests" title="Direct link to 8-3. Send the requests" translate="no">​</a></h4>
+<p>Run the <code>transactions-service</code> collection requests in order. All of them talk to the Mock <code>accounts-service</code>.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Request</th><th>Expected result</th></tr></thead><tbody><tr><td>Check service health</td><td><code>200 OK</code> (Accounts dependency healthy)</td></tr><tr><td>Create new transaction credit</td><td><code>201 Created</code></td></tr><tr><td>Create new transaction debit</td><td><code>201 Created</code></td></tr><tr><td>Retrieve account transactions</td><td><code>200 OK</code>, list of the transactions just recorded</td></tr></tbody></table>
+<p><img decoding="async" loading="lazy" alt="Run transactions-service requests" src="/kong-insomnia-dev-workshop/en/assets/images/module-08-8-5-434391a195ad7d6b767bf0287073e0a5.png" width="3336" height="1732" class="img_ev3q"></p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="9-commit-and-merge-into-main">9. Commit and merge into <code>main</code><a href="#9-commit-and-merge-into-main" class="hash-link" aria-label="Direct link to 9-commit-and-merge-into-main" title="Direct link to 9-commit-and-merge-into-main" translate="no">​</a></h3>
+<ol>
+<li class="">
+<p>In <strong>Git(Sync)</strong> → <strong>Commit</strong>, Stage changed files (<code>transactions-service.yaml</code> and others) and <strong>Commit and push</strong> with:</p>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">chore: update environment to work with mocked accounts service</span><br></div></code></pre></div></div>
+</li>
+<li class="">
+<p>Open <strong>Git(Sync)</strong> → <strong>Commit</strong> again and confirm <strong>no files remain</strong>. If anything is left, commit and Push as in step 1. (In this module, commit every change before moving to <code>main</code>.)</p>
+</li>
+<li class="">
+<p><strong>Git(Sync)</strong> → <strong>Branches</strong>, then <strong>Checkout</strong> <code>main</code>.</p>
+</li>
+<li class="">
+<p>After switching to <code>main</code>, Insomnia may resurface the files you just wrote as changes. Open <strong>Git(Sync)</strong> → <strong>Commit</strong> and <strong>Discard</strong> every file (back-arrow icon beside each file). The list must be empty before you can merge.</p>
+</li>
+<li class="">
+<p>Back in <strong>Branches</strong>, click <strong>Merge</strong> on <code>feature/add-mock-server</code>.</p>
+</li>
+<li class="">
+<p><strong>Git(Sync)</strong> → <strong>Push</strong> to update remote <code>main</code>.</p>
+</li>
+</ol>
+<blockquote>
+<p><strong>If you see &quot;You have uncommitted changes in your working tree&quot;:</strong> before merging, close and reopen <strong>Commit</strong> and confirm the list is empty; if not, Discard again. If the error persists and <strong>Branches</strong> shows <code>main</code> already at the same commit as <code>feature/add-mock-server</code> (<code>chore: update environment to work with mocked accounts service</code>), the merge is done—go straight to Push.</p>
+<p><strong>Never do this:</strong> do not commit while Commit shows files such as <code>accounts-service-mock.yaml</code> as <strong>Deleted</strong>. Committing the deletion removes Mock config from <code>main</code>. Discard those entries instead.</p>
+</blockquote>
+<blockquote>
+<p>Module 09 uses Vault from the same Compose stack, so <strong>leave the stack running</strong>.</p>
+</blockquote>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="troubleshooting">Troubleshooting<a href="#troubleshooting" class="hash-link" aria-label="Direct link to Troubleshooting" title="Direct link to Troubleshooting" translate="no">​</a></h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Symptom</th><th>Cause and fix</th></tr></thead><tbody><tr><td><strong>Test</strong> fails on a Mock route</td><td>Confirm Mockbin (<code>http://localhost:8080</code>) is up. Check <code>account-service-mock</code> with <code>docker compose ps</code>.</td></tr><tr><td>transactions requests return <code>404</code> or <code>500</code></td><td><code>accountId</code> does not match the Mock route path UUID. Fix the value in 8-2.</td></tr><tr><td>health shows Accounts dependency DOWN</td><td>You did not <strong>Test</strong> <code>/health</code> in 8-1, or <code>MOCK_PATH_ID</code> is wrong (include the <code>mock_</code> prefix). Fix the value and rerun <code>docker compose up -d</code>.</td></tr><tr><td><code>MOCK_PATH_ID</code> variable warning</td><td>You ran <code>docker compose up</code> without setting the value as in step 7. Set it and start again.</td></tr><tr><td>Mock server file missing from the repo</td><td>Confirm step 4 Folder was <code>labs/transactions-service/mocks</code>.</td></tr></tbody></table>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="verification">Verification<a href="#verification" class="hash-link" aria-label="Direct link to Verification" title="Direct link to Verification" translate="no">​</a></h2>
+<ul>
+<li class=""><code>accounts-service-mock</code> Mock server is stored under <code>labs/transactions-service/mocks/</code> and committed to Git</li>
+<li class="">Six Mock routes (<code>/accounts</code> POST·GET, credit, debit, <code>/accounts/{id}</code> GET, <code>/health</code>) are filled from real responses</li>
+<li class=""><code>docker compose ps</code> shows <code>transactions</code>, <code>account-service-mock</code>, <code>redis</code>, and <code>vault</code> running</li>
+<li class="">Without <code>accounts-service</code>, transactions credit / debit / list succeed (<code>accountId</code> matches the Mock)</li>
+<li class=""><code>feature/add-mock-server</code> is merged into <code>main</code> and pushed</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="wrap-up">Wrap-up<a href="#wrap-up" class="hash-link" aria-label="Direct link to Wrap-up" title="Direct link to Wrap-up" translate="no">​</a></h2>
+<ul>
+<li class="">You built a <strong>self-hosted Mock</strong> with Insomnia and Mockbin.</li>
+<li class="">You filled <strong>Mock routes</strong> from real requests.</li>
+<li class="">You <strong>versioned</strong> Mock configuration in Git.</li>
+<li class=""><strong>Local development</strong> works without the upstream <code>accounts-service</code>.</li>
+</ul></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col noPrint_WFHX"><a href="https://github.com/Great-Stone-Kong/kong-insomnia-dev-workshop/tree/main/website/docs/module-08-mocking/index.md" target="_blank" rel="noopener noreferrer" class="theme-edit-this-page"><svg fill="currentColor" height="20" width="20" viewBox="0 0 40 40" class="iconEdit_Z9Sw" aria-hidden="true"><g><path d="m34.5 11.7l-3 3.1-6.3-6.3 3.1-3q0.5-0.5 1.2-0.5t1.1 0.5l3.9 3.9q0.5 0.4 0.5 1.1t-0.5 1.2z m-29.5 17.1l18.4-18.5 6.3 6.3-18.4 18.4h-6.3v-6.2z"></path></g></svg>Edit this page</a></div><div class="col lastUpdated_JAkA"></div></div></footer></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Docs pages"><a class="pagination-nav__link pagination-nav__link--prev" href="/kong-insomnia-dev-workshop/en/docs/module-07-inso-cicd/"><div class="pagination-nav__sublabel">Previous</div><div class="pagination-nav__label">CI/CD Testing with Inso CLI</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/kong-insomnia-dev-workshop/en/docs/module-09-secrets-collaboration/"><div class="pagination-nav__sublabel">Next</div><div class="pagination-nav__label">Secrets and Secure Collaboration</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_bqdL thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#purpose" class="table-of-contents__link toc-highlight">Purpose</a></li><li><a href="#prerequisites" class="table-of-contents__link toc-highlight">Prerequisites</a></li><li><a href="#mocking-overview" class="table-of-contents__link toc-highlight">Mocking overview</a></li><li><a href="#lab" class="table-of-contents__link toc-highlight">Lab</a></li><li><a href="#steps" class="table-of-contents__link toc-highlight">Steps</a><ul><li><a href="#1-create-a-feature-branch" class="table-of-contents__link toc-highlight">1. Create a feature branch</a></li><li><a href="#2-confirm-accounts-service-is-running" class="table-of-contents__link toc-highlight">2. Confirm accounts-service is running</a></li><li><a href="#3-confirm-the-transactions-service-collection" class="table-of-contents__link toc-highlight">3. Confirm the transactions-service collection</a></li><li><a href="#4-create-the-mock-server" class="table-of-contents__link toc-highlight">4. Create the Mock server</a></li><li><a href="#5-fill-mock-routes-real-request--mock" class="table-of-contents__link toc-highlight">5. Fill Mock routes (real request → Mock)</a></li><li><a href="#6-copy-the-mock-id" class="table-of-contents__link toc-highlight">6. Copy the Mock ID</a></li><li><a href="#7-start-the-stack-with-the-mock-id" class="table-of-contents__link toc-highlight">7. Start the stack with the Mock ID</a></li><li><a href="#8-activate-mock-routes-and-set-the-environment" class="table-of-contents__link toc-highlight">8. Activate Mock routes and set the environment</a></li><li><a href="#9-commit-and-merge-into-main" class="table-of-contents__link toc-highlight">9. Commit and merge into <code>main</code></a></li></ul></li><li><a href="#troubleshooting" class="table-of-contents__link toc-highlight">Troubleshooting</a></li><li><a href="#verification" class="table-of-contents__link toc-highlight">Verification</a></li><li><a href="#wrap-up" class="table-of-contents__link toc-highlight">Wrap-up</a></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Docs</div><ul class="footer__items clean-list"><li class="footer__item"><a class="footer__link-item" href="/kong-insomnia-dev-workshop/en/docs/intro/">Intro</a></li><li class="footer__item"><a class="footer__link-item" href="/kong-insomnia-dev-workshop/en/docs/module-01-introduction/">Module 01</a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">More</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://github.com/Great-Stone-Kong/kong-insomnia-dev-workshop" target="_blank" rel="noopener noreferrer" class="footer__link-item">GitHub<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://github.com/Great-Stone-Kong/kong-insomnia-dev-workshop/tree/main/labs" target="_blank" rel="noopener noreferrer" class="footer__link-item">Labs<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div></div><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2026 Great-Stone-Kong. Built with Docusaurus.</div></div></div></footer></div>
+</body>
+</html>

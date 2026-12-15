@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en" dir="ltr" class="docs-wrapper plugin-docs plugin-id-default docs-version-current docs-doc-page docs-doc-id-module-09-secrets-collaboration/index" data-has-hydrated="false">
+<head>
+<meta charset="UTF-8">
+<meta name="generator" content="Docusaurus v3.10.2">
+<title data-rh="true">Secrets and Secure Collaboration | Kong Insomnia Developer Workshop</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="https://great-stone-kong.github.io/kong-insomnia-dev-workshop/en/img/kong-logomark.png"><meta data-rh="true" name="twitter:image" content="https://great-stone-kong.github.io/kong-insomnia-dev-workshop/en/img/kong-logomark.png"><meta data-rh="true" property="og:url" content="https://great-stone-kong.github.io/kong-insomnia-dev-workshop/en/docs/module-09-secrets-collaboration/"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" property="og:locale:alternate" content="ko"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Secrets and Secure Collaboration | Kong Insomnia Developer Workshop"><meta data-rh="true" name="description" content="Academy code: KDLL-239"><meta data-rh="true" property="og:description" content="Academy code: KDLL-239"><link data-rh="true" rel="icon" href="/kong-insomnia-dev-workshop/en/img/favicon.png"><link data-rh="true" rel="canonical" href="https://great-stone-kong.github.io/kong-insomnia-dev-workshop/en/docs/module-09-secrets-collaboration/"><link data-rh="true" rel="alternate" href="https://great-stone-kong.github.io/kong-insomnia-dev-workshop/docs/module-09-secrets-collaboration/" hreflang="ko"><link data-rh="true" rel="alternate" href="https://great-stone-kong.github.io/kong-insomnia-dev-workshop/en/docs/module-09-secrets-collaboration/" hreflang="en"><link data-rh="true" rel="alternate" href="https://great-stone-kong.github.io/kong-insomnia-dev-workshop/docs/module-09-secrets-collaboration/" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Secrets and Secure Collaboration","item":"https://great-stone-kong.github.io/kong-insomnia-dev-workshop/en/docs/module-09-secrets-collaboration/"}]}</script><link rel="stylesheet" href="/kong-insomnia-dev-workshop/en/assets/css/styles.ef68edb7.css">
+<script src="/kong-insomnia-dev-workshop/en/assets/js/runtime~main.7035426d.js" defer="defer"></script>
+<script src="/kong-insomnia-dev-workshop/en/assets/js/main.02e0436f.js" defer="defer"></script>
+</head>
+<body>
+<svg style="display: none;"><defs>
+<symbol id="theme-svg-external-link" viewBox="0 0 24 24"><path fill="currentColor" d="M21 13v10h-21v-19h12v2h-10v15h17v-8h2zm3-12h-10.988l4.035 4-6.977 7.07 2.828 2.828 6.977-7.07 4.125 4.172v-11z"/></symbol>
+</defs></svg>
+<script>!function(){var t=function(){try{return new URLSearchParams(window.location.search).get("docusaurus-theme")}catch(t){}}()||function(){try{return window.localStorage.getItem("theme")}catch(t){}}();document.documentElement.setAttribute("data-theme",t||(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")),document.documentElement.setAttribute("data-theme-choice",t||"system")}(),function(){try{const c=new URLSearchParams(window.location.search).entries();for(var[t,e]of c)if(t.startsWith("docusaurus-data-")){var a=t.replace("docusaurus-data-","data-");document.documentElement.setAttribute(a,e)}}catch(t){}}()</script><div id="__docusaurus"><link rel="preload" as="image" href="/kong-insomnia-dev-workshop/en/img/kong-logomark.png"><div role="region" aria-label="Skip to main content"><a class="skipToContent_fXgn" href="#__docusaurus_skipToContent_fallback">Skip to main content</a></div><nav aria-label="Main" class="theme-layout-navbar navbar navbar--fixed-top"><div class="navbar__inner"><div class="theme-layout-navbar-left navbar__items"><button aria-label="Toggle navigation bar" aria-expanded="false" class="navbar__toggle clean-btn" type="button"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-miterlimit="10" stroke-width="2" d="M4 7h22M4 15h22M4 23h22"></path></svg></button><a class="navbar__brand" href="/kong-insomnia-dev-workshop/en/"><div class="navbar__logo"><img src="/kong-insomnia-dev-workshop/en/img/kong-logomark.png" alt="Kong" class="themedComponent_mlkZ themedComponent--light_NVdE"><img src="/kong-insomnia-dev-workshop/en/img/kong-logomark.png" alt="Kong" class="themedComponent_mlkZ themedComponent--dark_xIcU"></div><b class="navbar__title text--truncate">Kong Insomnia Developer Workshop</b></a><a aria-current="page" class="navbar__item navbar__link navbar__link--active" href="/kong-insomnia-dev-workshop/en/docs/intro/">Labs</a></div><div class="theme-layout-navbar-right navbar__items navbar__items--right"><div class="navbar__item dropdown dropdown--hoverable dropdown--right"><a href="#" aria-haspopup="true" aria-expanded="false" role="button" class="navbar__link"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" class="iconLanguage_nlXk"><path fill="currentColor" d="M12.87 15.07l-2.54-2.51.03-.03c1.74-1.94 2.98-4.17 3.71-6.53H17V4h-7V2H8v2H1v1.99h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7l1.62-4.33L19.12 17h-3.24z"></path></svg>English</a><ul class="dropdown__menu"><li><a href="/kong-insomnia-dev-workshop/docs/module-09-secrets-collaboration/" target="_self" rel="noopener noreferrer" class="dropdown__link" lang="ko">한국어</a></li><li><a href="/kong-insomnia-dev-workshop/en/docs/module-09-secrets-collaboration/" target="_self" rel="noopener noreferrer" class="dropdown__link dropdown__link--active" lang="en">English</a></li></ul></div><a href="https://github.com/Great-Stone-Kong/kong-insomnia-dev-workshop" target="_blank" rel="noopener noreferrer" class="navbar__item navbar__link">GitHub<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a><div class="toggle_vylO colorModeToggle_DEke"><button class="clean-btn toggleButton_gllP toggleButtonDisabled_aARS" type="button" disabled="" title="system mode" aria-label="Switch between dark and light mode (currently system mode)"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_g3eP lightToggleIcon_pyhR"><path fill="currentColor" d="M12,9c1.65,0,3,1.35,3,3s-1.35,3-3,3s-3-1.35-3-3S10.35,9,12,9 M12,7c-2.76,0-5,2.24-5,5s2.24,5,5,5s5-2.24,5-5 S14.76,7,12,7L12,7z M2,13l2,0c0.55,0,1-0.45,1-1s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S1.45,13,2,13z M20,13l2,0c0.55,0,1-0.45,1-1 s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S19.45,13,20,13z M11,2v2c0,0.55,0.45,1,1,1s1-0.45,1-1V2c0-0.55-0.45-1-1-1S11,1.45,11,2z M11,20v2c0,0.55,0.45,1,1,1s1-0.45,1-1v-2c0-0.55-0.45-1-1-1C11.45,19,11,19.45,11,20z M5.99,4.58c-0.39-0.39-1.03-0.39-1.41,0 c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0s0.39-1.03,0-1.41L5.99,4.58z M18.36,16.95 c-0.39-0.39-1.03-0.39-1.41,0c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0c0.39-0.39,0.39-1.03,0-1.41 L18.36,16.95z M19.42,5.99c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06c-0.39,0.39-0.39,1.03,0,1.41 s1.03,0.39,1.41,0L19.42,5.99z M7.05,18.36c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06 c-0.39,0.39-0.39,1.03,0,1.41s1.03,0.39,1.41,0L7.05,18.36z"></path></svg><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_g3eP darkToggleIcon_wfgR"><path fill="currentColor" d="M9.37,5.51C9.19,6.15,9.1,6.82,9.1,7.5c0,4.08,3.32,7.4,7.4,7.4c0.68,0,1.35-0.09,1.99-0.27C17.45,17.19,14.93,19,12,19 c-3.86,0-7-3.14-7-7C5,9.07,6.81,6.55,9.37,5.51z M12,3c-4.97,0-9,4.03-9,9s4.03,9,9,9s9-4.03,9-9c0-0.46-0.04-0.92-0.1-1.36 c-0.98,1.37-2.58,2.26-4.4,2.26c-2.98,0-5.4-2.42-5.4-5.4c0-1.81,0.89-3.42,2.26-4.4C12.92,3.04,12.46,3,12,3L12,3z"></path></svg><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_g3eP systemToggleIcon_QzmC"><path fill="currentColor" d="m12 21c4.971 0 9-4.029 9-9s-4.029-9-9-9-9 4.029-9 9 4.029 9 9 9zm4.95-13.95c1.313 1.313 2.05 3.093 2.05 4.95s-0.738 3.637-2.05 4.95c-1.313 1.313-3.093 2.05-4.95 2.05v-14c1.857 0 3.637 0.737 4.95 2.05z"></path></svg></button></div><div class="navbarSearchContainer_Bca1"></div></div></div><div role="presentation" class="navbar-sidebar__backdrop"></div></nav><div id="__docusaurus_skipToContent_fallback" class="theme-layout-main main-wrapper mainWrapper_z2l0"><div class="docsWrapper_hBAB"><button aria-label="Scroll back to top" class="clean-btn theme-back-to-top-button backToTopButton_sjWU" type="button"></button><div class="docRoot_UBD9"><aside class="theme-doc-sidebar-container docSidebarContainer_YfHR"><div class="sidebarViewport_aRkj"><div class="sidebar_njMd"><nav aria-label="Docs sidebar" class="menu thin-scrollbar menu_SIkG"><ul class="theme-doc-sidebar-menu menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/kong-insomnia-dev-workshop/en/docs/intro/"><span class="linkLabel_WmDU">Workshop overview</span></a></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret menu__link--active" role="button" aria-expanded="true" href="/kong-insomnia-dev-workshop/en/docs/module-01-introduction/"><span class="categoryLinkLabel_W154">Modules</span></a></div><ul class="menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/kong-insomnia-dev-workshop/en/docs/module-01-introduction/"><span class="linkLabel_WmDU">Introduction to Kong Insomnia</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/kong-insomnia-dev-workshop/en/docs/module-02-project-setup-git/"><span class="linkLabel_WmDU">Project Setup and Git Integration</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/kong-insomnia-dev-workshop/en/docs/module-03-api-design/"><span class="linkLabel_WmDU">Designing an API Specification</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/kong-insomnia-dev-workshop/en/docs/module-04-collections-scripting/"><span class="linkLabel_WmDU">Collections and Scripting</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/kong-insomnia-dev-workshop/en/docs/module-05-testing/"><span class="linkLabel_WmDU">Testing APIs</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/kong-insomnia-dev-workshop/en/docs/module-06-spectral-linting/"><span class="linkLabel_WmDU">Custom Linting with Spectral</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/kong-insomnia-dev-workshop/en/docs/module-07-inso-cicd/"><span class="linkLabel_WmDU">CI/CD Testing with Inso CLI</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/kong-insomnia-dev-workshop/en/docs/module-08-mocking/"><span class="linkLabel_WmDU">Mocking with Insomnia</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link menu__link--active" aria-current="page" tabindex="0" href="/kong-insomnia-dev-workshop/en/docs/module-09-secrets-collaboration/"><span class="linkLabel_WmDU">Secrets and Secure Collaboration</span></a></li></ul></li></ul></nav></div></div></aside><main class="docMainContainer_TBSr"><div class="container padding-top--md padding-bottom--lg"><div class="row"><div class="col docItemCol_VOVn"><div class="docItemContainer_Djhp"><article><nav class="theme-doc-breadcrumbs breadcrumbsContainer_Z_bl" aria-label="Breadcrumbs"><ul class="breadcrumbs"><li class="breadcrumbs__item"><a aria-label="Home page" class="breadcrumbs__link" href="/kong-insomnia-dev-workshop/en/"><svg viewBox="0 0 24 24" class="breadcrumbHomeIcon_YNFT"><path d="M10 19v-5h4v5c0 .55.45 1 1 1h3c.55 0 1-.45 1-1v-7h1.7c.46 0 .68-.57.33-.87L12.67 3.6c-.38-.34-.96-.34-1.34 0l-8.36 7.53c-.34.3-.13.87.33.87H5v7c0 .55.45 1 1 1h3c.55 0 1-.45 1-1z" fill="currentColor"></path></svg></a></li><li class="breadcrumbs__item"><span class="breadcrumbs__link">Modules</span></li><li class="breadcrumbs__item breadcrumbs__item--active"><span class="breadcrumbs__link">Secrets and Secure Collaboration</span></li></ul></nav><div class="tocCollapsible_ETCw theme-doc-toc-mobile tocMobile_ITEo"><button type="button" class="clean-btn tocCollapsibleButton_TO0P">On this page</button></div><div class="theme-doc-markdown markdown"><header><h1>Secrets and Secure Collaboration</h1></header><p>Academy code: <code>KDLL-239</code></p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="purpose">Purpose<a href="#purpose" class="hash-link" aria-label="Direct link to Purpose" title="Direct link to Purpose" translate="no">​</a></h2>
+<p>Learn how to handle API keys and tokens without storing them in plaintext or committing them to Git. Compare Insomnia <strong>local secret environment variables</strong> with an <strong>external Vault (HashiCorp Vault, AppRole auth)</strong>, inject a Vault-managed API key into <code>transactions-service</code> collection requests, then commit safely without secret values.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="prerequisites">Prerequisites<a href="#prerequisites" class="hash-link" aria-label="Direct link to Prerequisites" title="Direct link to Prerequisites" translate="no">​</a></h2>
+<ul>
+<li class="">Module 08 complete (<code>feature/add-mock-server</code> merged into <code>main</code> and pushed)</li>
+<li class="">Insomnia <strong>13.5.0</strong></li>
+<li class="">Docker (Compose stack from Module 08; confirm the <code>vault</code> container in step 3 below)</li>
+<li class="">PowerShell on Windows; Terminal on macOS/Linux</li>
+</ul>
+<p>You do not need a new repository. Keep using the same Insomnia project from Module 08 and the <code>transactions-service</code> collection (<code>labs/transactions-service/api/transactions-service.yaml</code>).</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="why-secret-management-matters">Why secret management matters<a href="#why-secret-management-matters" class="hash-link" aria-label="Direct link to Why secret management matters" title="Direct link to Why secret management matters" translate="no">​</a></h2>
+<p>API keys, tokens, and credentials must <strong>not be stored in plaintext or committed to source control</strong>. Insomnia provides:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Approach</th><th>Description</th><th>Team sharing</th></tr></thead><tbody><tr><td><strong>Local secret environment variables</strong></td><td>Stored <strong>encrypted</strong> on disk; values masked in the UI. For individual developers</td><td>Not possible (no Git sync or sharing)</td></tr><tr><td><strong>External Vault references</strong></td><td>Values fetched at runtime from an enterprise Vault (HashiCorp Vault and others)</td><td>Possible (Vault is the source of truth)</td></tr></tbody></table>
+<blockquote>
+<p>Local secrets cannot be shared. Use an external Vault for team collaboration.</p>
+</blockquote>
+<p>This module covers both approaches. External Vault uses <strong>HashiCorp Vault (on-premises) + AppRole auth</strong> on <code>transactions-service</code>.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="lab">Lab<a href="#lab" class="hash-link" aria-label="Direct link to Lab" title="Direct link to Lab" translate="no">​</a></h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Item</th><th>Value</th></tr></thead><tbody><tr><td>Compose Vault</td><td><code>http://localhost:8200</code> (<code>vault</code> in <code>labs/transactions-service/docker-compose.yaml</code>)</td></tr><tr><td>Init script</td><td><code>labs/transactions-service/vault-init.sh</code> (runs automatically when the Vault container starts)</td></tr><tr><td>Credential helper</td><td><code>labs/transactions-service/get-vault-creds.sh</code></td></tr><tr><td>KV secret path</td><td><code>secret/transactions-api/api-key</code> (key name <code>value</code>, value <code>super-secret-api-key</code>)</td></tr></tbody></table>
+<p><code>vault-init.sh</code> creates the KV secret, a read-only policy, and an AppRole (<code>transactions-role</code>).</p>
+<blockquote>
+<p>Compose Vault runs in <strong>dev mode</strong> (<code>VAULT_DEV_ROOT_TOKEN_ID=root</code>) for the <strong>local workshop demo only</strong>. Do not use a <code>root</code> token against shared, staging, or production Vault.</p>
+</blockquote>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="steps">Steps<a href="#steps" class="hash-link" aria-label="Direct link to Steps" title="Direct link to Steps" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="1-create-a-feature-branch">1. Create a feature branch<a href="#1-create-a-feature-branch" class="hash-link" aria-label="Direct link to 1. Create a feature branch" title="Direct link to 1. Create a feature branch" translate="no">​</a></h3>
+<ol>
+<li class="">In Insomnia, select the project that contains <code>transactions-service</code>.</li>
+<li class="">Open bottom-left <strong>Git(Sync)</strong> → <strong>Branches</strong>. (If <code>main</code> is not current, <strong>Pull</strong> first.)</li>
+<li class="">Enter <code>feature/vault-integration</code> as the new branch name and click <strong>Create</strong>. Insomnia switches to the new branch.</li>
+</ol>
+<p><img decoding="async" loading="lazy" alt="Create feature/vault-integration branch" src="/kong-insomnia-dev-workshop/en/assets/images/module-09-1-8643d0e08457762c35f2d9e5de63bf12.png" width="3336" height="1732" class="img_ev3q"></p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="2-local-secret-environment-variables-private-vault">2. Local secret environment variables (Private Vault)<a href="#2-local-secret-environment-variables-private-vault" class="hash-link" aria-label="Direct link to 2. Local secret environment variables (Private Vault)" title="Direct link to 2. Local secret environment variables (Private Vault)" translate="no">​</a></h3>
+<p>Insomnia supports a <strong>local secret environment</strong> for individual developers. Values are encrypted on disk, are not synced via Git or shared with others, and are masked in the UI.</p>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="2-1-generate-a-vault-key">2-1. Generate a Vault Key<a href="#2-1-generate-a-vault-key" class="hash-link" aria-label="Direct link to 2-1. Generate a Vault Key" title="Direct link to 2-1. Generate a Vault Key" translate="no">​</a></h4>
+<ol>
+<li class="">Open <strong>Preferences</strong> (on macOS: <strong>Insomnia → Settings</strong>) → <strong>General</strong> → <strong>Security</strong>.</li>
+<li class="">Click <strong>Generate Vault Key</strong>.</li>
+</ol>
+<ul>
+<li class="">With <strong>Save encrypted vault key locally</strong> on, the Vault Key stays on this machine; with it off, you must enter the key after every logout and login.</li>
+<li class="">If you <strong>lose this key, encrypted values are gone and must be re-entered</strong>, so store it safely.</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Generated Vault Key" src="/kong-insomnia-dev-workshop/en/assets/images/module-09-2-1-a1af8f2ee67f490c43fcab9c7715cfd7.png" width="3336" height="1732" class="img_ev3q"></p>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="2-2-create-a-secret-variable-in-a-private-sub-environment">2-2. Create a Secret variable in a Private Sub-Environment<a href="#2-2-create-a-secret-variable-in-a-private-sub-environment" class="hash-link" aria-label="Direct link to 2-2. Create a Secret variable in a Private Sub-Environment" title="Direct link to 2-2. Create a Secret variable in a Private Sub-Environment" translate="no">​</a></h4>
+<ol>
+<li class="">Open the environment editor for the <code>transactions-service</code> collection.</li>
+<li class="">Create a new <strong>Private Sub-Environment</strong>.</li>
+<li class="">Add a variable and set <strong>Type to <code>Secret</code></strong> (example name <code>demoToken</code>, any string value).</li>
+<li class="">In a request field, press <code>Control + Space</code> for autocomplete; you can reference it as <code>vault.&lt;variable-name&gt;</code>.</li>
+</ol>
+<p><img decoding="async" loading="lazy" alt="Environment settings" src="/kong-insomnia-dev-workshop/en/assets/images/module-09-2-2-a6a59fc4f620782af820d81b45e8d298.png" width="3336" height="1732" class="img_ev3q"></p>
+<p><img decoding="async" loading="lazy" alt="Private Sub-Environment and Secret variable" src="/kong-insomnia-dev-workshop/en/assets/images/module-09-2-3-ec978a30b86c39d6f90b19f603ba04fe.png" width="3336" height="1732" class="img_ev3q"></p>
+<blockquote>
+<p>This approach works <strong>only on your machine</strong>. Secrets that must be shared with the team use the external Vault approach below. Later steps do not use this variable—confirm it works and move on.</p>
+</blockquote>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="3-confirm-local-hashicorp-vault-and-fetch-credentials">3. Confirm local HashiCorp Vault and fetch credentials<a href="#3-confirm-local-hashicorp-vault-and-fetch-credentials" class="hash-link" aria-label="Direct link to 3. Confirm local HashiCorp Vault and fetch credentials" title="Direct link to 3. Confirm local HashiCorp Vault and fetch credentials" translate="no">​</a></h3>
+<p>If you ran <code>docker compose up -d</code> in Module 08, the <code>vault</code> container is already running. Confirm from <code>labs/transactions-service</code> in your cloned repository.</p>
+<div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token function" style="color:#d73a49">docker</span><span class="token plain"> compose </span><span class="token function" style="color:#d73a49">ps</span><br></div></code></pre></div></div>
+<p>If <code>vault</code> is missing, start Vault alone (no <code>MOCK_PATH_ID</code> required):</p>
+<div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token function" style="color:#d73a49">docker</span><span class="token plain"> compose up </span><span class="token parameter variable" style="color:#36acaa">-d</span><span class="token plain"> vault</span><br></div></code></pre></div></div>
+<p>Compose Vault already has the <code>secret/transactions-api/api-key</code> secret and AppRole. Fetch the <strong>Role ID and Secret ID</strong>.</p>
+<p><strong>macOS / Linux</strong> (requires <code>curl</code>, <code>jq</code>)</p>
+<div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">./get-vault-creds.sh</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain"></span><span class="token comment" style="color:#999988;font-style:italic"># role-id: 1e90574e-2d87-0bb2-5efb-46692083d872</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain"></span><span class="token comment" style="color:#999988;font-style:italic"># secret-id: 3256202a-d9d3-b284-e2c8-37dd91911928</span><br></div></code></pre></div></div>
+<p><strong>Windows (PowerShell)</strong></p>
+<div class="language-powershell codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-powershell codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">$h = @{ &quot;X-Vault-Token&quot; = &quot;root&quot; }</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">$role   = Invoke-RestMethod -Headers $h &quot;http://localhost:8200/v1/auth/approle/role/transactions-role/role-id&quot;</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">$secret = Invoke-RestMethod -Method Post -Headers $h &quot;http://localhost:8200/v1/auth/approle/role/transactions-role/secret-id&quot;</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">&quot;role-id:   $($role.data.role_id)&quot;</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">&quot;secret-id: $($secret.data.secret_id)&quot;</span><br></div></code></pre></div></div>
+<p>Note both values for the next step. They differ per person and per run.</p>
+<blockquote>
+<p>Each newly issued <code>secret-id</code> is different and valid for <strong>60 minutes</strong>. When it expires, run the command again and update the value. Do not expose Role ID / Secret ID in chat, commits, or screenshots.</p>
+</blockquote>
+<p><img decoding="async" loading="lazy" alt="Fetch Role ID and Secret ID" src="/kong-insomnia-dev-workshop/en/assets/images/module-09-3-0e87498dcc1b990229047249269b2c7b.png" width="2408" height="456" class="img_ev3q"></p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="4-add-hashicorp-vault-credentials-in-insomnia">4. Add HashiCorp Vault credentials in Insomnia<a href="#4-add-hashicorp-vault-credentials-in-insomnia" class="hash-link" aria-label="Direct link to 4. Add HashiCorp Vault credentials in Insomnia" title="Direct link to 4. Add HashiCorp Vault credentials in Insomnia" translate="no">​</a></h3>
+<ol>
+<li class="">
+<p>Open <strong>Preferences</strong> (macOS: <strong>Insomnia → Settings</strong>) → <strong>Credentials</strong>.</p>
+</li>
+<li class="">
+<p>Under <strong>Service Provider Credential List</strong>, choose <strong>Add Credential</strong> → <strong>HashiCorp Vault</strong>.</p>
+</li>
+<li class="">
+<p>Enter:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody><tr><td>Credential Name</td><td><code>local-hcv</code></td></tr><tr><td>System Type</td><td><strong>On-Premises</strong></td></tr><tr><td>Auth Method</td><td><strong>AppRole</strong></td></tr><tr><td>Server Address</td><td><code>http://localhost:8200</code></td></tr><tr><td>Role Id</td><td><code>role-id</code> from step 3</td></tr><tr><td>Secret Id</td><td><code>secret-id</code> from step 3</td></tr></tbody></table>
+</li>
+<li class="">
+<p>Click <strong>Create</strong> to save.</p>
+</li>
+</ol>
+<p><img decoding="async" loading="lazy" src="/img/module-09/module-09-4-1.png" alt="Credentials → Add Credential → HashiCorp" class="img_ev3q"></p>
+<p><img decoding="async" loading="lazy" alt="Authenticate With HashiCorp settings" src="/kong-insomnia-dev-workshop/en/assets/images/module-09-4-2-8f43347815213ee96dcfe382402e633e.png" width="3336" height="1890" class="img_ev3q"></p>
+<p><img decoding="async" loading="lazy" alt="Confirm HashiCorp Vault Credential" src="/kong-insomnia-dev-workshop/en/assets/images/module-09-4-3-512f736b73d68c9e3ef37a6071e915cf.png" width="3336" height="1708" class="img_ev3q"></p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="5-reference-the-vault-secret-from-an-environment-variable">5. Reference the Vault secret from an environment variable<a href="#5-reference-the-vault-secret-from-an-environment-variable" class="hash-link" aria-label="Direct link to 5. Reference the Vault secret from an environment variable" title="Direct link to 5. Reference the Vault secret from an environment variable" translate="no">​</a></h3>
+<p>Create a variable on <code>transactions-service</code> environment <code>OpenAPI env localhost:8082</code> that points at the Vault value.</p>
+<ol>
+<li class="">
+<p>In the environment editor, add a new variable <code>api_key</code> on <code>OpenAPI env localhost:8082</code>.</p>
+</li>
+<li class="">
+<p>In the value field, press <code>Control + Space</code>, insert the <strong>External Vault - Link secret from external vault</strong> tag, then click the tag to open <strong>Edit Tag</strong>.</p>
+</li>
+<li class="">
+<p>Configure:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody><tr><td>Vault Service Provider</td><td><code>HashiCorp Vault</code></td></tr><tr><td>Credential For Vault Service Provider</td><td><code>local-hcv</code></td></tr><tr><td>KV Secret Engine Version</td><td><code>V2</code></td></tr><tr><td>Secret Mount Path</td><td><code>secret</code></td></tr><tr><td>Secret Path</td><td><code>transactions-api/api-key</code></td></tr><tr><td>Version</td><td>(leave empty)</td></tr><tr><td>Secret Key</td><td><code>value</code></td></tr></tbody></table>
+</li>
+<li class="">
+<p>If <strong>Live Preview</strong> shows <code>super-secret-api-key</code>, you are done. Click <strong>Done</strong>.</p>
+</li>
+</ol>
+<p><img decoding="async" loading="lazy" alt="Edit Tag settings and Live Preview" src="/kong-insomnia-dev-workshop/en/assets/images/module-09-5-1-dc9497dd0f4095fe752f0b7842baf7e8.png" width="3336" height="1708" class="img_ev3q"></p>
+<p><img decoding="async" loading="lazy" alt="Edit Tag settings and Live Preview" src="/kong-insomnia-dev-workshop/en/assets/images/module-09-5-2-4acaf89422ec65f12406ddb9561f3202.png" width="3336" height="1708" class="img_ev3q"></p>
+<p><img decoding="async" loading="lazy" alt="Edit Tag settings and Live Preview" src="/kong-insomnia-dev-workshop/en/assets/images/module-09-5-3-8697363e0f19387f958b253665919644.png" width="3336" height="1708" class="img_ev3q"></p>
+<p><img decoding="async" loading="lazy" alt="Edit Tag settings and Live Preview" src="/kong-insomnia-dev-workshop/en/assets/images/module-09-5-4-ba695329af16e8f38f765d21649584e2.png" width="3336" height="2692" class="img_ev3q"></p>
+<blockquote>
+<p>If Live Preview is empty or errors, the step 3 <code>secret-id</code> usually expired (60 minutes) or the Vault container is down. Issue a new <code>secret-id</code> and <strong>Edit Credential</strong> on <code>local-hcv</code> from step 4.</p>
+</blockquote>
+<p>You can also open Vault UI <a href="http://localhost:8200" target="_blank" rel="noopener noreferrer" class="">http://localhost:8200</a> with the root token and inspect the value.</p>
+<p><img decoding="async" loading="lazy" alt="Secret managed in Vault" src="/kong-insomnia-dev-workshop/en/assets/images/module-09-5-5-eb405220a531d3b8a50592fccd029f7b.png" width="3038" height="1546" class="img_ev3q"></p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="6-use-the-secret-on-a-request">6. Use the secret on a request<a href="#6-use-the-secret-on-a-request" class="hash-link" aria-label="Direct link to 6. Use the secret on a request" title="Direct link to 6. Use the secret on a request" translate="no">​</a></h3>
+<p>Update the <strong>Check service health</strong> (GET) request in the <code>transactions-service</code> collection.</p>
+<ol>
+<li class="">On the <strong>Collection</strong> tab, select <strong>Check service health</strong> (GET) under the <code>health</code> folder and open the <strong>Auth</strong> tab.</li>
+<li class="">Choose <strong>API Key</strong> from the dropdown.</li>
+<li class="">Key name: <code>X-BanKong-API-Key</code></li>
+<li class="">Value: <code>{{ _.api_key }}</code></li>
+<li class="">Add To: <strong>Header</strong></li>
+<li class="">Confirm the environment is <code>OpenAPI env localhost:8082</code> and click <strong>Send</strong>.</li>
+</ol>
+<p><img decoding="async" loading="lazy" alt="API Key on the Auth tab" src="/kong-insomnia-dev-workshop/en/assets/images/module-09-6-1-027d684c88aac3d77e41185da425edd2.png" width="3336" height="1734" class="img_ev3q"></p>
+<p><img decoding="async" loading="lazy" alt="API Key on the Auth tab" src="/kong-insomnia-dev-workshop/en/assets/images/module-09-6-2-1f2fe391a4780700a4f700fd08f56b4d.png" width="3336" height="1734" class="img_ev3q"></p>
+<ul>
+<li class="">The request succeeds (<code>200 OK</code>). The secret is injected at runtime and stays <strong>masked</strong> in the editor.</li>
+</ul>
+<p><img decoding="async" loading="lazy" src="/img/module-09/module-09-6-3.png" alt="Injected header in the Console" class="img_ev3q"></p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="7-commit-without-secrets-and-merge-into-main">7. Commit without secrets and merge into <code>main</code><a href="#7-commit-without-secrets-and-merge-into-main" class="hash-link" aria-label="Direct link to 7-commit-without-secrets-and-merge-into-main" title="Direct link to 7-commit-without-secrets-and-merge-into-main" translate="no">​</a></h3>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="7-1-commit">7-1. Commit<a href="#7-1-commit" class="hash-link" aria-label="Direct link to 7-1. Commit" title="Direct link to 7-1. Commit" translate="no">​</a></h4>
+<ol>
+<li class="">
+<p>Open <strong>Git(Sync)</strong> → <strong>Commit</strong>.</p>
+</li>
+<li class="">
+<p>Stage <code>transactions-service.yaml</code> and review the diff. You should see the API Key header settings (<code>authentication</code>) and the <code>api_key</code> variable, but <strong>not the real value (<code>super-secret-api-key</code>)</strong>. Vault settings are stored as an <strong>encrypted string</strong>.</p>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">refactor: use vault-managed API key in request headers</span><br></div></code></pre></div></div>
+</li>
+<li class="">
+<p>Enter that message and click <strong>Commit and push</strong>.</p>
+</li>
+</ol>
+<p><img decoding="async" loading="lazy" src="/img/module-09/module-09-7-1.png" alt="Confirm the commit diff has no secret values" class="img_ev3q"></p>
+<blockquote>
+<p>If the diff shows <code>super-secret-api-key</code>, Role ID, or Secret ID in plaintext, <strong>do not commit</strong>—recheck step 5.</p>
+</blockquote>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="7-2-merge-into-main">7-2. Merge into <code>main</code><a href="#7-2-merge-into-main" class="hash-link" aria-label="Direct link to 7-2-merge-into-main" title="Direct link to 7-2-merge-into-main" translate="no">​</a></h4>
+<p>Same approach as Module 08 step 9.</p>
+<ol>
+<li class="">Open <strong>Git(Sync)</strong> → <strong>Commit</strong> and confirm there are no remaining changed files.</li>
+<li class=""><strong>Git(Sync)</strong> → <strong>Branches</strong>, then <strong>Checkout</strong> <code>main</code>.</li>
+<li class="">If <strong>Commit</strong> shows files again, <strong>Discard</strong> them all (back-arrow icon beside each file).</li>
+<li class="">In <strong>Branches</strong>, click <strong>Merge</strong> on <code>feature/vault-integration</code>.</li>
+<li class=""><strong>Git(Sync)</strong> → <strong>Push</strong> to update remote <code>main</code>.</li>
+</ol>
+<blockquote>
+<p>If you see &quot;You have uncommitted changes in your working tree&quot;, confirm Commit is empty and Discard again. If <code>main</code> already matches <code>feature/vault-integration</code>, the merge is done—just Push.</p>
+</blockquote>
+<p><img decoding="async" loading="lazy" src="/img/module-09/module-09-7-2.png" alt="Merge into main and Push" class="img_ev3q"></p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="do-not-commit-these-to-git">Do not commit these to Git<a href="#do-not-commit-these-to-git" class="hash-link" aria-label="Direct link to Do not commit these to Git" title="Direct link to Do not commit these to Git" translate="no">​</a></h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Item</th><th>How to handle</th></tr></thead><tbody><tr><td>Vault <code>root</code> token, Role ID, Secret ID</td><td>Each person issues them with the script and enters them only in Insomnia Credentials. No chat or commits</td></tr><tr><td>Real secret values (API keys and so on)</td><td>Use Vault reference tags only</td></tr><tr><td>Vault Key (from Generate Vault Key)</td><td>Keep local only</td></tr><tr><td><code>.env</code> (for example <code>MOCK_PATH_ID</code>)</td><td>Keep <code>.gitignore</code></td></tr></tbody></table>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="troubleshooting">Troubleshooting<a href="#troubleshooting" class="hash-link" aria-label="Direct link to Troubleshooting" title="Direct link to Troubleshooting" translate="no">​</a></h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Symptom</th><th>Cause and fix</th></tr></thead><tbody><tr><td>Live Preview empty</td><td>Vault container is down or Secret ID expired (60 minutes). Run <code>docker compose up -d vault</code>, then update <code>local-hcv</code> with a new <code>secret-id</code>.</td></tr><tr><td>Auth error (permission denied)</td><td>Wrong Role ID/Secret ID paste, or Server Address is not <code>http://localhost:8200</code>.</td></tr><tr><td><code>get-vault-creds.sh</code> shows <code>jq: command not found</code></td><td>Install <code>jq</code> (<code>brew install jq</code>) or use the PowerShell commands.</td></tr><tr><td>Live Preview works but the request header is empty</td><td>Confirm Auth Value is <code>{{ _.api_key }}</code> and the environment is <code>OpenAPI env localhost:8082</code>.</td></tr></tbody></table>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="verification">Verification<a href="#verification" class="hash-link" aria-label="Direct link to Verification" title="Direct link to Verification" translate="no">​</a></h2>
+<ul>
+<li class="">Worked on <code>feature/vault-integration</code></li>
+<li class="">Generated a Vault Key and created a Secret variable in a Private Sub-Environment</li>
+<li class="">Created <code>local-hcv</code> credentials (HashiCorp Vault, AppRole) and saw <code>super-secret-api-key</code> in <code>api_key</code> <strong>Live Preview</strong></li>
+<li class=""><strong>Check service health</strong> injects <code>X-BanKong-API-Key</code> and returns <code>200 OK</code></li>
+<li class="">Commit diff has no real secret values</li>
+<li class="">Branch merged into <code>main</code> and pushed</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="wrap-up">Wrap-up<a href="#wrap-up" class="hash-link" aria-label="Direct link to Wrap-up" title="Direct link to Wrap-up" translate="no">​</a></h2>
+<ul>
+<li class="">You used Insomnia <strong>local secret management</strong>.</li>
+<li class="">You configured <strong>HashiCorp Vault</strong> with <strong>AppRole</strong> auth.</li>
+<li class="">You injected secrets into requests safely with <strong>Vault references</strong>.</li>
+<li class="">You committed <strong>without plaintext secrets</strong> in version control.</li>
+</ul></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col noPrint_WFHX"><a href="https://github.com/Great-Stone-Kong/kong-insomnia-dev-workshop/tree/main/website/docs/module-09-secrets-collaboration/index.md" target="_blank" rel="noopener noreferrer" class="theme-edit-this-page"><svg fill="currentColor" height="20" width="20" viewBox="0 0 40 40" class="iconEdit_Z9Sw" aria-hidden="true"><g><path d="m34.5 11.7l-3 3.1-6.3-6.3 3.1-3q0.5-0.5 1.2-0.5t1.1 0.5l3.9 3.9q0.5 0.4 0.5 1.1t-0.5 1.2z m-29.5 17.1l18.4-18.5 6.3 6.3-18.4 18.4h-6.3v-6.2z"></path></g></svg>Edit this page</a></div><div class="col lastUpdated_JAkA"></div></div></footer></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Docs pages"><a class="pagination-nav__link pagination-nav__link--prev" href="/kong-insomnia-dev-workshop/en/docs/module-08-mocking/"><div class="pagination-nav__sublabel">Previous</div><div class="pagination-nav__label">Mocking with Insomnia</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_bqdL thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#purpose" class="table-of-contents__link toc-highlight">Purpose</a></li><li><a href="#prerequisites" class="table-of-contents__link toc-highlight">Prerequisites</a></li><li><a href="#why-secret-management-matters" class="table-of-contents__link toc-highlight">Why secret management matters</a></li><li><a href="#lab" class="table-of-contents__link toc-highlight">Lab</a></li><li><a href="#steps" class="table-of-contents__link toc-highlight">Steps</a><ul><li><a href="#1-create-a-feature-branch" class="table-of-contents__link toc-highlight">1. Create a feature branch</a></li><li><a href="#2-local-secret-environment-variables-private-vault" class="table-of-contents__link toc-highlight">2. Local secret environment variables (Private Vault)</a></li><li><a href="#3-confirm-local-hashicorp-vault-and-fetch-credentials" class="table-of-contents__link toc-highlight">3. Confirm local HashiCorp Vault and fetch credentials</a></li><li><a href="#4-add-hashicorp-vault-credentials-in-insomnia" class="table-of-contents__link toc-highlight">4. Add HashiCorp Vault credentials in Insomnia</a></li><li><a href="#5-reference-the-vault-secret-from-an-environment-variable" class="table-of-contents__link toc-highlight">5. Reference the Vault secret from an environment variable</a></li><li><a href="#6-use-the-secret-on-a-request" class="table-of-contents__link toc-highlight">6. Use the secret on a request</a></li><li><a href="#7-commit-without-secrets-and-merge-into-main" class="table-of-contents__link toc-highlight">7. Commit without secrets and merge into <code>main</code></a></li></ul></li><li><a href="#do-not-commit-these-to-git" class="table-of-contents__link toc-highlight">Do not commit these to Git</a></li><li><a href="#troubleshooting" class="table-of-contents__link toc-highlight">Troubleshooting</a></li><li><a href="#verification" class="table-of-contents__link toc-highlight">Verification</a></li><li><a href="#wrap-up" class="table-of-contents__link toc-highlight">Wrap-up</a></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Docs</div><ul class="footer__items clean-list"><li class="footer__item"><a class="footer__link-item" href="/kong-insomnia-dev-workshop/en/docs/intro/">Intro</a></li><li class="footer__item"><a class="footer__link-item" href="/kong-insomnia-dev-workshop/en/docs/module-01-introduction/">Module 01</a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">More</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://github.com/Great-Stone-Kong/kong-insomnia-dev-workshop" target="_blank" rel="noopener noreferrer" class="footer__link-item">GitHub<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://github.com/Great-Stone-Kong/kong-insomnia-dev-workshop/tree/main/labs" target="_blank" rel="noopener noreferrer" class="footer__link-item">Labs<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div></div><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2026 Great-Stone-Kong. Built with Docusaurus.</div></div></div></footer></div>
+</body>
+</html>

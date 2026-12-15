@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="ko" dir="ltr" class="docs-wrapper plugin-docs plugin-id-default docs-version-current docs-doc-page docs-doc-id-module-09-secrets-collaboration/index" data-has-hydrated="false">
+<head>
+<meta charset="UTF-8">
+<meta name="generator" content="Docusaurus v3.10.2">
+<title data-rh="true">시크릿과 안전한 협업 | Kong Insomnia Developer Workshop</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="https://great-stone-kong.github.io/kong-insomnia-dev-workshop/img/kong-logomark.png"><meta data-rh="true" name="twitter:image" content="https://great-stone-kong.github.io/kong-insomnia-dev-workshop/img/kong-logomark.png"><meta data-rh="true" property="og:url" content="https://great-stone-kong.github.io/kong-insomnia-dev-workshop/docs/module-09-secrets-collaboration/"><meta data-rh="true" property="og:locale" content="ko"><meta data-rh="true" property="og:locale:alternate" content="en"><meta data-rh="true" name="docusaurus_locale" content="ko"><meta data-rh="true" name="docsearch:language" content="ko"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="시크릿과 안전한 협업 | Kong Insomnia Developer Workshop"><meta data-rh="true" name="description" content="Academy 코드: KDLL-239"><meta data-rh="true" property="og:description" content="Academy 코드: KDLL-239"><link data-rh="true" rel="icon" href="/kong-insomnia-dev-workshop/img/favicon.png"><link data-rh="true" rel="canonical" href="https://great-stone-kong.github.io/kong-insomnia-dev-workshop/docs/module-09-secrets-collaboration/"><link data-rh="true" rel="alternate" href="https://great-stone-kong.github.io/kong-insomnia-dev-workshop/docs/module-09-secrets-collaboration/" hreflang="ko"><link data-rh="true" rel="alternate" href="https://great-stone-kong.github.io/kong-insomnia-dev-workshop/en/docs/module-09-secrets-collaboration/" hreflang="en"><link data-rh="true" rel="alternate" href="https://great-stone-kong.github.io/kong-insomnia-dev-workshop/docs/module-09-secrets-collaboration/" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"시크릿과 안전한 협업","item":"https://great-stone-kong.github.io/kong-insomnia-dev-workshop/docs/module-09-secrets-collaboration/"}]}</script><link rel="stylesheet" href="/kong-insomnia-dev-workshop/assets/css/styles.ef68edb7.css">
+<script src="/kong-insomnia-dev-workshop/assets/js/runtime~main.f68cd531.js" defer="defer"></script>
+<script src="/kong-insomnia-dev-workshop/assets/js/main.38c75969.js" defer="defer"></script>
+</head>
+<body>
+<svg style="display: none;"><defs>
+<symbol id="theme-svg-external-link" viewBox="0 0 24 24"><path fill="currentColor" d="M21 13v10h-21v-19h12v2h-10v15h17v-8h2zm3-12h-10.988l4.035 4-6.977 7.07 2.828 2.828 6.977-7.07 4.125 4.172v-11z"/></symbol>
+</defs></svg>
+<script>!function(){var t=function(){try{return new URLSearchParams(window.location.search).get("docusaurus-theme")}catch(t){}}()||function(){try{return window.localStorage.getItem("theme")}catch(t){}}();document.documentElement.setAttribute("data-theme",t||(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")),document.documentElement.setAttribute("data-theme-choice",t||"system")}(),function(){try{const c=new URLSearchParams(window.location.search).entries();for(var[t,e]of c)if(t.startsWith("docusaurus-data-")){var a=t.replace("docusaurus-data-","data-");document.documentElement.setAttribute(a,e)}}catch(t){}}()</script><div id="__docusaurus"><link rel="preload" as="image" href="/kong-insomnia-dev-workshop/img/kong-logomark.png"><div role="region" aria-label="본문으로 건너뛰기"><a class="skipToContent_fXgn" href="#__docusaurus_skipToContent_fallback">본문으로 건너뛰기</a></div><nav aria-label="메인" class="theme-layout-navbar navbar navbar--fixed-top"><div class="navbar__inner"><div class="theme-layout-navbar-left navbar__items"><button aria-label="사이드바 펼치거나 접기" aria-expanded="false" class="navbar__toggle clean-btn" type="button"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-miterlimit="10" stroke-width="2" d="M4 7h22M4 15h22M4 23h22"></path></svg></button><a class="navbar__brand" href="/kong-insomnia-dev-workshop/"><div class="navbar__logo"><img src="/kong-insomnia-dev-workshop/img/kong-logomark.png" alt="Kong" class="themedComponent_mlkZ themedComponent--light_NVdE"><img src="/kong-insomnia-dev-workshop/img/kong-logomark.png" alt="Kong" class="themedComponent_mlkZ themedComponent--dark_xIcU"></div><b class="navbar__title text--truncate">Kong Insomnia Developer Workshop</b></a><a aria-current="page" class="navbar__item navbar__link navbar__link--active" href="/kong-insomnia-dev-workshop/docs/intro/">실습</a></div><div class="theme-layout-navbar-right navbar__items navbar__items--right"><div class="navbar__item dropdown dropdown--hoverable dropdown--right"><a href="#" aria-haspopup="true" aria-expanded="false" role="button" class="navbar__link"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" class="iconLanguage_nlXk"><path fill="currentColor" d="M12.87 15.07l-2.54-2.51.03-.03c1.74-1.94 2.98-4.17 3.71-6.53H17V4h-7V2H8v2H1v1.99h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7l1.62-4.33L19.12 17h-3.24z"></path></svg>한국어</a><ul class="dropdown__menu"><li><a href="/kong-insomnia-dev-workshop/docs/module-09-secrets-collaboration/" target="_self" rel="noopener noreferrer" class="dropdown__link dropdown__link--active" lang="ko">한국어</a></li><li><a href="/kong-insomnia-dev-workshop/en/docs/module-09-secrets-collaboration/" target="_self" rel="noopener noreferrer" class="dropdown__link" lang="en">English</a></li></ul></div><a href="https://github.com/Great-Stone-Kong/kong-insomnia-dev-workshop" target="_blank" rel="noopener noreferrer" class="navbar__item navbar__link">GitHub<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a><div class="toggle_vylO colorModeToggle_DEke"><button class="clean-btn toggleButton_gllP toggleButtonDisabled_aARS" type="button" disabled="" title="system mode" aria-label="어두운 모드와 밝은 모드 전환하기 (현재 system mode)"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_g3eP lightToggleIcon_pyhR"><path fill="currentColor" d="M12,9c1.65,0,3,1.35,3,3s-1.35,3-3,3s-3-1.35-3-3S10.35,9,12,9 M12,7c-2.76,0-5,2.24-5,5s2.24,5,5,5s5-2.24,5-5 S14.76,7,12,7L12,7z M2,13l2,0c0.55,0,1-0.45,1-1s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S1.45,13,2,13z M20,13l2,0c0.55,0,1-0.45,1-1 s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S19.45,13,20,13z M11,2v2c0,0.55,0.45,1,1,1s1-0.45,1-1V2c0-0.55-0.45-1-1-1S11,1.45,11,2z M11,20v2c0,0.55,0.45,1,1,1s1-0.45,1-1v-2c0-0.55-0.45-1-1-1C11.45,19,11,19.45,11,20z M5.99,4.58c-0.39-0.39-1.03-0.39-1.41,0 c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0s0.39-1.03,0-1.41L5.99,4.58z M18.36,16.95 c-0.39-0.39-1.03-0.39-1.41,0c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0c0.39-0.39,0.39-1.03,0-1.41 L18.36,16.95z M19.42,5.99c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06c-0.39,0.39-0.39,1.03,0,1.41 s1.03,0.39,1.41,0L19.42,5.99z M7.05,18.36c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06 c-0.39,0.39-0.39,1.03,0,1.41s1.03,0.39,1.41,0L7.05,18.36z"></path></svg><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_g3eP darkToggleIcon_wfgR"><path fill="currentColor" d="M9.37,5.51C9.19,6.15,9.1,6.82,9.1,7.5c0,4.08,3.32,7.4,7.4,7.4c0.68,0,1.35-0.09,1.99-0.27C17.45,17.19,14.93,19,12,19 c-3.86,0-7-3.14-7-7C5,9.07,6.81,6.55,9.37,5.51z M12,3c-4.97,0-9,4.03-9,9s4.03,9,9,9s9-4.03,9-9c0-0.46-0.04-0.92-0.1-1.36 c-0.98,1.37-2.58,2.26-4.4,2.26c-2.98,0-5.4-2.42-5.4-5.4c0-1.81,0.89-3.42,2.26-4.4C12.92,3.04,12.46,3,12,3L12,3z"></path></svg><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_g3eP systemToggleIcon_QzmC"><path fill="currentColor" d="m12 21c4.971 0 9-4.029 9-9s-4.029-9-9-9-9 4.029-9 9 4.029 9 9 9zm4.95-13.95c1.313 1.313 2.05 3.093 2.05 4.95s-0.738 3.637-2.05 4.95c-1.313 1.313-3.093 2.05-4.95 2.05v-14c1.857 0 3.637 0.737 4.95 2.05z"></path></svg></button></div><div class="navbarSearchContainer_Bca1"></div></div></div><div role="presentation" class="navbar-sidebar__backdrop"></div></nav><div id="__docusaurus_skipToContent_fallback" class="theme-layout-main main-wrapper mainWrapper_z2l0"><div class="docsWrapper_hBAB"><button aria-label="맨 위로 스크롤하기" class="clean-btn theme-back-to-top-button backToTopButton_sjWU" type="button"></button><div class="docRoot_UBD9"><aside class="theme-doc-sidebar-container docSidebarContainer_YfHR"><div class="sidebarViewport_aRkj"><div class="sidebar_njMd"><nav aria-label="문서 사이드바" class="menu thin-scrollbar menu_SIkG"><ul class="theme-doc-sidebar-menu menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/kong-insomnia-dev-workshop/docs/intro/"><span class="linkLabel_WmDU">워크숍 소개</span></a></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret menu__link--active" role="button" aria-expanded="true" href="/kong-insomnia-dev-workshop/docs/module-01-introduction/"><span class="categoryLinkLabel_W154">Modules</span></a></div><ul class="menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/kong-insomnia-dev-workshop/docs/module-01-introduction/"><span class="linkLabel_WmDU">Kong Insomnia 소개</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/kong-insomnia-dev-workshop/docs/module-02-project-setup-git/"><span class="linkLabel_WmDU">프로젝트 설정과 Git 연동</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/kong-insomnia-dev-workshop/docs/module-03-api-design/"><span class="linkLabel_WmDU">API 명세 설계</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/kong-insomnia-dev-workshop/docs/module-04-collections-scripting/"><span class="linkLabel_WmDU">컬렉션과 스크립팅</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/kong-insomnia-dev-workshop/docs/module-05-testing/"><span class="linkLabel_WmDU">API 테스트</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/kong-insomnia-dev-workshop/docs/module-06-spectral-linting/"><span class="linkLabel_WmDU">Spectral 커스텀 린팅</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/kong-insomnia-dev-workshop/docs/module-07-inso-cicd/"><span class="linkLabel_WmDU">Inso CLI CI/CD 테스트</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/kong-insomnia-dev-workshop/docs/module-08-mocking/"><span class="linkLabel_WmDU">Insomnia 모킹</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link menu__link--active" aria-current="page" tabindex="0" href="/kong-insomnia-dev-workshop/docs/module-09-secrets-collaboration/"><span class="linkLabel_WmDU">시크릿과 안전한 협업</span></a></li></ul></li></ul></nav></div></div></aside><main class="docMainContainer_TBSr"><div class="container padding-top--md padding-bottom--lg"><div class="row"><div class="col docItemCol_VOVn"><div class="docItemContainer_Djhp"><article><nav class="theme-doc-breadcrumbs breadcrumbsContainer_Z_bl" aria-label="탐색 경로"><ul class="breadcrumbs"><li class="breadcrumbs__item"><a aria-label="홈" class="breadcrumbs__link" href="/kong-insomnia-dev-workshop/"><svg viewBox="0 0 24 24" class="breadcrumbHomeIcon_YNFT"><path d="M10 19v-5h4v5c0 .55.45 1 1 1h3c.55 0 1-.45 1-1v-7h1.7c.46 0 .68-.57.33-.87L12.67 3.6c-.38-.34-.96-.34-1.34 0l-8.36 7.53c-.34.3-.13.87.33.87H5v7c0 .55.45 1 1 1h3c.55 0 1-.45 1-1z" fill="currentColor"></path></svg></a></li><li class="breadcrumbs__item"><span class="breadcrumbs__link">Modules</span></li><li class="breadcrumbs__item breadcrumbs__item--active"><span class="breadcrumbs__link">시크릿과 안전한 협업</span></li></ul></nav><div class="tocCollapsible_ETCw theme-doc-toc-mobile tocMobile_ITEo"><button type="button" class="clean-btn tocCollapsibleButton_TO0P">이 페이지에서</button></div><div class="theme-doc-markdown markdown"><header><h1>시크릿과 안전한 협업</h1></header><p>Academy 코드: <code>KDLL-239</code></p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="목적">목적<a href="#목적" class="hash-link" aria-label="목적에 대한 직접 링크" title="목적에 대한 직접 링크" translate="no">​</a></h2>
+<p>API 키·토큰 같은 시크릿을 평문으로 저장하거나 Git에 올리지 않고 안전하게 다루는 방법을 익힙니다. Insomnia의 <strong>로컬 시크릿 환경 변수</strong>와 <strong>외부 Vault(HashiCorp Vault, AppRole 인증)</strong> 를 비교하고, <code>transactions-service</code> 컬렉션 요청에 Vault의 API 키를 주입한 뒤 시크릿 값 없이 안전하게 커밋합니다.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="사전-조건">사전 조건<a href="#사전-조건" class="hash-link" aria-label="사전 조건에 대한 직접 링크" title="사전 조건에 대한 직접 링크" translate="no">​</a></h2>
+<ul>
+<li class="">Module 08 완료 (<code>feature/add-mock-server</code>가 <code>main</code>에 병합되고 Push된 상태)</li>
+<li class="">Insomnia <strong>13.5.0</strong></li>
+<li class="">Docker (Module 08에서 띄운 Compose 스택. 아래 3단계에서 <code>vault</code> 컨테이너 확인)</li>
+<li class="">Windows는 PowerShell, macOS/Linux는 Terminal</li>
+</ul>
+<p>이 모듈도 새 저장소를 만들 필요 없이, Module 08까지 사용한 <strong>같은 Insomnia 프로젝트</strong>의 <code>transactions-service</code> 컬렉션(<code>labs/transactions-service/api/transactions-service.yaml</code>)을 그대로 사용합니다.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="시크릿-관리가-중요한-이유">시크릿 관리가 중요한 이유<a href="#시크릿-관리가-중요한-이유" class="hash-link" aria-label="시크릿 관리가 중요한 이유에 대한 직접 링크" title="시크릿 관리가 중요한 이유에 대한 직접 링크" translate="no">​</a></h2>
+<p>API 키, 토큰, 자격 증명 같은 시크릿은 <strong>평문으로 저장하거나 소스 관리에 커밋하면 안 됩니다.</strong> Insomnia는 다음 방법을 제공합니다.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>방법</th><th>설명</th><th>팀 공유</th></tr></thead><tbody><tr><td><strong>로컬 시크릿 환경 변수</strong></td><td>디스크에 <strong>암호화</strong>해서 저장, UI에서 값이 가려짐. 개인 개발자용</td><td>불가 (Git 동기화·공유 안 됨)</td></tr><tr><td><strong>외부 Vault 참조</strong></td><td>실행 시점에 엔터프라이즈 Vault(HashiCorp Vault 등)에서 값을 가져옴</td><td>가능 (Vault가 원본)</td></tr></tbody></table>
+<blockquote>
+<p>로컬 시크릿은 공유할 수 없습니다. 팀 협업에는 외부 Vault를 사용합니다.</p>
+</blockquote>
+<p>이 모듈에서는 두 방법을 모두 살펴보고, 외부 Vault는 <strong>HashiCorp Vault(on-premises) + AppRole 인증</strong>으로 <code>transactions-service</code>에 적용합니다.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="랩">랩<a href="#랩" class="hash-link" aria-label="랩에 대한 직접 링크" title="랩에 대한 직접 링크" translate="no">​</a></h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>항목</th><th>값</th></tr></thead><tbody><tr><td>Compose Vault</td><td><code>http://localhost:8200</code> (<code>labs/transactions-service/docker-compose.yaml</code>의 <code>vault</code>)</td></tr><tr><td>초기화 스크립트</td><td><code>labs/transactions-service/vault-init.sh</code> (Vault 컨테이너 기동 시 자동 실행)</td></tr><tr><td>자격 증명 조회 스크립트</td><td><code>labs/transactions-service/get-vault-creds.sh</code></td></tr><tr><td>KV 시크릿 경로</td><td><code>secret/transactions-api/api-key</code> (키 이름 <code>value</code>, 값 <code>super-secret-api-key</code>)</td></tr></tbody></table>
+<p><code>vault-init.sh</code>는 KV 시크릿, 읽기 전용 정책, AppRole(<code>transactions-role</code>)을 만들어 둡니다.</p>
+<blockquote>
+<p>Compose의 Vault는 <strong>개발 모드</strong>(<code>VAULT_DEV_ROOT_TOKEN_ID=root</code>)이며 <strong>로컬 워크숍 데모 전용</strong>입니다. 공유·스테이징·프로덕션 Vault에서는 <code>root</code> 토큰을 쓰지 않습니다.</p>
+</blockquote>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="실습-단계">실습 단계<a href="#실습-단계" class="hash-link" aria-label="실습 단계에 대한 직접 링크" title="실습 단계에 대한 직접 링크" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="1-기능-브랜치-만들기">1. 기능 브랜치 만들기<a href="#1-기능-브랜치-만들기" class="hash-link" aria-label="1. 기능 브랜치 만들기에 대한 직접 링크" title="1. 기능 브랜치 만들기에 대한 직접 링크" translate="no">​</a></h3>
+<ol>
+<li class="">Insomnia에서 <code>transactions-service</code>가 있는 프로젝트를 선택합니다.</li>
+<li class="">좌측 하단 <strong>Git(Sync)</strong> 메뉴 → <strong>Branches</strong>를 엽니다. (<code>main</code>이 최신이 아니면 <strong>Pull</strong> 먼저)</li>
+<li class="">새 브랜치 이름에 <code>feature/vault-integration</code>을 입력하고 <strong>Create</strong>를 클릭합니다. Insomnia가 새 브랜치로 전환합니다.</li>
+</ol>
+<p><img decoding="async" loading="lazy" alt="feature/vault-integration 브랜치 생성" src="/kong-insomnia-dev-workshop/assets/images/module-09-1-8643d0e08457762c35f2d9e5de63bf12.png" width="3336" height="1732" class="img_ev3q"></p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="2-로컬-시크릿-환경-변수-private-vault">2. 로컬 시크릿 환경 변수 (Private Vault)<a href="#2-로컬-시크릿-환경-변수-private-vault" class="hash-link" aria-label="2. 로컬 시크릿 환경 변수 (Private Vault)에 대한 직접 링크" title="2. 로컬 시크릿 환경 변수 (Private Vault)에 대한 직접 링크" translate="no">​</a></h3>
+<p>Insomnia는 개인 개발자용 <strong>로컬 시크릿 환경</strong>을 지원합니다. 값은 디스크에 암호화되어 저장되고, Git으로 동기화되거나 다른 사람과 공유되지 않으며, UI에서 가려집니다.</p>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="2-1-vault-key-생성">2-1. Vault Key 생성<a href="#2-1-vault-key-생성" class="hash-link" aria-label="2-1. Vault Key 생성에 대한 직접 링크" title="2-1. Vault Key 생성에 대한 직접 링크" translate="no">​</a></h4>
+<ol>
+<li class=""><strong>Preferences</strong>(macOS는 상단 메뉴 <strong>Insomnia → Settings</strong>) → <strong>General</strong> → <strong>Security</strong>로 이동합니다.</li>
+<li class=""><strong>Generate Vault Key</strong>를 클릭합니다.</li>
+</ol>
+<ul>
+<li class=""><strong>Save encrypted vault key locally</strong>를 켜면 이 PC에 Vault Key가 저장되고, 끄면 로그아웃 후 다시 로그인할 때마다 키를 입력해야 합니다.</li>
+<li class="">이 키를 <strong>잃어버리면 암호화된 값이 모두 사라져 다시 입력</strong>해야 하므로 안전하게 보관합니다.</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Generated Vault Key" src="/kong-insomnia-dev-workshop/assets/images/module-09-2-1-a1af8f2ee67f490c43fcab9c7715cfd7.png" width="3336" height="1732" class="img_ev3q"></p>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="2-2-private-sub-environment에-secret-변수-만들기">2-2. Private Sub-Environment에 Secret 변수 만들기<a href="#2-2-private-sub-environment에-secret-변수-만들기" class="hash-link" aria-label="2-2. Private Sub-Environment에 Secret 변수 만들기에 대한 직접 링크" title="2-2. Private Sub-Environment에 Secret 변수 만들기에 대한 직접 링크" translate="no">​</a></h4>
+<ol>
+<li class=""><code>transactions-service</code> 컬렉션의 환경 편집 화면을 엽니다.</li>
+<li class=""><strong>Private Sub-Environment</strong>를 새로 만듭니다.</li>
+<li class="">변수를 추가하고 <strong>Type을 <code>Secret</code></strong> 으로 지정합니다. (예: 이름 <code>demoToken</code>, 값은 임의의 문자열)</li>
+<li class="">요청 필드에서 <code>Control + Space</code>로 자동완성을 열면 <code>vault.&lt;변수명&gt;</code> 형태로 참조할 수 있습니다.</li>
+</ol>
+<p><img decoding="async" loading="lazy" alt="Environment 설정" src="/kong-insomnia-dev-workshop/assets/images/module-09-2-2-a6a59fc4f620782af820d81b45e8d298.png" width="3336" height="1732" class="img_ev3q"></p>
+<p><img decoding="async" loading="lazy" alt="Private Sub-Environment와 Secret 변수" src="/kong-insomnia-dev-workshop/assets/images/module-09-2-3-ec978a30b86c39d6f90b19f603ba04fe.png" width="3336" height="1732" class="img_ev3q"></p>
+<blockquote>
+<p>이 방식은 <strong>내 PC에서만</strong> 쓸 수 있습니다. 팀과 공유해야 하는 시크릿은 아래 외부 Vault 방식을 씁니다. 이후 단계에서 이 변수는 사용하지 않으므로 확인만 하고 넘어가도 됩니다.</p>
+</blockquote>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="3-로컬-hashicorp-vault-확인과-자격-증명-얻기">3. 로컬 HashiCorp Vault 확인과 자격 증명 얻기<a href="#3-로컬-hashicorp-vault-확인과-자격-증명-얻기" class="hash-link" aria-label="3. 로컬 HashiCorp Vault 확인과 자격 증명 얻기에 대한 직접 링크" title="3. 로컬 HashiCorp Vault 확인과 자격 증명 얻기에 대한 직접 링크" translate="no">​</a></h3>
+<p>Module 08에서 <code>docker compose up -d</code>를 했다면 <code>vault</code> 컨테이너가 이미 떠 있습니다. 내 저장소를 클론한 폴더의 <code>labs/transactions-service</code>에서 확인합니다.</p>
+<div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token function" style="color:#d73a49">docker</span><span class="token plain"> compose </span><span class="token function" style="color:#d73a49">ps</span><br></div></code></pre></div></div>
+<p><code>vault</code>가 보이지 않으면 Vault만 기동합니다. (<code>MOCK_PATH_ID</code> 없이도 됩니다.)</p>
+<div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token function" style="color:#d73a49">docker</span><span class="token plain"> compose up </span><span class="token parameter variable" style="color:#36acaa">-d</span><span class="token plain"> vault</span><br></div></code></pre></div></div>
+<p>Compose가 만든 Vault에는 <code>secret/transactions-api/api-key</code> 시크릿과 AppRole이 이미 준비되어 있습니다. <strong>Role ID와 Secret ID</strong>를 얻습니다.</p>
+<p><strong>macOS / Linux</strong> (<code>curl</code>, <code>jq</code> 필요)</p>
+<div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">./get-vault-creds.sh</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain"></span><span class="token comment" style="color:#999988;font-style:italic"># role-id: 1e90574e-2d87-0bb2-5efb-46692083d872</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain"></span><span class="token comment" style="color:#999988;font-style:italic"># secret-id: 3256202a-d9d3-b284-e2c8-37dd91911928</span><br></div></code></pre></div></div>
+<p><strong>Windows (PowerShell)</strong></p>
+<div class="language-powershell codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-powershell codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">$h = @{ &quot;X-Vault-Token&quot; = &quot;root&quot; }</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">$role   = Invoke-RestMethod -Headers $h &quot;http://localhost:8200/v1/auth/approle/role/transactions-role/role-id&quot;</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">$secret = Invoke-RestMethod -Method Post -Headers $h &quot;http://localhost:8200/v1/auth/approle/role/transactions-role/secret-id&quot;</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">&quot;role-id:   $($role.data.role_id)&quot;</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">&quot;secret-id: $($secret.data.secret_id)&quot;</span><br></div></code></pre></div></div>
+<p>두 값을 메모해 둡니다. 다음 단계에서 사용하며, 값은 사람마다·실행할 때마다 다릅니다.</p>
+<blockquote>
+<p><code>secret-id</code>는 새로 발급할 때마다 값이 바뀌고, 유효 시간은 <strong>60분</strong>입니다. 만료되면 위 명령을 다시 실행해 새 값으로 바꿔 입력합니다. Role ID/Secret ID는 채팅·커밋·스크린샷에 노출하지 않습니다.</p>
+</blockquote>
+<p><img decoding="async" loading="lazy" alt="Role ID와 Secret ID 조회" src="/kong-insomnia-dev-workshop/assets/images/module-09-3-0e87498dcc1b990229047249269b2c7b.png" width="2408" height="456" class="img_ev3q"></p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="4-insomnia에-hashicorp-vault-자격-증명-추가">4. Insomnia에 HashiCorp Vault 자격 증명 추가<a href="#4-insomnia에-hashicorp-vault-자격-증명-추가" class="hash-link" aria-label="4. Insomnia에 HashiCorp Vault 자격 증명 추가에 대한 직접 링크" title="4. Insomnia에 HashiCorp Vault 자격 증명 추가에 대한 직접 링크" translate="no">​</a></h3>
+<ol>
+<li class="">
+<p><strong>Preferences</strong>(macOS는 <strong>Insomnia → Settings</strong>) → <strong>Credentials</strong> 탭을 엽니다.</p>
+</li>
+<li class="">
+<p><strong>Service Provider Credential List</strong>의 <strong>Add Credential</strong> → <strong>HashiCorp Vault</strong>를 선택합니다.</p>
+</li>
+<li class="">
+<p>다음 값을 입력합니다.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>항목</th><th>값</th></tr></thead><tbody><tr><td>Credential Name</td><td><code>local-hcv</code></td></tr><tr><td>System Type</td><td><strong>On-Premises</strong></td></tr><tr><td>Auth Method</td><td><strong>AppRole</strong></td></tr><tr><td>Server Address</td><td><code>http://localhost:8200</code></td></tr><tr><td>Role Id</td><td>3단계에서 얻은 <code>role-id</code></td></tr><tr><td>Secret Id</td><td>3단계에서 얻은 <code>secret-id</code></td></tr></tbody></table>
+</li>
+<li class="">
+<p><strong>Create</strong>를 클릭해 저장합니다.</p>
+</li>
+</ol>
+<p><img decoding="async" loading="lazy" src="/img/module-09/module-09-4-1.png" alt="Credentials → Add Credential → HashiCorp" class="img_ev3q"></p>
+<p><img decoding="async" loading="lazy" alt="Authenticate With HashiCorp 설정" src="/kong-insomnia-dev-workshop/assets/images/module-09-4-2-8f43347815213ee96dcfe382402e633e.png" width="3336" height="1890" class="img_ev3q"></p>
+<p><img decoding="async" loading="lazy" alt="HashiCorp Vault Credential 확인" src="/kong-insomnia-dev-workshop/assets/images/module-09-4-3-512f736b73d68c9e3ef37a6071e915cf.png" width="3336" height="1708" class="img_ev3q"></p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="5-환경-변수에서-vault-시크릿-참조">5. 환경 변수에서 Vault 시크릿 참조<a href="#5-환경-변수에서-vault-시크릿-참조" class="hash-link" aria-label="5. 환경 변수에서 Vault 시크릿 참조에 대한 직접 링크" title="5. 환경 변수에서 Vault 시크릿 참조에 대한 직접 링크" translate="no">​</a></h3>
+<p><code>transactions-service</code> 컬렉션의 환경 <code>OpenAPI env localhost:8082</code>에 Vault 값을 가리키는 변수를 만듭니다.</p>
+<ol>
+<li class="">
+<p>환경 편집 화면에서 <code>OpenAPI env localhost:8082</code>에 새 변수 <code>api_key</code>를 추가합니다.</p>
+</li>
+<li class="">
+<p>값 입력란에서 <code>Control + Space</code>를 눌러 <strong>External Vault - Link secret from external vault</strong> 태그를 삽입하고, 태그를 클릭해 <strong>Edit Tag</strong>를 엽니다.</p>
+</li>
+<li class="">
+<p>다음과 같이 설정합니다.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>항목</th><th>값</th></tr></thead><tbody><tr><td>Vault Service Provider</td><td><code>HashiCorp Vault</code></td></tr><tr><td>Credential For Vault Service Provider</td><td><code>local-hcv</code></td></tr><tr><td>KV Secret Engine Version</td><td><code>V2</code></td></tr><tr><td>Secret Mount Path</td><td><code>secret</code></td></tr><tr><td>Secret Path</td><td><code>transactions-api/api-key</code></td></tr><tr><td>Version</td><td>(비워 둠)</td></tr><tr><td>Secret Key</td><td><code>value</code></td></tr></tbody></table>
+</li>
+<li class="">
+<p><strong>Live Preview</strong>에 <code>super-secret-api-key</code>가 보이면 성공입니다. <strong>Done</strong>을 클릭합니다.</p>
+</li>
+</ol>
+<p><img decoding="async" loading="lazy" alt="Edit Tag 설정과 Live Preview" src="/kong-insomnia-dev-workshop/assets/images/module-09-5-1-dc9497dd0f4095fe752f0b7842baf7e8.png" width="3336" height="1708" class="img_ev3q"></p>
+<p><img decoding="async" loading="lazy" alt="Edit Tag 설정과 Live Preview" src="/kong-insomnia-dev-workshop/assets/images/module-09-5-2-4acaf89422ec65f12406ddb9561f3202.png" width="3336" height="1708" class="img_ev3q"></p>
+<p><img decoding="async" loading="lazy" alt="Edit Tag 설정과 Live Preview" src="/kong-insomnia-dev-workshop/assets/images/module-09-5-3-8697363e0f19387f958b253665919644.png" width="3336" height="1708" class="img_ev3q"></p>
+<p><img decoding="async" loading="lazy" alt="Edit Tag 설정과 Live Preview" src="/kong-insomnia-dev-workshop/assets/images/module-09-5-4-ba695329af16e8f38f765d21649584e2.png" width="3336" height="2692" class="img_ev3q"></p>
+<blockquote>
+<p>Live Preview가 비어 있거나 오류면 3단계의 <code>secret-id</code>가 만료되었거나(60분) Vault 컨테이너가 꺼져 있는 경우가 대부분입니다. 새 <code>secret-id</code>를 발급해 4단계의 <code>local-hcv</code>를 <strong>Edit Credential</strong>로 수정합니다.</p>
+</blockquote>
+<p>Vault UI <a href="http://localhost:8200" target="_blank" rel="noopener noreferrer" class="">http://localhost:8200</a>에서 root 토큰으로 접근하여 값을 확인해볼 수 있습니다.</p>
+<p><img decoding="async" loading="lazy" alt="Vault에서 관리하는 Secret" src="/kong-insomnia-dev-workshop/assets/images/module-09-5-5-eb405220a531d3b8a50592fccd029f7b.png" width="3038" height="1546" class="img_ev3q"></p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="6-요청에서-시크릿-사용">6. 요청에서 시크릿 사용<a href="#6-요청에서-시크릿-사용" class="hash-link" aria-label="6. 요청에서 시크릿 사용에 대한 직접 링크" title="6. 요청에서 시크릿 사용에 대한 직접 링크" translate="no">​</a></h3>
+<p><code>transactions-service</code> 컬렉션의 <strong>Check service health</strong>(GET) 요청을 수정합니다.</p>
+<ol>
+<li class=""><strong>Collection</strong> 탭에서 <code>health</code> 폴더의 <strong>Check service health</strong>(GET)를 선택하고 <strong>Auth</strong> 탭을 엽니다.</li>
+<li class="">드롭다운에서 <strong>API Key</strong>를 선택합니다.</li>
+<li class="">Key 이름: <code>X-BanKong-API-Key</code></li>
+<li class="">Value: <code>{{ _.api_key }}</code></li>
+<li class="">Add To: <strong>Header</strong></li>
+<li class="">환경이 <code>OpenAPI env localhost:8082</code>인지 확인하고 <strong>Send</strong>합니다.</li>
+</ol>
+<p><img decoding="async" loading="lazy" alt="Auth 탭에 API Key 설정" src="/kong-insomnia-dev-workshop/assets/images/module-09-6-1-027d684c88aac3d77e41185da425edd2.png" width="3336" height="1734" class="img_ev3q"></p>
+<p><img decoding="async" loading="lazy" alt="Auth 탭에 API Key 설정" src="/kong-insomnia-dev-workshop/assets/images/module-09-6-2-1f2fe391a4780700a4f700fd08f56b4d.png" width="3336" height="1734" class="img_ev3q"></p>
+<ul>
+<li class="">요청은 성공(<code>200 OK</code>)하고, 시크릿은 실행 중에 주입되며 편집기에서는 <strong>가려진 상태</strong>로 유지됩니다.</li>
+</ul>
+<p><img decoding="async" loading="lazy" src="/img/module-09/module-09-6-3.png" alt="Console에서 주입된 헤더 확인" class="img_ev3q"></p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="7-시크릿-없이-커밋하고-main에-병합">7. 시크릿 없이 커밋하고 <code>main</code>에 병합<a href="#7-시크릿-없이-커밋하고-main에-병합" class="hash-link" aria-label="7-시크릿-없이-커밋하고-main에-병합에 대한 직접 링크" title="7-시크릿-없이-커밋하고-main에-병합에 대한 직접 링크" translate="no">​</a></h3>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="7-1-커밋">7-1. 커밋<a href="#7-1-커밋" class="hash-link" aria-label="7-1. 커밋에 대한 직접 링크" title="7-1. 커밋에 대한 직접 링크" translate="no">​</a></h4>
+<ol>
+<li class="">
+<p><strong>Git(Sync)</strong> → <strong>Commit</strong>을 엽니다.</p>
+</li>
+<li class="">
+<p><code>transactions-service.yaml</code>을 Stage하고 diff를 확인합니다. API Key 헤더 설정(<code>authentication</code>)과 <code>api_key</code> 변수가 보이지만 <strong>실제 값(<code>super-secret-api-key</code>)은 없고</strong>, Vault 설정은 <strong>암호화된 문자열</strong>로 저장됩니다.</p>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">refactor: use vault-managed API key in request headers</span><br></div></code></pre></div></div>
+</li>
+<li class="">
+<p>위 메시지를 입력하고 <strong>Commit and push</strong>를 클릭합니다.</p>
+</li>
+</ol>
+<p><img decoding="async" loading="lazy" src="/img/module-09/module-09-7-1.png" alt="커밋 diff에서 시크릿 값이 없는 것을 확인" class="img_ev3q"></p>
+<blockquote>
+<p>diff에 <code>super-secret-api-key</code>, Role ID, Secret ID가 평문으로 보이면 <strong>커밋하지 말고</strong> 5단계 설정을 다시 확인합니다.</p>
+</blockquote>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="7-2-main으로-병합">7-2. <code>main</code>으로 병합<a href="#7-2-main으로-병합" class="hash-link" aria-label="7-2-main으로-병합에 대한 직접 링크" title="7-2-main으로-병합에 대한 직접 링크" translate="no">​</a></h4>
+<p>Module 08의 9단계와 같은 방식입니다.</p>
+<ol>
+<li class=""><strong>Git(Sync)</strong> → <strong>Commit</strong>을 열어 변경 파일이 하나도 없는지 확인합니다.</li>
+<li class=""><strong>Git(Sync)</strong> → <strong>Branches</strong>에서 <code>main</code>을 <strong>Checkout</strong>합니다.</li>
+<li class=""><strong>Commit</strong> 창에 변경 파일이 다시 나타나면 모두 <strong>Discard</strong>(파일 옆 뒤로가기 아이콘)합니다.</li>
+<li class=""><strong>Branches</strong>에서 <code>feature/vault-integration</code>의 <strong>Merge</strong>를 클릭합니다.</li>
+<li class=""><strong>Git(Sync)</strong> → <strong>Push</strong>로 원격 <code>main</code>에 반영합니다.</li>
+</ol>
+<blockquote>
+<p>&quot;You have uncommitted changes in your working tree&quot; 오류가 나면 Commit 창이 비었는지 다시 확인하고 Discard를 반복합니다. <code>main</code>이 이미 <code>feature/vault-integration</code>과 같은 커밋이면 병합은 끝난 것이므로 Push만 하면 됩니다.</p>
+</blockquote>
+<p><img decoding="async" loading="lazy" src="/img/module-09/module-09-7-2.png" alt="main 병합과 Push" class="img_ev3q"></p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="git에-올리면-안-되는-것">Git에 올리면 안 되는 것<a href="#git에-올리면-안-되는-것" class="hash-link" aria-label="Git에 올리면 안 되는 것에 대한 직접 링크" title="Git에 올리면 안 되는 것에 대한 직접 링크" translate="no">​</a></h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>항목</th><th>처리</th></tr></thead><tbody><tr><td>Vault <code>root</code> 토큰, Role ID, Secret ID</td><td>각자 스크립트로 발급해 Insomnia Credentials에만 입력. 채팅·커밋 금지</td></tr><tr><td>시크릿의 실제 값(API 키 등)</td><td>Vault 참조 태그로만 사용</td></tr><tr><td>Vault Key (Generate Vault Key로 만든 키)</td><td>로컬에만 보관</td></tr><tr><td><code>.env</code> (예: <code>MOCK_PATH_ID</code>)</td><td><code>.gitignore</code> 유지</td></tr></tbody></table>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="문제-해결">문제 해결<a href="#문제-해결" class="hash-link" aria-label="문제 해결에 대한 직접 링크" title="문제 해결에 대한 직접 링크" translate="no">​</a></h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>증상</th><th>원인과 해결</th></tr></thead><tbody><tr><td>Live Preview가 비어 있음</td><td>Vault 컨테이너가 꺼져 있거나 Secret ID가 만료(60분)되었습니다. <code>docker compose up -d vault</code> 후 새 <code>secret-id</code>로 <code>local-hcv</code>를 수정합니다.</td></tr><tr><td>인증 오류 (permission denied)</td><td>Role ID/Secret ID를 잘못 붙여 넣었거나 Server Address가 <code>http://localhost:8200</code>이 아닙니다.</td></tr><tr><td><code>get-vault-creds.sh</code>에서 <code>jq: command not found</code></td><td><code>jq</code>를 설치하거나(<code>brew install jq</code>) PowerShell 명령을 사용합니다.</td></tr><tr><td>Live Preview는 되는데 요청 헤더가 비어 있음</td><td>Auth 탭의 Value가 <code>{{ _.api_key }}</code>인지, 환경이 <code>OpenAPI env localhost:8082</code>인지 확인합니다.</td></tr></tbody></table>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="확인">확인<a href="#확인" class="hash-link" aria-label="확인에 대한 직접 링크" title="확인에 대한 직접 링크" translate="no">​</a></h2>
+<ul>
+<li class=""><code>feature/vault-integration</code> 브랜치에서 작업함</li>
+<li class="">Generate Vault Key로 Vault Key를 만들고 Private Sub-Environment에 Secret 변수를 만들어 봄</li>
+<li class=""><code>local-hcv</code> 자격 증명(HashiCorp Vault, AppRole)을 만들고, <code>api_key</code>의 <strong>Live Preview</strong>에 <code>super-secret-api-key</code>가 보임</li>
+<li class=""><strong>Check service health</strong> 요청에 <code>X-BanKong-API-Key</code> 헤더가 주입되어 <code>200 OK</code>가 나옴</li>
+<li class="">커밋 diff에 시크릿의 실제 값이 없음</li>
+<li class="">브랜치를 <code>main</code>에 병합하고 Push함</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="정리">정리<a href="#정리" class="hash-link" aria-label="정리에 대한 직접 링크" title="정리에 대한 직접 링크" translate="no">​</a></h2>
+<ul>
+<li class="">Insomnia의 <strong>로컬 시크릿 관리</strong> 기능을 사용했습니다.</li>
+<li class=""><strong>HashiCorp Vault</strong>를 <strong>AppRole</strong> 인증으로 구성했습니다.</li>
+<li class=""><strong>Vault 참조</strong>로 요청에 시크릿을 안전하게 주입했습니다.</li>
+<li class="">버전 관리에 <strong>평문 시크릿 없이</strong> 커밋했습니다.</li>
+</ul></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col noPrint_WFHX"><a href="https://github.com/Great-Stone-Kong/kong-insomnia-dev-workshop/tree/main/website/docs/module-09-secrets-collaboration/index.md" target="_blank" rel="noopener noreferrer" class="theme-edit-this-page"><svg fill="currentColor" height="20" width="20" viewBox="0 0 40 40" class="iconEdit_Z9Sw" aria-hidden="true"><g><path d="m34.5 11.7l-3 3.1-6.3-6.3 3.1-3q0.5-0.5 1.2-0.5t1.1 0.5l3.9 3.9q0.5 0.4 0.5 1.1t-0.5 1.2z m-29.5 17.1l18.4-18.5 6.3 6.3-18.4 18.4h-6.3v-6.2z"></path></g></svg>페이지 편집</a></div><div class="col lastUpdated_JAkA"></div></div></footer></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="문서 페이지"><a class="pagination-nav__link pagination-nav__link--prev" href="/kong-insomnia-dev-workshop/docs/module-08-mocking/"><div class="pagination-nav__sublabel">이전</div><div class="pagination-nav__label">Insomnia 모킹</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_bqdL thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#목적" class="table-of-contents__link toc-highlight">목적</a></li><li><a href="#사전-조건" class="table-of-contents__link toc-highlight">사전 조건</a></li><li><a href="#시크릿-관리가-중요한-이유" class="table-of-contents__link toc-highlight">시크릿 관리가 중요한 이유</a></li><li><a href="#랩" class="table-of-contents__link toc-highlight">랩</a></li><li><a href="#실습-단계" class="table-of-contents__link toc-highlight">실습 단계</a><ul><li><a href="#1-기능-브랜치-만들기" class="table-of-contents__link toc-highlight">1. 기능 브랜치 만들기</a></li><li><a href="#2-로컬-시크릿-환경-변수-private-vault" class="table-of-contents__link toc-highlight">2. 로컬 시크릿 환경 변수 (Private Vault)</a></li><li><a href="#3-로컬-hashicorp-vault-확인과-자격-증명-얻기" class="table-of-contents__link toc-highlight">3. 로컬 HashiCorp Vault 확인과 자격 증명 얻기</a></li><li><a href="#4-insomnia에-hashicorp-vault-자격-증명-추가" class="table-of-contents__link toc-highlight">4. Insomnia에 HashiCorp Vault 자격 증명 추가</a></li><li><a href="#5-환경-변수에서-vault-시크릿-참조" class="table-of-contents__link toc-highlight">5. 환경 변수에서 Vault 시크릿 참조</a></li><li><a href="#6-요청에서-시크릿-사용" class="table-of-contents__link toc-highlight">6. 요청에서 시크릿 사용</a></li><li><a href="#7-시크릿-없이-커밋하고-main에-병합" class="table-of-contents__link toc-highlight">7. 시크릿 없이 커밋하고 <code>main</code>에 병합</a></li></ul></li><li><a href="#git에-올리면-안-되는-것" class="table-of-contents__link toc-highlight">Git에 올리면 안 되는 것</a></li><li><a href="#문제-해결" class="table-of-contents__link toc-highlight">문제 해결</a></li><li><a href="#확인" class="table-of-contents__link toc-highlight">확인</a></li><li><a href="#정리" class="table-of-contents__link toc-highlight">정리</a></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Docs</div><ul class="footer__items clean-list"><li class="footer__item"><a class="footer__link-item" href="/kong-insomnia-dev-workshop/docs/intro/">소개</a></li><li class="footer__item"><a class="footer__link-item" href="/kong-insomnia-dev-workshop/docs/module-01-introduction/">Module 01</a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">More</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://github.com/Great-Stone-Kong/kong-insomnia-dev-workshop" target="_blank" rel="noopener noreferrer" class="footer__link-item">GitHub<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://github.com/Great-Stone-Kong/kong-insomnia-dev-workshop/tree/main/labs" target="_blank" rel="noopener noreferrer" class="footer__link-item">Labs<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div></div><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2026 Great-Stone-Kong. Built with Docusaurus.</div></div></div></footer></div>
+</body>
+</html>
